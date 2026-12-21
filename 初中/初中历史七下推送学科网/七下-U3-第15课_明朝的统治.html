@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>七下 第15课 明朝的统治</title>
+<style>
+/* ========== CSS 变量（11个，v2.1.1 强制） ========== */
+:root {
+  --primary: #7c6cf0;
+  --primary-dark: #3d2b8c;
+  --primary-light: #b3a8ff;
+  --bg: #f5f3ff;
+  --bg-card: #faf8ff;
+  --border: #dcd4f5;
+  --green: #27ae60;
+  --red: #e74c3c;
+  --orange: #f39c12;
+  --blue: #3498db;
+  --purple: #8e44ad;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: "SimHei","Microsoft YaHei","PingFang SC",sans-serif;
+  font-size: 14pt;
+  background: var(--bg);
+  color: #333;
+  line-height: 1.75;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 20px 80px;
+  overflow-x: hidden;
+}
+
+/* ========== 分页幻灯片系统 ========== */
+.page-slide { display: none; min-height: calc(100vh - 80px); padding-top: 10px; animation: slideIn 0.35s ease; }
+.page-slide.active { display: block; }
+@keyframes slideIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+.slide-header { text-align: center; padding: 14px 0 10px; margin-bottom: 16px; border-bottom: 2px solid var(--border); }
+.slide-header .module-num { font-size: 12pt; color: var(--primary); font-weight: 700; letter-spacing: 2px; }
+.slide-header .module-title { font-size: 18pt; color: var(--primary-dark); font-weight: 700; margin-top: 4px; }
+
+/* ========== 底部翻页导航 ========== */
+.pg-nav {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 9999;
+  background: #fff; box-shadow: 0 -2px 16px rgba(124,108,240,0.12);
+  display: flex; align-items: center; justify-content: center; gap: 14px;
+  padding: 8px 16px; height: 52px;
+}
+.pg-nav button {
+  background: var(--primary); color: #fff; border: none; border-radius: 18px;
+  padding: 6px 16px; font-size: 13pt; cursor: pointer; transition: all 0.2s; white-space: nowrap;
+}
+.pg-nav button:hover { background: #5a4ac7; transform: scale(1.05); }
+.pg-nav button:disabled { background: #ccc; cursor: not-allowed; transform: none; }
+.pg-nav .pg-dots { display: flex; gap: 8px; align-items: center; }
+.pg-nav .pg-dot { width: 12px; height: 12px; border-radius: 50%; background: #dcd4f5; cursor: pointer; transition: all 0.25s; }
+.pg-nav .pg-dot.active { background: var(--primary); transform: scale(1.3); }
+.pg-nav .pg-dot:hover:not(.active) { background: var(--primary-light); }
+.pg-nav .pg-counter { font-size: 13pt; font-weight: 700; color: var(--primary-dark); min-width: 40px; text-align: center; }
+
+/* ========== 封面页 ========== */
+.hero-wrap { background: linear-gradient(135deg,#3d2b8c,#5a4ac7,#7c6cf0); padding: 36px 20px 30px; text-align: center; color: #fff; border-radius: 0 0 36px 36px; box-shadow: 0 6px 30px rgba(61,43,140,0.20); margin: 0 -20px 28px; }
+.hero-wrap .hero-unit { font-size: 13pt; opacity: 0.82; letter-spacing: 2px; font-weight: 300; margin-bottom: 10px; }
+.hero-wrap h1 { font-size: 26pt; margin: 10px 0 8px; font-weight: 700; letter-spacing: 3px; color: #fff; }
+.hero-wrap .hero-sub { font-size: 14pt; opacity: 0.85; letter-spacing: 2px; font-weight: 300; }
+.learn-target { background: linear-gradient(135deg, #f0edff, #e0daff); border-radius: 12px; padding: 20px 24px; margin-bottom: 24px; border: 1px solid var(--border); }
+.learn-target h3 { color: var(--primary-dark); font-size: 16pt; margin-bottom: 12px; }
+.learn-target .target-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; }
+.learn-target .target-item { font-size: 13.5pt; padding: 6px 8px; border-bottom: 1px dashed var(--border); cursor: pointer; transition: all 0.2s; border-radius: 6px; }
+.learn-target .target-item:hover { background: rgba(124,108,240,0.08); }
+.learn-target .target-item.done { opacity: 0.45; text-decoration: line-through; color: #999; background: rgba(39,174,96,0.06); }
+.start-btn { display: block; margin: 20px auto 10px; background: linear-gradient(135deg, #7c6cf0, #5a4ac7); color: #fff; border: none; border-radius: 24px; padding: 12px 36px; font-size: 16pt; font-weight: 700; cursor: pointer; transition: all 0.25s; box-shadow: 0 4px 14px rgba(124,108,240,0.30); }
+.start-btn:hover { transform: scale(1.05); box-shadow: 0 6px 20px rgba(124,108,240,0.40); }
+
+/* ========== 标签页 ========== */
+.tab-bar { display: flex; gap: 0; margin-bottom: 0; border-radius: 12px 12px 0 0; overflow: hidden; }
+.tab-btn { flex: 1; padding: 14px 8px; font-size: 14pt; font-weight: 700; border: none; cursor: pointer; text-align: center; transition: all 0.25s; background: #e8e0ff; color: #5a4ac7; letter-spacing: 1px; }
+.tab-btn.active { background: linear-gradient(135deg, #7c6cf0, #5a4ac7); color: #fff; }
+.tab-btn:hover:not(.active) { background: #d5cef0; }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* ========== 闯关进度条 ========== */
+.stage-progress-wrap { background: #e8e0ff; border-radius: 10px; padding: 10px 14px; margin-bottom: 16px; }
+.stage-progress-bar-bg { background: #fff; border-radius: 6px; height: 8px; overflow: hidden; margin: 6px 0; }
+.stage-progress-bar-fill { background: linear-gradient(90deg,#7c6cf0,#5a4ac7); height: 100%; border-radius: 6px; transition: width 0.5s ease; width: 0%; }
+.stage-progress-text { display: flex; justify-content: space-between; font-size: 11pt; color: #888; }
+.stage-progress-text strong { color: var(--primary-dark); }
+.challenge-title { text-align: center; font-size: 14pt; font-weight: 700; color: var(--primary-dark); margin: 10px 0; padding: 8px; background: #f0edff; border-radius: 10px; }
+
+/* ========== 知识卡片组件 ========== */
+.timeline-bar { background: #f0edff; border-radius: 8px; padding: 8px 16px; font-size: 12pt; color: #5a4ac7; text-align: center; margin-bottom: 12px; letter-spacing: 1px; }
+.kp-card { background: var(--bg-card); border-left: 4px solid var(--primary); border-radius: 0 10px 10px 0; padding: 18px 22px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(124,108,240,0.08); }
+.kp-card h3 { color: var(--primary-dark); font-size: 16pt; margin-bottom: 10px; }
+.kp-card ul { padding-left: 22px; } .kp-card li { margin: 6px 0; font-size: 14pt; }
+.link-bar { border: 2px dashed #d5cef0; border-radius: 10px; padding: 12px 16px; margin-top: 14px; background: #faf8ff; font-size: 13pt; color: #5a4ac7; }
+.kwd { background: #ffeb3b; padding: 1px 4px; border-radius: 3px; }
+.tag-zhongkao { background: #f39c12; color: #fff; border-radius: 12px; padding: 2px 10px; font-size: 11pt; display: inline-block; margin-right: 4px; }
+.tag-value { background: #e74c3c; color: #fff; border-radius: 12px; padding: 2px 10px; font-size: 11pt; display: inline-block; margin-right: 4px; }
+.tag-soc { background: #3498db; color: #fff; border-radius: 12px; padding: 2px 10px; font-size: 11pt; display: inline-block; margin-right: 4px; }
+
+/* ========== 手风琴 + deep-card ========== */
+.acc-group { margin-bottom: 16px; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+.acc-group-hd { display: flex; justify-content: space-between; align-items: center; padding: 16px 22px; cursor: pointer; user-select: none; transition: all 0.25s; }
+.acc-group-hd.pt1 { background: linear-gradient(135deg, #3498db, #5dade2); }
+.acc-group-hd.pt2 { background: linear-gradient(135deg, #e67e22, #f0ad4e); }
+.acc-group-hd.pt3 { background: linear-gradient(135deg, #8e44ad, #a569bd); }
+.acc-group-hd h3 { color: #fff; font-size: 15pt; margin: 0; }
+.acc-group-hd .acc-arrow { color: #fff; font-size: 18pt; transition: transform 0.3s; }
+.acc-group.open .acc-arrow { transform: rotate(180deg); }
+.acc-group-bd { display: none; background: #fff; border: 1px solid #eee; border-top: none; }
+.acc-group.open .acc-group-bd { display: block; }
+.acc-mastered { display: flex; justify-content: flex-end; padding: 10px 22px; background: #faf8ff; border-top: 1px solid #eee; }
+.acc-mastered button { background: var(--green); color: #fff; border: none; border-radius: 16px; padding: 6px 16px; font-size: 12pt; cursor: pointer; transition: all 0.2s; }
+.acc-mastered button:hover { transform: scale(1.05); }
+.acc-mastered button.done { background: #ccc; pointer-events: none; }
+.deep-card { margin: 10px 18px 10px; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
+.deep-card-hd { background: linear-gradient(135deg, #e67e22, #f0ad4e); color: #fff; padding: 10px 16px; font-size: 13.5pt; font-weight: 700; cursor: pointer; user-select: none; }
+.deep-card-bd { display: none; background: #fff; padding: 14px 18px; border: 1px solid #eee; border-top: none; font-size: 13pt; }
+.deep-card-bd.show { display: block; }
+.diff-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13pt; }
+.diff-table th { background: linear-gradient(135deg, #7c6cf0, #5a4ac7); color: #fff; padding: 10px 12px; text-align: center; }
+.diff-table td { padding: 8px 12px; border: 1px solid var(--border); text-align: center; }
+.diff-table tr:nth-child(even) { background: #faf8ff; }
+
+/* ========== Page3 栏目筛选系统 ========== */
+.filter-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+.filter-chip { padding: 6px 14px; border: 2px solid var(--border); border-radius: 20px; background: #fff; font-size: 12pt; cursor: pointer; transition: all 0.2s; font-weight: 600; color: #5a4ac7; }
+.filter-chip:hover { border-color: var(--primary); background: #f0edff; }
+.filter-chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.col-box { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 18px; box-shadow: 0 2px 8px rgba(124,108,240,0.06); transition: all 0.3s; }
+.col-box.filtered-out { display: none; }
+.col-header { background: linear-gradient(135deg, #7c6cf0, #5a4ac7); color: #fff; padding: 10px 20px; font-size: 15pt; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+.col-header .col-toggle { font-size: 16pt; transition: transform 0.3s; }
+.col-box.open .col-toggle { transform: rotate(180deg); }
+.col-body { display: none; padding: 16px 20px; background: #fff; font-size: 13.5pt; }
+.col-box.open .col-body { display: block; }
+
+/* ========== Page4 课堂训练 ========== */
+.score-banner { background: linear-gradient(135deg, #f0edff, #e0daff); border-radius: 12px; padding: 14px 20px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; border: 1px solid var(--border); }
+.score-number { font-size: 22pt; font-weight: 700; color: var(--primary-dark); }
+.score-reset { background: transparent; border: 2px solid var(--primary); color: var(--primary); border-radius: 16px; padding: 4px 14px; font-size: 12pt; cursor: pointer; transition: all 0.2s; }
+.score-reset:hover { background: var(--primary); color: #fff; }
+.exercise { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px; margin-bottom: 18px; }
+.q-text { font-size: 14pt; margin: 10px 0 6px; }
+.options label { display: block; padding: 8px 14px; margin: 4px 0; border: 1px solid var(--border); border-radius: 8px; cursor: pointer; font-size: 14pt; transition: all 0.2s; background: #faf8ff; }
+.options label:hover { background: #f0edff; border-color: var(--primary); }
+.options label.disabled { pointer-events: none; }
+.options label.correct { background: #d4efdf; border-color: var(--green); color: var(--green); font-weight: 700; }
+.options label.wrong { background: #fadbd8; border-color: var(--red); color: var(--red); }
+.source-material { border-left: 4px solid var(--primary); padding: 8px 14px; margin: 8px 0; background: #faf8ff; font-size: 13pt; }
+.source-ref { text-align: right; color: #888; font-size: 10pt; margin-bottom: 8px; }
+
+/* ========== 答案区（通用） ========== */
+.a { display: none; background: #f0edff; border: 1px solid #d5cef0; border-radius: 8px; padding: 12px 16px; margin: 10px 0; font-size: 14pt; }
+.a.show { display: block; }
+.ans-btn { background: var(--primary); color: #fff; border: none; border-radius: 20px; padding: 6px 18px; font-size: 12pt; cursor: pointer; margin: 6px 0; transition: all 0.2s; }
+.ans-btn:hover { transform: scale(1.05); background: #5a4ac7; }
+
+/* ========== Page5 知识结构图 ========== */
+.kg-wrap-simple { background: #fff; border-radius: 14px; padding: 24px; max-width: 700px; margin: 0 auto; box-shadow: 0 2px 12px rgba(124,108,240,0.08); }
+.kg-title { text-align: center; font-size: 17pt; font-weight: 700; color: var(--primary-dark); margin-bottom: 20px; }
+.kg-chain { display: flex; flex-direction: column; align-items: center; }
+.kg-node { width: 90%; border-radius: 12px; padding: 16px 20px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.06); cursor: pointer; transition: all 0.3s; position: relative; }
+.kg-node:hover { transform: scale(1.03); box-shadow: 0 4px 20px rgba(124,108,240,0.25); }
+.kg-node:active { transform: scale(0.98); }
+.kg-node.left { align-self: flex-start; } .kg-node.right { align-self: flex-end; }
+.kg-node.c1 { background: #e8e0ff; border: 2px solid #7c6cf0; }
+.kg-node.c2 { background: #fff3e0; border: 2px solid #f0ad4e; }
+.kg-node.c3 { background: #e0f2e9; border: 2px solid #27ae60; }
+.kg-node.c4 { background: #fdecea; border: 2px solid #e74c3c; }
+.kg-node strong { display: block; font-size: 14pt; margin: 6px 0; }
+.kg-node p { font-size: 12pt; color: #555; margin: 4px 0; }
+.kg-icon { font-size: 22pt; }
+.kg-arrow { font-size: 20pt; color: var(--primary); margin: 4px 0; }
+@keyframes kgPulse { 0%, 100% { box-shadow: 0 2px 8px rgba(0,0,0,0.06); } 50% { box-shadow: 0 2px 20px rgba(124,108,240,0.18); } }
+.kg-node.pulse { animation: kgPulse 3s ease-in-out infinite; }
+.kg-expand-badge { position: absolute; top: -10px; right: -8px; background: var(--primary); color: #fff; font-size: 11pt; font-weight: 600; padding: 3px 10px 3px 8px; border-radius: 12px; box-shadow: 0 2px 8px rgba(124,108,240,0.35); white-space: nowrap; transition: all 0.3s; z-index: 2; }
+.kg-expand-badge .badge-arrow { display: inline-block; margin-right: 3px; transition: transform 0.3s; }
+.kg-node.expanded .kg-expand-badge { background: #27ae60; box-shadow: 0 2px 8px rgba(39,174,96,0.35); }
+.kg-node.expanded .kg-expand-badge .badge-arrow { transform: rotate(180deg); }
+.kg-detail { max-height: 0; overflow: hidden; font-size: 12pt; color: #666; margin-top: 0; padding-top: 0; border-top: none; transition: all 0.4s ease; }
+.kg-node.expanded .kg-detail { max-height: 300px; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #ddd; }
+.kg-node.expanded { animation: none; }
+.kg-hint-banner { background: linear-gradient(135deg, #e8e0ff, #f3e8ff); border: 1.5px dashed var(--primary); border-radius: 10px; padding: 10px 18px; margin-bottom: 18px; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 13pt; font-weight: 600; color: var(--primary-dark); }
+.kg-hint-banner .hint-click { display: inline-block; background: var(--primary); color: #fff; padding: 2px 10px; border-radius: 10px; font-size: 12pt; margin: 0 4px; }
+.kg-rules-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+.kg-rule { padding: 10px 14px; border-radius: 10px; font-size: 12.5pt; text-align: center; font-weight: 600; }
+.kg-rule.r1 { background: #e8e0ff; color: #5a4ac7; }
+.kg-rule.r2 { background: #fff3e0; color: #e67e22; }
+.kg-rule.r3 { background: #e0f2e9; color: #27ae60; }
+.kg-rule.r4 { background: #fdecea; color: #e74c3c; }
+
+/* ========== 五关交互组件 ========== */
+/* ① 拖拽排序 */
+.sort-pool { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; justify-content: center; }
+.sort-item { padding: 8px 16px; background: #fff; border: 2px solid var(--primary); border-radius: 10px; cursor: grab; font-weight: 700; font-size: 13pt; color: #5a4ac7; user-select: none; transition: all 0.2s; }
+.sort-item:active { cursor: grabbing; }
+.sort-item.dragging { opacity: 0.35; }
+.sort-item.placed { background: #e0daff; cursor: default; pointer-events: none; opacity: 0.6; }
+.sort-slots { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; justify-content: center; }
+.sort-slot { min-width: 90px; min-height: 46px; border: 2px dashed #dcd4f5; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 12pt; transition: all 0.2s; background: #faf8ff; position: relative; }
+.sort-slot.filled { border-style: solid; background: #f0edff; }
+.sort-slot.correct { border-color: var(--green); background: #d4efdf; }
+.sort-slot.wrong { border-color: var(--red); background: #fadbd8; }
+.sort-slot .slot-label { position: absolute; top: -20px; font-size: 10pt; color: #999; white-space: nowrap; }
+.sort-check-btn { display: block; margin: 10px auto; }
+.sort-result { display: none; text-align: center; padding: 8px; border-radius: 8px; margin-top: 8px; font-weight: 700; font-size: 13pt; }
+.sort-result.show { display: block; }
+.sort-result.pass { background: #d4efdf; color: var(--green); border: 1px solid var(--green); }
+.sort-result.fail { background: #fadbd8; color: var(--red); border: 1px solid var(--red); }
+/* ② 填空填词 */
+.fill-blank-wrap { margin: 14px 0; }
+.fill-blank-row { display: flex; align-items: center; margin: 8px 0; font-size: 13pt; flex-wrap: wrap; gap: 6px; }
+.fill-input { width: 110px; padding: 8px 12px; border: 2px solid #dcd4f5; border-radius: 8px; font-size: 13pt; text-align: center; transition: all 0.2s; background: #faf8ff; }
+.fill-input:focus { border-color: var(--primary); outline: none; box-shadow: 0 0 0 3px rgba(124,108,240,0.15); }
+.fill-input.correct { border-color: var(--green); background: #d4efdf; color: var(--green); font-weight: 700; }
+.fill-input.wrong { border-color: var(--red); background: #fadbd8; color: var(--red); }
+/* ③ 连线匹配 */
+.match-area { background: #faf8ff; border-radius: 12px; padding: 16px; margin: 12px 0; border: 1px solid var(--border); }
+.match-cols { display: flex; gap: 30px; justify-content: center; flex-wrap: wrap; }
+.match-col { display: flex; flex-direction: column; gap: 8px; min-width: 110px; }
+.match-col-label { text-align: center; font-weight: 700; font-size: 12pt; color: var(--primary-dark); margin-bottom: 4px; }
+.match-item { padding: 10px 14px; border-radius: 10px; font-size: 12pt; cursor: pointer; transition: all 0.2s; border: 2px solid #dcd4f5; background: #fff; text-align: center; }
+.match-item.selected { border-color: var(--primary); background: #f0edff; box-shadow: 0 0 0 3px rgba(124,108,240,0.2); }
+.match-item.matched { border-color: var(--green); background: #d4efdf; color: var(--green); cursor: default; opacity: 0.75; }
+/* ④ SVG 地图标注 */
+.map-zone { position: relative; width: 100%; max-width: 520px; margin: 14px auto; background: #faf8ff; border: 2px solid var(--border); border-radius: 14px; padding: 16px; text-align: center; }
+.map-instruction { font-size: 11pt; color: #888; margin-bottom: 8px; }
+.map-marker { cursor: pointer; transition: all 0.2s; }
+.map-marker:hover { filter: brightness(0.9); }
+.map-checklist { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 10px; }
+.map-check-item { font-size: 11pt; padding: 4px 10px; border-radius: 8px; background: #fff; border: 1px solid var(--border); transition: all 0.2s; }
+.map-check-item.done { background: #d4efdf; border-color: var(--green); color: var(--green); }
+/* ⑤ 翻转卡 */
+.flash-section { margin: 18px 0; }
+.flash-section-title { text-align: center; font-size: 13pt; color: var(--primary-dark); margin-bottom: 10px; font-weight: 700; }
+.flash-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; }
+.flash-card { perspective: 700px; height: 140px; cursor: pointer; }
+.flash-inner { position: relative; width: 100%; height: 100%; transition: transform 0.5s; transform-style: preserve-3d; }
+.flash-card.flipped .flash-inner { transform: rotateY(180deg); }
+.flash-front, .flash-back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 12px; display: flex; align-items: center; justify-content: center; padding: 10px; font-size: 11pt; text-align: center; }
+.flash-front { background: linear-gradient(135deg,#7c6cf0,#5a4ac7); color: #fff; font-weight: 700; }
+.flash-back { background: #fff; color: #333; transform: rotateY(180deg); border: 2px solid var(--primary); font-size: 10.5pt; line-height: 1.5; }
+/* 关卡通过动画 */
+.stage-done { display: none; background: linear-gradient(135deg,#d4efdf,#a9dfbf); border: 2px solid var(--green); border-radius: 14px; padding: 14px 18px; margin: 12px 0; text-align: center; font-size: 14pt; font-weight: 700; color: var(--green); animation: fadeInUp 0.4s ease; }
+.stage-done.show { display: block; }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ========== 结束页 ========== */
+.recap-section { margin-bottom: 24px; }
+.recap-title { text-align: center; font-size: 17pt; font-weight: 700; color: var(--primary-dark); margin-bottom: 16px; }
+.recap-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.recap-card { background: #fff; border-radius: 14px; padding: 20px 16px 14px; border: 1px solid var(--border); box-shadow: 0 3px 12px rgba(124,108,240,0.08); position: relative; text-align: left; }
+.recap-card-num { position: absolute; top: -12px; left: 16px; width: 28px; height: 28px; border-radius: 50%; background: var(--primary); color: #fff; font-size: 14pt; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.recap-card h3 { font-size: 14pt; font-weight: 700; color: var(--primary-dark); margin: 4px 0 10px; padding-bottom: 8px; border-bottom: 2px solid var(--primary-light); }
+.recap-card ul { list-style: none; padding: 0; }
+.recap-card ul li { font-size: 12.5pt; line-height: 1.7; padding: 4px 0 4px 18px; position: relative; color: #444; }
+.recap-card ul li::before { content: '▸'; position: absolute; left: 0; top: 4px; color: var(--primary); font-size: 10pt; }
+.recap-card ul li strong { color: var(--primary-dark); }
+.bottom-nav { display: flex; justify-content: space-between; align-items: center; background: #fff; padding: 14px 20px; margin: 20px 0; border-radius: 12px; box-shadow: 0 2px 10px rgba(124,108,240,0.08); font-size: 12pt; }
+.bottom-nav a { color: #5a4ac7; text-decoration: none; }
+.bottom-nav .nav-center { font-weight: 700; color: var(--primary-dark); }
+footer { text-align: center; padding: 20px 0 10px; border-top: 2px solid var(--border); margin-top: 24px; font-size: 12pt; color: #999; }
+footer p { margin: 4px 0; }
+
+/* ========== 响应式 ========== */
+@media (max-width: 680px) {
+  .recap-grid { grid-template-columns: 1fr; }
+  .flash-grid { grid-template-columns: 1fr 1fr; }
+  .learn-target .target-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============ page0 封面 ============ -->
+<div class="page-slide active" id="page0">
+  <div class="hero-wrap">
+    <div class="hero-unit">第三单元 · 明清时期（至鸦片战争前）：统一多民族封建国家的巩固与发展</div>
+    <h1>第15课 · 明朝的统治</h1>
+    <div class="hero-sub">统编版初中历史  七年级下册</div>
+  </div>
+  <div class="learn-target" id="learnTargets">
+    <h3>🎯 学习目标（点击标记已了解 → 闯关解锁知识要点）</h3>
+    <div class="target-grid">
+      <div class="target-item" onclick="toggleTarget(this)" data-id="t1">🕐 <strong>时空观念：</strong>知道明朝建立、靖难之役与迁都北京的时间线，能读《明朝形势图（1433年）》</div>
+      <div class="target-item" onclick="toggleTarget(this)" data-id="t2">📜 <strong>史料实证：</strong>依据《皇明祖训·祖训首章》等材料说明明太祖废除丞相的原因</div>
+      <div class="target-item" onclick="toggleTarget(this)" data-id="t3">🔍 <strong>历史解释：</strong>理解废丞相、设三司、厂卫、八股取士等措施与君主专制强化的关系</div>
+      <div class="target-item" onclick="toggleTarget(this)" data-id="t4">❤️ <strong>家国情怀：</strong>认识明朝对东北、西藏等边疆的有效管理，理解统一多民族国家的巩固</div>
+    </div>
+    <div class="stage-done" id="targetsDone">✅ 学习目标已全部了解，可以开始学习！</div>
+  </div>
+  <button class="start-btn" onclick="goPage(1)">📖 开始学习 →</button>
+</div>
+
+<!-- ============ page1 知识要点 + 五关闯关 ============ -->
+<div class="page-slide" id="page1">
+  <div class="slide-header">
+    <div class="module-num">模块一</div>
+    <div class="module-title">知识要点 · 闯关解锁</div>
+  </div>
+  <div class="stage-progress-wrap">
+    <div class="stage-progress-text">
+      <span>🏆 学习进度</span><strong id="stageProgressLabel">0/5 关完成</strong>
+    </div>
+    <div class="stage-progress-bar-bg">
+      <div class="stage-progress-bar-fill" id="stageProgressBar" style="width:0%"></div>
+    </div>
+  </div>
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTabV2('tab1')">一、明朝的建立</button>
+    <button class="tab-btn" onclick="switchTabV2('tab2')">二、强化皇权</button>
+    <button class="tab-btn" onclick="switchTabV2('tab3')">三、科举变化与民族关系</button>
+  </div>
+
+  <!-- ===== Tab1：明朝的建立 + ①拖拽排序 + 翻转卡 ===== -->
+  <div class="kp-card tab-panel active" id="tab1">
+    <div class="timeline-bar">1351 黄河下游农民起义　→　1368 朱元璋建明、定都应天府　→　攻占元大都　→　靖难之役　→　1421 迁都北京</div>
+    <h3>一、明朝的建立</h3>
+    <ul>
+      <li><span class="kwd">元末起义</span>：元朝末年，政治十分腐败，各级官吏竭力搜刮民财，导致社会动荡，民不聊生。1351年，黄河下游地区爆发农民起义，很快发展到江淮地区，出现了多支反元队伍。</li>
+      <li><span class="kwd">明朝建立</span>：其中，朱元璋领导的队伍逐步强大，先是消灭南方群雄，然后向北进军。<span class="kwd">1368年，朱元璋称帝，建立明朝，定都应天府</span>，他就是明太祖。随后，明军攻占元大都，结束了元朝的统治。</li>
+      <li><span class="kwd">靖难与迁都</span>：明太祖去世后，建文帝继位，采取"削藩"政策。明太祖之子燕王朱棣发动"<span class="kwd">靖难之役</span>"，夺取帝位，他就是明成祖。1421年，明成祖为加强北方的防御力量，迁都北京。</li>
+    </ul>
+    <div class="link-bar">📌 <strong>中考常考：</strong>1368年朱元璋（明太祖）称帝建明、定都应天府；明军攻占元大都结束元朝统治；朱棣发动"靖难之役"夺取帝位，1421年明成祖迁都北京以加强北方防御力量。第三单元时间轴：1368明朝建立→1405郑和首次下西洋→1421迁都北京→1644李自成起义军推翻明朝、清军入关。<span class="tag-zhongkao">中考链接</span></div>
+
+    <!-- ① 拖拽排序 -->
+    <div class="challenge-title">🎮 挑战一：请将明朝建立与巩固的大事按顺序拖入槽位</div>
+    <div class="sort-pool" id="sortPool1">
+      <span class="sort-item" draggable="true" data-sortkey="k1351" id="item_k1351">1351年 黄河下游地区爆发农民起义</span>
+      <span class="sort-item" draggable="true" data-sortkey="k1368" id="item_k1368">1368年 朱元璋称帝建明，定都应天府</span>
+      <span class="sort-item" draggable="true" data-sortkey="kdadu" id="item_kdadu">明军攻占元大都，结束元朝统治</span>
+      <span class="sort-item" draggable="true" data-sortkey="kfeichengxiang" id="item_kfeichengxiang">明太祖废丞相、六部直接向皇帝负责，设锦衣卫</span>
+      <span class="sort-item" draggable="true" data-sortkey="kjingnan" id="item_kjingnan">燕王朱棣发动"靖难之役"，夺取帝位</span>
+      <span class="sort-item" draggable="true" data-sortkey="k1421" id="item_k1421">1421年 明成祖为加强北方防御力量迁都北京</span>
+    </div>
+    <div class="sort-slots">
+      <div class="sort-slot" data-slot="0"><span class="slot-label">第1步</span></div>
+      <div class="sort-slot" data-slot="1"><span class="slot-label">第2步</span></div>
+      <div class="sort-slot" data-slot="2"><span class="slot-label">第3步</span></div>
+      <div class="sort-slot" data-slot="3"><span class="slot-label">第4步</span></div>
+      <div class="sort-slot" data-slot="4"><span class="slot-label">第5步</span></div>
+      <div class="sort-slot" data-slot="5"><span class="slot-label">第6步</span></div>
+    </div>
+    <button class="ans-btn sort-check-btn" onclick="checkSort()">✅ 提交排序</button>
+    <div class="sort-result" id="sortResult"></div>
+    <div class="stage-done" id="stageSortDone">🎉 第①关通过！时序逻辑已掌握</div>
+
+    <!-- 翻转卡 -->
+    <div class="flash-section">
+      <div class="flash-section-title">🧠 核心概念翻转卡（点击翻面）</div>
+      <div class="flash-grid">
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">明太祖朱元璋</div><div class="flash-back">元朝末年政治腐败、民不聊生，1351年黄河下游爆发农民起义，朱元璋领导的队伍逐步强大，先消灭南方群雄再向北进军。1368年称帝建立明朝、定都应天府，随后明军攻占元大都结束元朝统治。《明史》评价他"武定祸乱，文致太平"。<span class="tag-zhongkao">中考链接</span></div></div></div>
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">靖难之役</div><div class="flash-back">明太祖去世后建文帝继位，采取"削藩"政策；明太祖之子燕王朱棣发动"靖难之役"夺取帝位，他就是明成祖。1421年明成祖为加强北方的防御力量迁都北京，此后北京成为明朝政治中心。<span class="tag-value">时空观念</span></div></div></div>
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">第三单元时间轴</div><div class="flash-back">1368年明朝建立；1405年郑和首次下西洋；1421年明成祖朱棣迁都北京；1644年李自成起义军推翻明朝、清军入关开始建立全国性政权；1662年郑成功收复台湾；1689年中俄签订《尼布楚条约》；1757年广州一口通商。单元主题：统一多民族封建国家的巩固与发展。<span class="tag-value">时空观念</span></div></div></div>
+      </div>
+    </div>
+    <div class="stage-done" id="stageFlipsDone">🎉 第⑤关通过！概念翻转卡已全部查看</div>
+  </div>
+
+  <!-- ===== Tab2：强化皇权 + ②填空 + 翻转卡 ===== -->
+  <div class="kp-card tab-panel" id="tab2">
+    <div class="timeline-bar">中央 废丞相、六部直属皇帝、五军都督府与兵部　→　设内阁　→　设厂卫　→　地方 三司分权、分封诸子为王</div>
+    <h3>二、强化皇权</h3>
+    <ul>
+      <li><span class="kwd">改革缘由</span>：明太祖认为，元朝灭亡是由于地方分权和朝臣权力过大。为巩固统治，他在积极恢复发展社会经济的同时，在政治上采取一系列措施，从中央到地方全面改革官制，以强化皇权。</li>
+      <li><span class="kwd">中央官制</span>：在中央，明太祖<span class="kwd">废除丞相</span>，提升吏、户、礼、兵、刑、工<span class="kwd">六部</span>职权，使六部直接向皇帝负责。为分散兵权，明太祖把原来的大都督府分为中、左、右、前、后<span class="kwd">五军都督府</span>，将军队调动和武官任命的权力统归兵部。</li>
+      <li><span class="kwd">内阁与厂卫</span>：明太祖任命翰林院官员到宫城内的文渊阁供职，协助皇帝批阅文件、提供咨询，故称<span class="kwd">内阁</span>。明太祖设立了由皇帝直接指挥的<span class="kwd">锦衣卫</span>，掌管侍卫、侦察、缉捕、刑狱诸事；后来明成祖设立东厂，明宪宗设立西厂。这几个机构合称"<span class="kwd">厂卫</span>"，互不统属，成为皇帝的耳目和爪牙。</li>
+      <li><span class="kwd">地方官制</span>：在地方，明太祖将原来行中书省的权力一分为三，设立<span class="kwd">三司</span>，互不统属。明太祖还先后分封诸子为王，驻守各地，监控地方，巩固皇室。</li>
+      <li><span class="kwd">特点与祖制</span>：中央和地方各部门既互不统属，又互相牵制，各自直接向皇帝负责。这样就使<span class="kwd">皇权高度集中，君主专制大为加强</span>。在实现大权独揽后，明太祖立下"祖制"，明确规定子孙不得改变他的做法。</li>
+    </ul>
+    <div class="link-bar">📌 <strong>中考常考：</strong>明太祖废丞相、六部直接向皇帝负责；五军都督府与兵部分散兵权；内阁协助批阅文件、提供咨询；锦衣卫与东厂西厂合称"厂卫"，是皇帝耳目和爪牙；地方设三司互不统属、分封诸子为王；官制改动最突出的特点是权力的分散与制衡，使皇权高度集中、君主专制大为加强。<span class="tag-zhongkao">中考链接</span></div>
+
+    <!-- ② 填空填词 -->
+    <div class="challenge-title">🎮 挑战二：填写下列关键词（强化皇权的措施）</div>
+    <div class="fill-blank-wrap" id="fillBlanks">
+      <div class="fill-blank-row">1. 1368年，朱元璋称帝建立明朝，定都 <input type="text" class="fill-input" data-answer="应天府" placeholder="填都城"> 。</div>
+      <div class="fill-blank-row">2. 在中央，明太祖废除 <input type="text" class="fill-input" data-answer="丞相" placeholder="填官职"> ，提升六部职权，使六部直接向皇帝负责。</div>
+      <div class="fill-blank-row">3. 明太祖设立了由皇帝直接指挥的 <input type="text" class="fill-input" data-answer="锦衣卫" placeholder="填机构"> ，掌管侍卫、侦察、缉捕、刑狱诸事。</div>
+      <div class="fill-blank-row">4. 在地方，明太祖将原来行中书省的权力一分为三，设立 <input type="text" class="fill-input" data-answer="三司" placeholder="填机构"> ，互不统属。</div>
+      <div class="fill-blank-row">5. 明朝科举考试答卷须分成八个部分，后四部分各有两股对仗文字，因此称为 <input type="text" class="fill-input" data-answer="八股文" placeholder="填文体"> 。</div>
+    </div>
+    <button class="ans-btn" onclick="checkFillBlanks()" style="display:block;margin:10px auto;">✅ 提交答案</button>
+    <div class="sort-result" id="fillResult"></div>
+    <div class="stage-done" id="stageFillDone">🎉 第②关通过！关键词已掌握</div>
+
+    <!-- 翻转卡 -->
+    <div class="flash-section">
+      <div class="flash-section-title">🧠 核心概念翻转卡（点击翻面）</div>
+      <div class="flash-grid">
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">废除丞相</div><div class="flash-back">明太祖认为元朝灭亡是由于地方分权和朝臣权力过大，为巩固统治在中央废除丞相，提升吏、户、礼、兵、刑、工六部职权，使六部直接向皇帝负责；并把大都督府分为五军都督府，将军队调动和武官任命的权力统归兵部，以分散兵权。《皇明祖训》规定子孙不许立丞相。<span class="tag-zhongkao">中考链接</span></div></div></div>
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">内阁</div><div class="flash-back">明太祖废丞相后每天要处理很多公务，任命翰林院官员到宫城内的文渊阁供职，协助皇帝批阅文件、提供咨询，故称内阁。明中期以后皇帝多怠于朝政，内阁权力日益加重，权势居首的大学士称首辅，虽无丞相之名，却行丞相之权。<span class="tag-value">历史解释</span></div></div></div>
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">厂卫</div><div class="flash-back">明太祖设由皇帝直接指挥的锦衣卫，掌管侍卫、侦察、缉捕、刑狱诸事；明成祖设东厂，明宪宗设西厂。这几个机构合称"厂卫"，互不统属，成为皇帝的耳目和爪牙，是君主专制强化在监察与特务统治方面的表现。<span class="tag-value">历史解释</span></div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Tab3：科举变化 + 民族关系 + ③连线 + ④地图 + 翻转卡 ===== -->
+  <div class="kp-card tab-panel" id="tab3">
+    <div class="timeline-bar">四书五经命题、《四书章句集注》为标准　→　八股文禁锢思想　→　奴儿干都司管辖东北　→　1571隆庆和议</div>
+    <h3>三、科举考试的变化</h3>
+    <ul>
+      <li><span class="kwd">命题与释经</span>：明朝提倡尊孔崇儒，严格规定考试的题目必须出自"<span class="kwd">四书""五经"</span>；考生对题目的解释，必须以朱熹的<span class="kwd">《四书章句集注》</span>等为标准，不得随意发挥。</li>
+      <li><span class="kwd">八股文</span>：明朝科举考试对考试答卷的文体格式、段落划分以及文意，都有严格规定。一篇文章须分成八个部分，其中的后四部分各有两股对仗文字，因此称为"<span class="kwd">八股文</span>"。八股文形式呆板，脱离实际，禁锢思想，流弊日益严重。</li>
+      <li><span class="kwd">三级考试</span>：明清时期的科举考试分为乡试、会试和殿试三级，通过者分别获得举人、贡士、进士身份。乡试的竞争最为激烈，每三年一次，逢子、卯、午、酉年举行，考期在秋季八月；乡试考场称为贡院，位于江宁的江南贡院是全国规模最大的贡院，供考生考试的号舍有两万多间。</li>
+    </ul>
+    <h3>四、民族关系</h3>
+    <ul>
+      <li><span class="kwd">东北管理</span>：为加强对东北女真等部的直接管理，明成祖在黑龙江下游设<span class="kwd">奴儿干都司</span>。朝廷多次派人前去巡视。黑龙江、乌苏里江、松花江流域等地和库页岛，在明朝前期就已纳入有效管理。</li>
+      <li><span class="kwd">隆庆和议</span>：明初，活动于蒙古的各部与明朝时有战争。1571年，明朝封蒙古<span class="kwd">俺答汗</span>为王，并达成通贡和互市的协议。因这年是隆庆五年，史称"<span class="kwd">隆庆和议</span>"。它结束了明朝与蒙古约200年的敌对状态，此后明朝与蒙古之间很少爆发大规模战争。</li>
+    </ul>
+    <div class="link-bar">📌 <strong>中考常考：</strong>明朝科举题目必须出自"四书""五经"，解释以朱熹《四书章句集注》为标准；答卷文体为"八股文"，形式呆板、脱离实际、禁锢思想；明成祖设奴儿干都司管理东北女真等部，黑龙江、乌苏里江、松花江流域和库页岛在明朝前期已纳入有效管理；1571年"隆庆和议"结束明与蒙古约200年敌对状态。<span class="tag-zhongkao">中考链接</span></div>
+
+    <!-- ③ 连线匹配 -->
+    <div class="challenge-title">🎮 挑战三：将左侧人物/机构与右侧对应的史事配对（先点左，再点右）</div>
+    <div class="match-area">
+      <div class="match-cols">
+        <div class="match-col match-left">
+          <div class="match-col-label">人物/机构</div>
+          <div class="match-item match-left" data-match="a" onclick="selectMatch(this)">明太祖朱元璋</div>
+          <div class="match-item match-left" data-match="b" onclick="selectMatch(this)">明成祖朱棣</div>
+          <div class="match-item match-left" data-match="c" onclick="selectMatch(this)">锦衣卫</div>
+          <div class="match-item match-left" data-match="d" onclick="selectMatch(this)">内阁</div>
+          <div class="match-item match-left" data-match="e" onclick="selectMatch(this)">俺答汗</div>
+        </div>
+        <div class="match-col match-right">
+          <div class="match-col-label">史事</div>
+          <div class="match-item match-right" data-match="d" onclick="pairMatch(this)">翰林院官员在文渊阁供职，协助批阅文件、提供咨询</div>
+          <div class="match-item match-right" data-match="b" onclick="pairMatch(this)">发动"靖难之役"夺帝位，1421年迁都北京，设东厂与奴儿干都司</div>
+          <div class="match-item match-right" data-match="e" onclick="pairMatch(this)">1571年被明朝封为王，达成通贡互市协议</div>
+          <div class="match-item match-right" data-match="a" onclick="pairMatch(this)">1368年建明，废丞相、设锦衣卫、立下"祖制"</div>
+          <div class="match-item match-right" data-match="c" onclick="pairMatch(this)">皇帝直接指挥，掌管侍卫、侦察、缉捕、刑狱诸事</div>
+        </div>
+      </div>
+      <div class="sort-result" id="matchResult"></div>
+    </div>
+    <div class="stage-done" id="stageMatchDone">🎉 第③关通过！人物/机构与史事对应正确</div>
+
+    <!-- ④ 地图标注 -->
+    <div class="challenge-title">🎮 挑战四：在明朝形势示意地图上依次点击标注四处地点</div>
+    <div class="map-zone">
+      <div class="map-instruction">点击下方圆点，完成应天府（明初都城）、北京（1421年迁都）、奴儿干都司（管辖东北女真等部）、小琉球（今台湾）的标注</div>
+      <svg id="mapContainer" viewBox="0 0 400 300" width="100%" style="max-width:400px;">
+        <rect x="0" y="0" width="400" height="300" fill="#f0edff" rx="12"/>
+        <path d="M 70 100 Q 200 70 330 110" stroke="#b3a8ff" stroke-width="8" fill="none" stroke-linecap="round"/>
+        <text x="200" y="45" font-size="14" fill="#5a4ac7" text-anchor="middle">明朝形势（1433年）示意思考图</text>
+        <circle class="map-marker" data-point="pt-yingtian" cx="285" cy="160" r="13" fill="#fff" stroke="#7c6cf0" stroke-width="3"/>
+        <circle class="map-marker" data-point="pt-beijing" cx="305" cy="95" r="13" fill="#fff" stroke="#7c6cf0" stroke-width="3"/>
+        <circle class="map-marker" data-point="pt-nuergan" cx="345" cy="65" r="13" fill="#fff" stroke="#7c6cf0" stroke-width="3"/>
+        <circle class="map-marker" data-point="pt-liuqiu" cx="330" cy="225" r="13" fill="#fff" stroke="#7c6cf0" stroke-width="3"/>
+        <text x="55" y="265" font-size="12" fill="#5a4ac7">西</text>
+        <text x="300" y="265" font-size="12" fill="#5a4ac7">东</text>
+      </svg>
+      <div class="map-checklist" id="mapChecklist">
+        <span class="map-check-item" data-point="pt-yingtian">应天府（今江苏南京，明初都城）</span>
+        <span class="map-check-item" data-point="pt-beijing">北京（1421年明成祖迁都于此）</span>
+        <span class="map-check-item" data-point="pt-nuergan">奴儿干都司（治所在今黑龙江下游东岸的特林）</span>
+        <span class="map-check-item" data-point="pt-liuqiu">小琉球（今台湾）</span>
+      </div>
+    </div>
+    <div class="stage-done" id="stageMapDone">🎉 第④关通过！空间定位已掌握</div>
+
+    <!-- 翻转卡 -->
+    <div class="flash-section">
+      <div class="flash-section-title">🧠 核心概念翻转卡（点击翻面）</div>
+      <div class="flash-grid">
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">八股文</div><div class="flash-back">明朝科举考试对答卷的文体格式、段落划分以及文意都有严格规定，一篇文章须分成八个部分，其中后四部分各有两股对仗文字，因此称"八股文"。考试题目必须出自"四书""五经"，解释以朱熹《四书章句集注》等为标准。八股文形式呆板、脱离实际、禁锢思想，流弊日益严重。<span class="tag-zhongkao">中考链接</span></div></div></div>
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">奴儿干都司</div><div class="flash-back">明成祖为加强对东北女真等部的直接管理，在黑龙江下游设奴儿干都司，朝廷多次派人前去巡视。黑龙江、乌苏里江、松花江流域等地和库页岛，在明朝前期就已纳入有效管理，是统一多民族封建国家巩固与发展的重要史实。<span class="tag-value">家国情怀</span></div></div></div>
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">隆庆和议</div><div class="flash-back">明初活动于蒙古的各部与明朝时有战争。1571年（隆庆五年）明朝封蒙古俺答汗为王，并达成通贡和互市的协议，史称"隆庆和议"。它结束了明朝与蒙古约200年的敌对状态，此后明朝与蒙古之间很少爆发大规模战争，有利于边境安定与民族交往。<span class="tag-value">历史解释</span></div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ page2 重难点解析 ============ -->
+<div class="page-slide" id="page2">
+  <div class="slide-header">
+    <div class="module-num">模块二</div>
+    <div class="module-title">重难点解析</div>
+  </div>
+
+  <!-- 组1 -->
+  <div class="acc-group open" id="acc1">
+    <div class="acc-group-hd pt1" onclick="toggleAccGrp('acc1')">
+      <h3>重点一 · 明朝建立与强化皇权的措施</h3>
+      <span class="acc-arrow">▼</span>
+    </div>
+    <div class="acc-group-bd">
+      <div class="deep-card">
+        <div class="deep-card-hd">【基础理解】从中央到地方的官制改革</div>
+        <div class="deep-card-bd show">明太祖认为元朝灭亡是由于地方分权和朝臣权力过大，为巩固统治从中央到地方全面改革官制。中央：废除丞相，提升吏、户、礼、兵、刑、工六部职权，六部直接向皇帝负责；把大都督府分为中、左、右、前、后五军都督府，军队调动和武官任命权统归兵部，分散兵权；后设内阁协助批阅文件、提供咨询。地方：将行中书省权力一分为三设三司、互不统属，并分封诸子为王驻守各地、监控地方。此外设锦衣卫，与东厂、西厂合称"厂卫"，成为皇帝的耳目和爪牙。</div>
+      </div>
+      <div class="deep-card">
+        <div class="deep-card-hd">【联系拓展】官制改动的特点与影响</div>
+        <div class="deep-card-bd">最突出的特点：中央和地方各部门既互不统属、又互相牵制，各自直接向皇帝负责，即通过分权与制衡把权力集中到皇帝一人之手。影响：皇权高度集中，君主专制大为加强；实现大权独揽后明太祖立下"祖制"，规定子孙不得改变做法。废丞相后皇帝政务繁重促生内阁，明中期以后首辅"虽无丞相之名，却行丞相之权"；厂卫特务统治是皇权强化的极端表现，也埋下明朝中期以后政治腐朽、宦官专权的隐患。评价应一分为二：有利于统一与政局稳定，但束缚社会活力、阻碍制度创新。<span class="tag-value">唯物史观</span></div>
+      </div>
+      <div class="deep-card">
+        <div class="deep-card-hd">【素养提升】中考典型例题</div>
+        <div class="deep-card-bd">
+          <p><span class="tag-zhongkao">中考链接</span><strong>例题：</strong>明太祖为强化皇权在中央采取的措施是（　）A.设三司分权 B.废丞相、六部直接向皇帝负责 C.设奴儿干都司 D.实行八股取士</p>
+          <p>🎯 <strong>答案：B。</strong>废丞相、提升六部职权并使其直接向皇帝负责是中央官制改革的核心；A是地方措施（行中书省权力一分为三），C是民族关系/边疆管理措施，D是科举考试的变化。解题关键：把"中央—地方—思想文化—边疆"四类措施分清。</p>
+        </div>
+      </div>
+      <div class="acc-mastered"><button onclick="markMastered('acc1',this)">✅ 我已掌握</button></div>
+    </div>
+  </div>
+
+  <!-- 组2 -->
+  <div class="acc-group" id="acc2">
+    <div class="acc-group-hd pt2" onclick="toggleAccGrp('acc2')">
+      <h3>重点二 · 科举考试的变化（八股取士）</h3>
+      <span class="acc-arrow">▼</span>
+    </div>
+    <div class="acc-group-bd">
+      <div class="deep-card">
+        <div class="deep-card-hd">【基础理解】命题、释经与文体</div>
+        <div class="deep-card-bd">明朝提倡尊孔崇儒，严格规定考试题目必须出自"四书""五经"；考生对题目的解释必须以朱熹《四书章句集注》等为标准，不得随意发挥。明朝科举考试对答卷的文体格式、段落划分以及文意都有严格规定，一篇文章须分成八个部分，其中后四部分各有两股对仗文字，因此称"八股文"。明清科举分乡试、会试、殿试三级，通过者分别获得举人、贡士、进士身份；乡试每三年一次、逢子卯午酉年举行、考期在秋季八月，考场称贡院，江宁江南贡院规模最大、号舍两万多间。</div>
+      </div>
+      <div class="deep-card">
+        <div class="deep-card-hd">【联系拓展】从隋唐到明朝的科举变化</div>
+        <div class="deep-card-bd">隋朝创立科举制（隋文帝依才能取士、隋炀帝设进士科标志创立），唐朝完善（唐太宗增加考试科目、武则天创殿试武举），宋朝发展（大幅增加录取名额、提高进士地位，重文轻武形成文治局面）；明朝则走向僵化：命题限于"四书""五经"、释义以《四书章句集注》为标准、答卷固定为八股文。变化实质：由选拔人才的开放机制变为强化思想控制、服务于君主专制的工具。评价：八股文形式呆板、脱离实际、禁锢思想，流弊日益严重，束缚了知识分子的创造性，阻碍科技与社会进步。<span class="tag-value">历史解释</span></div>
+      </div>
+      <div class="deep-card">
+        <div class="deep-card-hd">【素养提升】中考典型例题</div>
+        <div class="deep-card-bd">
+          <p><span class="tag-zhongkao">中考链接</span><strong>例题：</strong>明朝科举考试答卷须分成八个部分、后四部分各有两股对仗文字，这种文体被称为（　）A.策论 B.八股文 C.骈文 D.词牌</p>
+          <p>🎯 <strong>答案：B。</strong>八股文形式呆板、脱离实际、禁锢思想，流弊日益严重；题目必须出自"四书""五经"、解释以朱熹《四书章句集注》等为标准，不得随意发挥。词牌是宋词曲调名（如"念奴娇""满江红"），注意与前课内容区分。</p>
+        </div>
+      </div>
+      <div class="acc-mastered"><button onclick="markMastered('acc2',this)">✅ 我已掌握</button></div>
+    </div>
+  </div>
+
+  <!-- 组3 -->
+  <div class="acc-group" id="acc3">
+    <div class="acc-group-hd pt3" onclick="toggleAccGrp('acc3')">
+      <h3>难点 · 民族关系与统一多民族国家的巩固</h3>
+      <span class="acc-arrow">▼</span>
+    </div>
+    <div class="acc-group-bd">
+      <div class="deep-card">
+        <div class="deep-card-hd">【基础理解】东北管理与隆庆和议</div>
+        <div class="deep-card-bd">为加强对东北女真等部的直接管理，明成祖在黑龙江下游设奴儿干都司，朝廷多次派人前去巡视；黑龙江、乌苏里江、松花江流域等地和库页岛，在明朝前期就已纳入有效管理——这是中央政权对东北地区实施有效管辖的重要史实。明初活动于蒙古的各部与明朝时有战争；1571年明朝封蒙古俺答汗为王，并达成通贡和互市的协议，因这年是隆庆五年，史称"隆庆和议"，它结束了明朝与蒙古约200年的敌对状态，此后明朝与蒙古之间很少爆发大规模战争。</div>
+      </div>
+      <div class="deep-card">
+        <div class="deep-card-hd">【联系拓展】《大明律》与单元主题</div>
+        <div class="deep-card-bd">朱元璋称吴王时着手制订法律，以唐朝法律为蓝本逐条讨论、反复修改，1397年正式颁行《大明律》；刑名包括笞、杖、徒、流、死，此外还有凌迟和充军等；将反对朝廷的各种行为定为"谋反""谋大逆"，一律按重罪加重原则处刑、不予赦免，还设"奸党"条惩治大臣结党。明朝中期以后政治日趋腐朽，宦官专权、厂卫横行，法制备受破坏。结合奴儿干都司、隆庆和议等史实可见：第三单元主题"统一多民族封建国家的巩固与发展"在明朝表现为对边疆的有效管辖、与北方民族的战和转化，以及君主专制空前的制度强化。<span class="tag-value">家国情怀</span></div>
+      </div>
+      <div class="deep-card">
+        <div class="deep-card-hd">【素养提升】中考典型例题</div>
+        <div class="deep-card-bd">
+          <p><span class="tag-zhongkao">中考链接</span><strong>例题：</strong>1571年明朝封蒙古俺答汗为王并达成通贡和互市的协议，史称（　）A.澶渊之盟 B.隆庆和议 C.宋夏和议 D.绍兴和议</p>
+          <p>🎯 <strong>答案：B。</strong>因这年是隆庆五年，史称"隆庆和议"，它结束了明朝与蒙古约200年的敌对状态。澶渊之盟是北宋与辽、宋夏和议是北宋与西夏、绍兴和议是南宋与金，均属第二单元（辽宋夏金元时期）史实，注意时代与对象的区分。<span class="tag-value">时空观念</span></p>
+        </div>
+      </div>
+      <div class="acc-mastered"><button onclick="markMastered('acc3',this)">✅ 我已掌握</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ page3 教材栏目解答 ============ -->
+<div class="page-slide" id="page3">
+  <div class="slide-header">
+    <div class="module-num">模块三</div>
+    <div class="module-title">教材栏目解答</div>
+  </div>
+  <div class="filter-bar">
+    <button class="filter-chip active" onclick="filterCol('all',this)">全部</button>
+    <button class="filter-chip" onclick="filterCol('导入',this)">导入</button>
+    <button class="filter-chip" onclick="filterCol('相关史事',this)">相关史事</button>
+    <button class="filter-chip" onclick="filterCol('材料研读',this)">材料研读</button>
+    <button class="filter-chip" onclick="filterCol('读地图',this)">读地图</button>
+    <button class="filter-chip" onclick="filterCol('想一想',this)">想一想</button>
+    <button class="filter-chip" onclick="filterCol('课后活动',this)">课后活动</button>
+    <button class="filter-chip" onclick="filterCol('知识拓展',this)">知识拓展</button>
+  </div>
+
+  <!-- 导入 -->
+  <div class="col-box" data-cat="导入">
+    <div class="col-header" onclick="toggleColBox(this)"><span>📖 导入：朱元璋与《明史》的评价</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p>元朝末年，淮河流域大旱，蝗灾肆虐，瘟疫流行。安徽凤阳一户朱姓人家，贫病交加，半个月内数人去世。家中的幼子勉强忍饥，出家为僧。他就是后来推翻元朝统治、建立明朝的朱元璋。《明史》对他的评价是"武定祸乱，文致太平"，肯定了朱元璋的文治武功。朱元璋建立明朝后，采取了哪些强化皇权的措施？</p>
+      <div class="a" id="ans-p3-import" style="font-size:12pt;"><strong>📝 参考：</strong>"武定祸乱"指朱元璋领导队伍消灭南方群雄、向北进军，1368年称帝建明、定都应天府，随后明军攻占元大都结束元朝统治；"文致太平"指他恢复发展社会经济、全面改革官制。强化皇权的措施：中央废丞相、六部直接向皇帝负责，分大都督府为五军都督府、兵权统归兵部，后设内阁；设锦衣卫（与东厂、西厂合称"厂卫"）；地方废行中书省设三司、分封诸子为王；科举命题限于"四书""五经"、答卷用八股文；立下"祖制"规定子孙不得改变。<span class="tag-zhongkao">中考链接</span></div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-import')">📝 查看解析</button>
+    </div>
+  </div>
+
+  <!-- 材料研读 -->
+  <div class="col-box" data-cat="材料研读">
+    <div class="col-header" onclick="toggleColBox(this)"><span>📖 材料研读：《皇明祖训·祖训首章》</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p>我朝罢丞相……事皆朝廷总之，所以稳当。以后子孙做皇帝时，并不许立丞相。臣下敢有奏请设立者，文武群臣即时劾奏，将犯人凌迟，全家处死。——《皇明祖训·祖训首章》</p>
+      <p><strong>问题：</strong>说说明太祖为什么强烈反对设立丞相。</p>
+      <div class="a" id="ans-p3-material1" style="font-size:12pt;"><strong>📝 参考：</strong>明太祖认为元朝灭亡是由于地方分权和朝臣权力过大，丞相权力过大威胁皇权、易导致朝臣专权与政局不稳；"事皆朝廷总之，所以稳当"表明废除丞相后一切政务由皇帝总揽，他认为这样才稳固。因此以祖训形式严禁子孙复立丞相，甚至规定对奏请设立者"凌迟，全家处死"，用极端手段把"皇权高度集中、君主专制大为加强"制度化、永久化。这则材料是研究明初强化皇权的直接史料，但也反映其以严刑维护专制的局限。<span class="tag-value">史料实证</span></div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-material1')">📝 查看参考答案</button>
+    </div>
+  </div>
+
+  <!-- 相关史事（内阁） -->
+  <div class="col-box" data-cat="相关史事">
+    <div class="col-header" onclick="toggleColBox(this)"><span>📖 相关史事：内阁的形成</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p>明太祖废除丞相后，每天要处理很多公务，即使日理万机也难以应付，建立新的中央辅政体制势在必行。明太祖任命翰林院官员到宫城内的文渊阁供职，协助皇帝批阅文件，提供咨询，故称内阁。明中期以后，皇帝多怠于朝政，内阁权力日益加重，尤其是权势居首的大学士被称为首辅，虽无丞相之名，却行丞相之权。</p>
+      <div class="a" id="ans-p3-story1" style="font-size:12pt;"><strong>📝 要点：</strong>废丞相后皇帝政务繁重，需要新的中央辅政体制，故明太祖任命翰林院官员到文渊阁供职、协助批阅文件并提供咨询，形成内阁；明中期以后皇帝多怠于朝政，内阁权力日益加重，首辅"虽无丞相之名，却行丞相之权"。说明高度集权的体制在实际运转中会产生新的辅政机构，内阁权力来源于皇帝信任而非制度授权，与丞相有本质区别。<span class="tag-value">历史解释</span></div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-story1')">📝 查看要点</button>
+    </div>
+  </div>
+
+  <!-- 想一想 -->
+  <div class="col-box" data-cat="想一想">
+    <div class="col-header" onclick="toggleColBox(this)"><span>💡 想一想：官制改动最突出的特点</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p><strong>问题：</strong>明太祖对中央和地方官制的改动，最突出的特点是什么？</p>
+      <div class="a" id="ans-p3-think1" style="font-size:12pt;"><strong>📝 参考：</strong>最突出的特点是"分权与制衡、权力集中于皇帝"：中央和地方各部门既互不统属，又互相牵制，各自直接向皇帝负责。具体表现为中央废丞相后六部直属皇帝、五军都督府与兵部分权，地方行中书省权力一分为三设三司互不统属，再以分封诸子为王监控地方、以厂卫为皇帝耳目爪牙。结果是皇权高度集中、君主专制大为加强；明太祖还立下"祖制"，明确规定子孙不得改变他的做法，使这一格局长期固定下来。<span class="tag-zhongkao">中考链接</span></div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-think1')">📝 查看参考答案</button>
+    </div>
+  </div>
+
+  <!-- 相关史事（科举三级） -->
+  <div class="col-box" data-cat="相关史事">
+    <div class="col-header" onclick="toggleColBox(this)"><span>📖 相关史事：明清科举三级与江南贡院</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p>明清时期的科举考试分为乡试、会试和殿试三级，通过者分别获得举人、贡士、进士身份。乡试的竞争最为激烈，每三年一次，逢子、卯、午、酉年举行，考期在秋季八月。乡试考试的考场称为贡院。位于江宁的江南贡院是全国规模最大的贡院，供考生考试的号舍有两万多间。</p>
+      <div class="a" id="ans-p3-story2" style="font-size:12pt;"><strong>📝 要点：</strong>明清科举三级：乡试（举人）、会试（贡士）、殿试（进士）；乡试每三年一次，逢子、卯、午、酉年秋季八月举行，竞争最激烈；考场称贡院，江宁江南贡院号舍两万多间、为全国规模最大。结合正文可知，考试题目限于"四书""五经"、解释以朱熹《四书章句集注》为标准、答卷用八股文，说明科举在制度上更为严密规范，同时在内容与形式上趋于僵化，成为禁锢思想、强化君主专制的工具。<span class="tag-value">历史解释</span></div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-story2')">📝 查看要点</button>
+    </div>
+  </div>
+
+  <!-- 读地图 -->
+  <div class="col-box" data-cat="读地图">
+    <div class="col-header" onclick="toggleColBox(this)"><span>🗺️ 读地图：明朝形势图（1433年）</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p><strong>问题：</strong>1. 找出明朝的都城与奴儿干都司的位置。2. 观察明朝北部边境与蒙古各部的分布。</p>
+      <p>图例：京师……今北京　南京……今江苏南京　小琉球……今台湾　奴儿干都司……治所在今黑龙江下游东岸的特林</p>
+      <div class="a" id="ans-p3-map1" style="font-size:12pt;"><strong>📝 参考：</strong>①明朝都城：明初定都应天府（今江苏南京，图中"南京"），1421年明成祖迁都北京（图中"京师"）；奴儿干都司治所在今黑龙江下游东岸的特林，是明成祖为加强对东北女真等部直接管理而设，朝廷多次派人巡视，黑龙江、乌苏里江、松花江流域等地和库页岛在明朝前期已纳入有效管理；图注"小琉球……今台湾"也反映明朝疆域与管辖范围。②北部边境与蒙古各部相邻，明初活动于蒙古的各部与明朝时有战争，故明成祖迁都北京以加强北方防御力量，并修筑长城；1571年"隆庆和议"后双方很少爆发大规模战争。读图可把"都城位置—边疆机构—民族关系"联系起来理解统一多民族国家的巩固。<span class="tag-value">时空观念</span></div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-map1')">📝 查看参考答案</button>
+    </div>
+  </div>
+
+  <!-- 课后活动 -->
+  <div class="col-box" data-cat="课后活动">
+    <div class="col-header" onclick="toggleColBox(this)"><span>✏️ 课后活动</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p>1. 列表整理明朝加强中央集权的措施。</p>
+      <p>2. 查阅资料，结合所学，说说科举制从隋唐到明朝的变化。</p>
+      <div class="a" id="ans-p3-activity1" style="font-size:12pt;"><strong>📝 第1题参考（按中央/地方/监察/思想四类列表）：</strong>①中央：废除丞相，六部直接向皇帝负责；分大都督府为中、左、右、前、后五军都督府，军队调动与武官任命权统归兵部；后设内阁协助批阅文件、提供咨询。②地方：废行中书省，权力一分为三设三司互不统属；分封诸子为王，驻守各地、监控地方。③监察特务：设锦衣卫（明太祖）、东厂（明成祖）、西厂（明宪宗），合称"厂卫"，互不统属，成为皇帝耳目和爪牙；颁行《大明律》设"奸党"条。④思想文化：科举题目出自"四书""五经"、以朱熹《四书章句集注》为标准，答卷用八股文。⑤特点与影响：各部门互不统属又互相牵制、各自直接向皇帝负责，皇权高度集中、君主专制大为加强；明太祖立"祖制"规定子孙不得改变。</div>
+      <div class="a" id="ans-p3-activity2" style="font-size:12pt;"><strong>📝 第2题参考：</strong>①隋朝创立：隋文帝依才能取士，隋炀帝设进士科标志科举制创立，打破门第限制、扩大选官范围；②唐朝完善：唐太宗增加考试科目、进士科逐渐成为最重要科目，武则天创立殿试和武举；③宋朝发展：大幅增加科举取士名额、提高进士地位，形成浓厚读书风气与文治局面；④明朝僵化：题目必须出自"四书""五经"，解释以朱熹《四书章句集注》等为标准、不得随意发挥，答卷固定为八股文（分八个部分、后四部分各有两股对仗文字），形式呆板、脱离实际、禁锢思想、流弊日益严重。总体趋势：由相对开放、重才学的选官制度，逐步演变为内容单一、形式僵化、服务于君主专制的思想控制工具。<span class="tag-value">历史解释</span></div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-activity1')">📝 查看第1题</button>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-activity2')">📝 查看第2题</button>
+    </div>
+  </div>
+
+  <!-- 知识拓展 -->
+  <div class="col-box" data-cat="知识拓展">
+    <div class="col-header" onclick="toggleColBox(this)"><span>📚 知识拓展：《大明律》</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p>朱元璋称吴王时，着手制订法律。朱元璋和臣属以唐朝法律为蓝本，逐条讨论，反复修改，1397年才正式颁行《大明律》。《大明律》的刑名包括笞、杖、徒、流、死，此外还有凌迟和充军等。《大明律》将反对朝廷的各种行为定为"谋反""谋大逆"，一律按重罪加重的原则处刑，不予赦免。明律还设有"奸党"条，以惩治大臣结党。明朝中期以后，政治日趋腐朽，宦官专权，厂卫横行，法制备受破坏。</p>
+      <div class="a" id="ans-p3-expand1" style="font-size:12pt;"><strong>📝 要点：</strong>《大明律》以唐律为蓝本，1397年正式颁行，刑名有笞、杖、徒、流、死及凌迟、充军等；把反对朝廷的行为定为"谋反""谋大逆"按重罪加重原则处刑且不予赦免，设"奸党"条惩治大臣结党——以法律手段强化皇权、维护专制统治。但明朝中期以后政治日趋腐朽、宦官专权、厂卫横行，法制备受破坏，说明在君主专制体制下法律难以真正约束权力。可与《皇明祖训》"不许立丞相"对照，理解明初制度设计中"以祖制与律法固化皇权"的特点。<span class="tag-value">唯物史观</span></div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-expand1')">📝 查看要点</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ page4 课堂训练 ============ -->
+<div class="page-slide" id="page4">
+  <div class="slide-header">
+    <div class="module-num">模块四</div>
+    <div class="module-title">课堂训练</div>
+  </div>
+  <div class="score-banner">
+    <div>
+      <div style="font-size:11pt;color:#888;">当前得分</div>
+      <div class="score-number" id="scoreVal">0</div>
+    </div>
+    <button class="score-reset" onclick="resetQuiz()">🔄 重新作答</button>
+  </div>
+
+  <!-- 选择题1 -->
+  <div class="exercise" id="q1">
+    <div class="q-text"><strong>1.</strong> 1368年称帝建立明朝、定都应天府，被《明史》评价为"武定祸乱，文致太平"的是（　）</div>
+    <div class="options">
+      <label onclick="optClick(this,'A','q1')">A. 朱元璋</label>
+      <label onclick="optClick(this,'B','q1')">B. 朱棣</label>
+      <label onclick="optClick(this,'C','q1')">C. 建文帝</label>
+      <label onclick="optClick(this,'D','q1')">D. 李自成</label>
+    </div>
+    <div class="a" id="ans-p4-q1" style="font-size:14pt;"><strong>答案：A。</strong>1368年朱元璋称帝，建立明朝，定都应天府，他就是明太祖；随后明军攻占元大都，结束了元朝的统治。朱棣发动"靖难之役"夺取帝位、1421年迁都北京；建文帝继位后采取"削藩"政策；李自成是明末农民起义领袖（1644年起义军推翻明朝）。<span class="tag-zhongkao">中考链接</span></div>
+    <button class="ans-btn" onclick="toggleAnswer('ans-p4-q1')">📝 查看解析</button>
+  </div>
+
+  <!-- 选择题2 -->
+  <div class="exercise" id="q2">
+    <div class="q-text"><strong>2.</strong> 明太祖为强化皇权，在中央废除、并使六部直接向皇帝负责的是（　）</div>
+    <div class="options">
+      <label onclick="optClick(this,'A','q2')">A. 六部</label>
+      <label onclick="optClick(this,'B','q2')">B. 内阁</label>
+      <label onclick="optClick(this,'C','q2')">C. 丞相</label>
+      <label onclick="optClick(this,'D','q2')">D. 三司</label>
+    </div>
+    <div class="a" id="ans-p4-q2" style="font-size:14pt;"><strong>答案：C。</strong>明太祖认为元朝灭亡是由于地方分权和朝臣权力过大，在中央废除丞相，提升吏、户、礼、兵、刑、工六部职权，使六部直接向皇帝负责；《皇明祖训》还规定子孙不许立丞相。六部是被提升职权的对象，内阁是废丞相后设立的辅政机构，三司是地方机构，注意区分。</div>
+    <button class="ans-btn" onclick="toggleAnswer('ans-p4-q2')">📝 查看解析</button>
+  </div>
+
+  <!-- 选择题3 -->
+  <div class="exercise" id="q3">
+    <div class="q-text"><strong>3.</strong> 由皇帝直接指挥、掌管侍卫侦察缉捕刑狱，后与东厂西厂合称"厂卫"的机构是（　）</div>
+    <div class="options">
+      <label onclick="optClick(this,'A','q3')">A. 市舶司</label>
+      <label onclick="optClick(this,'B','q3')">B. 奴儿干都司</label>
+      <label onclick="optClick(this,'C','q3')">C. 宣政院</label>
+      <label onclick="optClick(this,'D','q3')">D. 锦衣卫</label>
+    </div>
+    <div class="a" id="ans-p4-q3" style="font-size:14pt;"><strong>答案：D。</strong>明太祖设立由皇帝直接指挥的锦衣卫，掌管侍卫、侦察、缉捕、刑狱诸事；后来明成祖设东厂、明宪宗设西厂，合称"厂卫"，互不统属，成为皇帝的耳目和爪牙。市舶司是宋元管理海外贸易机构，奴儿干都司是明朝管理东北女真等部的机构，宣政院是元朝管理西藏军政要务的机构。<span class="tag-value">时空观念</span></div>
+    <button class="ans-btn" onclick="toggleAnswer('ans-p4-q3')">📝 查看解析</button>
+  </div>
+
+  <!-- 选择题4 -->
+  <div class="exercise" id="q4">
+    <div class="q-text"><strong>4.</strong> 明朝科举答卷须分成八个部分、后四部分各有两股对仗文字，这种文体是（　）</div>
+    <div class="options">
+      <label onclick="optClick(this,'A','q4')">A. 八股文</label>
+      <label onclick="optClick(this,'B','q4')">B. 策论</label>
+      <label onclick="optClick(this,'C','q4')">C. 骈文</label>
+      <label onclick="optClick(this,'D','q4')">D. 词牌</label>
+    </div>
+    <div class="a" id="ans-p4-q4" style="font-size:14pt;"><strong>答案：A。</strong>明朝科举对答卷的文体格式、段落划分以及文意都有严格规定，一篇文章须分成八个部分，其中后四部分各有两股对仗文字，因此称为"八股文"；八股文形式呆板、脱离实际、禁锢思想，流弊日益严重。词牌是宋词填词用的曲调名（如"念奴娇""满江红"），属第14课内容。<span class="tag-zhongkao">中考链接</span></div>
+    <button class="ans-btn" onclick="toggleAnswer('ans-p4-q4')">📝 查看解析</button>
+  </div>
+
+  <!-- 选择题5 -->
+  <div class="exercise" id="q5">
+    <div class="q-text"><strong>5.</strong> 1571年明朝封蒙古俺答汗为王并达成通贡和互市协议，史称（　）</div>
+    <div class="options">
+      <label onclick="optClick(this,'A','q5')">A. 澶渊之盟</label>
+      <label onclick="optClick(this,'B','q5')">B. 隆庆和议</label>
+      <label onclick="optClick(this,'C','q5')">C. 宋夏和议</label>
+      <label onclick="optClick(this,'D','q5')">D. 绍兴和议</label>
+    </div>
+    <div class="a" id="ans-p4-q5" style="font-size:14pt;"><strong>答案：B。</strong>因1571年是隆庆五年，史称"隆庆和议"，它结束了明朝与蒙古约200年的敌对状态，此后明朝与蒙古之间很少爆发大规模战争。澶渊之盟（北宋与辽）、宋夏和议（北宋与西夏）、绍兴和议（南宋与金）均属第二单元辽宋夏金元时期，解题关键是把"和议名称—朝代—对象"对应准确。<span class="tag-value">时空观念</span></div>
+    <button class="ans-btn" onclick="toggleAnswer('ans-p4-q5')">📝 查看解析</button>
+  </div>
+
+  <!-- 材料题1 -->
+  <div class="exercise" id="mq1">
+    <div class="q-text"><strong>材料题1（3则材料对比）</strong> 阅读材料，回答问题：</div>
+    <div class="source-material">材料一：我朝罢丞相……事皆朝廷总之，所以稳当。以后子孙做皇帝时，并不许立丞相。臣下敢有奏请设立者，文武群臣即时劾奏，将犯人凌迟，全家处死。——《皇明祖训·祖训首章》</div>
+    <div class="source-material">材料二：在中央，明太祖废除丞相，提升吏、户、礼、兵、刑、工六部职权，使六部直接向皇帝负责。为分散兵权，明太祖把原来的大都督府分为中、左、右、前、后五军都督府，将军队调动和武官任命的权力统归兵部。——据教材整理</div>
+    <div class="source-material">材料三：中央和地方各部门既互不统属，又互相牵制，各自直接向皇帝负责。这样就使皇权高度集中，君主专制大为加强。在实现大权独揽后，明太祖立下"祖制"，明确规定子孙不得改变他的做法。——据教材整理</div>
+    <div class="q-text">（1）据材料一指出明太祖反对设立丞相的理由及手段。</div>
+    <div class="q-text">（2）据材料二概括明太祖在中央分散权力的两项措施。</div>
+    <div class="q-text">（3）综合三则材料，概括明初官制改动的特点、影响并作简要评价。</div>
+    <div class="a" id="ans-p4-mat1" style="font-size:14pt;">
+      <p><strong>参考答案：</strong></p>
+      <p>（1）理由：认为元朝灭亡是由于地方分权和朝臣权力过大，丞相权力过大会威胁皇权；"事皆朝廷总之，所以稳当"表明一切政务由皇帝总揽才稳固。手段：立下祖训规定子孙做皇帝时不许立丞相，对奏请设立者由文武群臣即时劾奏、"凌迟，全家处死"，以严刑峻法固化制度。</p>
+      <p>（2）①废丞相，提升六部职权，使六部直接向皇帝负责（行政权分散）；②把大都督府分为中、左、右、前、后五军都督府，将军队调动和武官任命的权力统归兵部（兵权分散与制衡）。此外地方上废行中书省设三司、互不统属。</p>
+      <p>（3）特点：中央和地方各部门既互不统属、又互相牵制，各自直接向皇帝负责，即分权制衡、权力集中于皇帝。影响：皇权高度集中，君主专制大为加强；立"祖制"使格局长期固定；废丞相后政务繁重促生内阁，明中期后首辅"虽无丞相之名，却行丞相之权"。评价：有利于政令统一、政局稳定与统一多民族国家巩固，但权力过度集中、以厂卫与严刑维护专制，束缚社会活力、埋下宦官专权与政治腐朽的隐患，阻碍制度创新与社会进步。</p>
+    </div>
+    <button class="ans-btn" onclick="toggleAnswer('ans-p4-mat1');trackMatQ('mat1')">📝 查看答案</button>
+  </div>
+
+  <!-- 材料题2 -->
+  <div class="exercise" id="mq2">
+    <div class="q-text"><strong>材料题2</strong> 阅读材料，回答问题：</div>
+    <div class="source-material">材料一：明朝提倡尊孔崇儒，严格规定考试的题目必须出自"四书""五经"；考生对题目的解释，必须以朱熹的《四书章句集注》等为标准，不得随意发挥。……一篇文章须分成八个部分，其中的后四部分各有两股对仗文字，因此称为"八股文"。八股文形式呆板，脱离实际，禁锢思想，流弊日益严重。——据教材整理</div>
+    <div class="source-material">材料二：为加强对东北女真等部的直接管理，明成祖在黑龙江下游设奴儿干都司。……1571年，明朝封蒙古俺答汗为王，并达成通贡和互市的协议。因这年是隆庆五年，史称"隆庆和议"。它结束了明朝与蒙古约200年的敌对状态。——据教材整理</div>
+    <div class="q-text">（1）据材料一概括明朝科举考试的变化，并指出八股文的弊端。</div>
+    <div class="q-text">（2）据材料二概括明朝处理民族关系的两种方式及相关史实。</div>
+    <div class="q-text">（3）综合两则材料，说明本课如何体现第三单元主题。</div>
+    <div class="a" id="ans-p4-mat2" style="font-size:14pt;">
+      <p><strong>参考答案：</strong></p>
+      <p>（1）变化：提倡尊孔崇儒，题目必须出自"四书""五经"；解释以朱熹《四书章句集注》等为标准、不得随意发挥；答卷文体格式、段落划分、文意有严格规定，须分八个部分、后四部分各有两股对仗文字，即"八股文"。弊端：形式呆板、脱离实际、禁锢思想，流弊日益严重，束缚知识分子创造性，使科举由选官制度变为思想控制工具。</p>
+      <p>（2）方式一：设机构实施有效管辖——明成祖在黑龙江下游设奴儿干都司加强对东北女真等部的直接管理，朝廷多次派人巡视，黑龙江、乌苏里江、松花江流域等地和库页岛在明朝前期已纳入有效管理。方式二：以和议与封王、通贡互市化解战争——1571年封蒙古俺答汗为王并达成通贡互市协议（"隆庆和议"），结束约200年敌对状态，此后很少爆发大规模战争。</p>
+      <p>（3）第三单元主题是"明清时期（至鸦片战争前）：统一多民族封建国家的巩固与发展"。材料一体现"巩固"的制度与思想层面：废丞相、设三司、厂卫、八股取士等使皇权高度集中、君主专制大为加强，中央对地方与思想的控制空前强化；材料二体现"发展"的疆域与民族层面：奴儿干都司与隆庆和议反映对边疆的有效管辖、与北方民族由战争走向和平互市，推动统一多民族国家的巩固与发展。二者共同说明明朝在制度集权与边疆经营上为统一多民族国家奠定基础。</p>
+    </div>
+    <button class="ans-btn" onclick="toggleAnswer('ans-p4-mat2');trackMatQ('mat2')">📝 查看答案</button>
+  </div>
+</div>
+
+<!-- ============ page5 知识结构图 ============ -->
+<div class="page-slide" id="page5">
+  <div class="slide-header">
+    <div class="module-num">模块五</div>
+    <div class="module-title">知识结构图</div>
+  </div>
+  <div class="kg-wrap-simple">
+    <div class="kg-title">📊 知识结构 · 因果链</div>
+    <div class="kg-hint-banner">
+      <span class="hint-icon">💡</span>
+      <span>知识结构图已生成。点击下方</span>
+      <span class="hint-click">各节点</span>
+      <span>查看详细解析与考点说明</span>
+    </div>
+    <div class="kg-chain">
+      <div class="kg-node left c1 pulse" onclick="toggleKgDetail(this)">
+        <span class="kg-expand-badge"><span class="badge-arrow">▶</span> 点击展开</span>
+        <span class="kg-icon">🏯</span><strong>前提：明朝建立</strong>
+        <p>1368朱元璋建明、1421迁都北京</p>
+        <div class="kg-detail"><p>元朝末年政治腐败、民不聊生，1351年黄河下游爆发农民起义；朱元璋队伍先消灭南方群雄再向北进军，1368年称帝建立明朝、定都应天府（明太祖），随后明军攻占元大都结束元朝统治。明太祖去世后建文帝"削藩"，燕王朱棣发动"靖难之役"夺取帝位（明成祖），1421年为加强北方防御力量迁都北京。</p></div>
+      </div>
+      <div class="kg-arrow">⬇️</div>
+      <div class="kg-node right c2 pulse" onclick="toggleKgDetail(this)">
+        <span class="kg-expand-badge"><span class="badge-arrow">▶</span> 点击展开</span>
+        <span class="kg-icon">👑</span><strong>核心：全面强化皇权</strong>
+        <p>废丞相、设三司、厂卫、内阁</p>
+        <div class="kg-detail"><p>明太祖认为元亡于地方分权和朝臣权力过大，从中央到地方全面改革官制：中央废丞相、六部直接向皇帝负责，分大都督府为五军都督府、兵权统归兵部，后设内阁；地方废行中书省设三司互不统属、分封诸子为王；设锦衣卫，与东厂西厂合称"厂卫"。特点是各部门互不统属又互相牵制、各自直接向皇帝负责，皇权高度集中、君主专制大为加强，并立"祖制"不得改变。</p></div>
+      </div>
+      <div class="kg-arrow">⬇️</div>
+      <div class="kg-node left c3 pulse" onclick="toggleKgDetail(this)">
+        <span class="kg-expand-badge"><span class="badge-arrow">▶</span> 点击展开</span>
+        <span class="kg-icon">📜</span><strong>配套：思想控制与边疆经营</strong>
+        <p>八股取士、奴儿干都司、隆庆和议</p>
+        <div class="kg-detail"><p>思想文化：科举题目必须出自"四书""五经"，解释以朱熹《四书章句集注》等为标准，答卷用八股文，形式呆板、脱离实际、禁锢思想；1397年颁行《大明律》，以法律固化皇权。民族关系：明成祖在黑龙江下游设奴儿干都司，黑龙江、乌苏里江、松花江流域等地和库页岛在明朝前期已纳入有效管理；1571年封蒙古俺答汗为王、达成通贡互市（"隆庆和议"），结束约200年敌对状态。</p></div>
+      </div>
+      <div class="kg-arrow">⬇️</div>
+      <div class="kg-node right c4 pulse" onclick="toggleKgDetail(this)">
+        <span class="kg-expand-badge"><span class="badge-arrow">▶</span> 点击展开</span>
+        <span class="kg-icon">🗺️</span><strong>结果：统一多民族国家巩固</strong>
+        <p>君主专制空前强化、单元主题</p>
+        <div class="kg-detail"><p>明朝通过废丞相、设三司、厂卫与八股取士使君主专制空前强化，通过奴儿干都司、隆庆和议实现对边疆的有效管辖与民族关系的缓和，共同体现第三单元主题"明清时期（至鸦片战争前）：统一多民族封建国家的巩固与发展"。但权力过度集中、以祖制与严刑固化制度、八股取士禁锢思想，也埋下明朝中期以后政治腐朽、宦官专权、厂卫横行的隐患，需一分为二地评价。</p></div>
+      </div>
+    </div>
+    <div class="kg-rules-grid">
+      <div class="kg-rule r1">🔵 前提：1368建明、1421迁都北京</div>
+      <div class="kg-rule r2">🟠 核心：废丞相、设三司、厂卫、内阁</div>
+      <div class="kg-rule r3">🟢 配套：八股取士、奴儿干都司、隆庆和议</div>
+      <div class="kg-rule r4">🔴 结果：君主专制强化、国家巩固与发展</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ page6 结束页 ============ -->
+<div class="page-slide" id="page6">
+  <div class="hero-wrap" style="border-radius:36px; margin:0 -20px 28px;">
+    <div class="hero-unit">第三单元 · 明清时期（至鸦片战争前）：统一多民族封建国家的巩固与发展</div>
+    <h1 style="font-size:22pt;">第15课 · 明朝的统治</h1>
+    <div class="hero-sub" style="margin-top:14px;">✅ 本课学习完成</div>
+  </div>
+  <section class="recap-section">
+    <h2 class="recap-title">📋 核心要点回顾</h2>
+    <div class="recap-grid">
+      <div class="recap-card">
+        <div class="recap-card-num">一</div>
+        <h3>明朝的建立</h3>
+        <ul>
+          <li>1351黄河下游起义、<strong>1368朱元璋建明</strong></li>
+          <li>攻占元大都，结束元朝统治</li>
+          <li>靖难之役、<strong>1421迁都北京</strong></li>
+        </ul>
+      </div>
+      <div class="recap-card">
+        <div class="recap-card-num">二</div>
+        <h3>强化皇权</h3>
+        <ul>
+          <li>中央<strong>废丞相</strong>、六部直属皇帝、设内阁</li>
+          <li>地方<strong>三司</strong>分权、分封诸子为王</li>
+          <li>锦衣卫与东厂西厂合称<strong>厂卫</strong></li>
+        </ul>
+      </div>
+      <div class="recap-card">
+        <div class="recap-card-num">三</div>
+        <h3>科举与民族关系</h3>
+        <ul>
+          <li>四书五经命题、<strong>八股文</strong>禁锢思想</li>
+          <li>设<strong>奴儿干都司</strong>管辖东北</li>
+          <li>1571<strong>隆庆和议</strong>，结束约200年敌对</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <div class="bottom-nav">
+    <div><a href="七下-U2-第14课_辽宋夏金元时期的科技与文化.html">← 上一课：第14课 辽宋夏金元时期的科技与文化</a></div>
+    <div><a href="七下导航页.html">🏠 返回导航页</a></div>
+    <div><a href="七下-U3-第16课_明朝的对外关系.html">下一课：第16课 明朝的对外关系 →</a></div>
+  </div>
+  <footer>
+    <p>统编版初中历史 · 七年级下册 · 第三单元</p>
+    <p>基于教材内容整理 · 仅供教学参考使用</p>
+  </footer>
+</div>
+
+<!-- ============ 底部翻页导航 ============ -->
+<div class="pg-nav">
+  <button onclick="prevPage()" id="pgPrev">◀ 上一页</button>
+  <div class="pg-dots" id="pgDots">
+    <span class="pg-dot active" onclick="goPage(0)"></span>
+    <span class="pg-dot" onclick="goPage(1)"></span>
+    <span class="pg-dot" onclick="goPage(2)"></span>
+    <span class="pg-dot" onclick="goPage(3)"></span>
+    <span class="pg-dot" onclick="goPage(4)"></span>
+    <span class="pg-dot" onclick="goPage(5)"></span>
+    <span class="pg-dot" onclick="goPage(6)"></span>
+  </div>
+  <span class="pg-counter" id="pgCounter">1/7</span>
+  <button onclick="nextPage()" id="pgNext">下一页 ▶</button>
+</div>
+
+<script>
+/* ===== 6.1 分页导航 ===== */
+var totalPages = 7;
+var currentPage = 0;
+var pgDots = document.querySelectorAll('.pg-dot');
+var pgCounter = document.getElementById('pgCounter');
+var pgPrev = document.getElementById('pgPrev');
+var pgNext = document.getElementById('pgNext');
+
+function goPage(n) {
+  if (n < 0 || n >= totalPages) return;
+  document.getElementById('page' + currentPage).classList.remove('active');
+  pgDots[currentPage].classList.remove('active');
+  currentPage = n;
+  document.getElementById('page' + currentPage).classList.add('active');
+  pgDots[currentPage].classList.add('active');
+  pgCounter.textContent = (currentPage + 1) + '/' + totalPages;
+  pgPrev.disabled = (currentPage === 0);
+  pgNext.disabled = (currentPage === totalPages - 1);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function nextPage() { if (currentPage < totalPages - 1) goPage(currentPage + 1); }
+function prevPage() { if (currentPage > 0) goPage(currentPage - 1); }
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); nextPage(); }
+  else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); prevPage(); }
+  else if (e.key === 'Home') { e.preventDefault(); goPage(0); }
+  else if (e.key === 'End') { e.preventDefault(); goPage(totalPages - 1); }
+});
+pgPrev.disabled = true;
+
+/* ===== 6.2 闯关进度追踪 ===== */
+var stageDone = { sort:false, fill:false, match:false, map:false, flips:false };
+function updateStageProgress() {
+  var stages = ['sort','fill','match','map','flips'];
+  var done = 0;
+  stages.forEach(function(s) { if (stageDone[s]) done++; });
+  var pct = Math.round(done / 5 * 100);
+  var bar = document.getElementById('stageProgressBar');
+  var lbl = document.getElementById('stageProgressLabel');
+  if (bar) bar.style.width = pct + '%';
+  if (lbl) {
+    if (done >= 5) lbl.textContent = '🏆 全部闯关完成！';
+    else lbl.textContent = done + '/5 关完成';
+  }
+}
+
+/* ===== 6.3 学习目标标记 ===== */
+var targetsDone = 0;
+function toggleTarget(el) {
+  el.classList.toggle('done');
+  targetsDone = document.querySelectorAll('.target-item.done').length;
+  if (targetsDone >= 4) document.getElementById('targetsDone').classList.add('show');
+  else document.getElementById('targetsDone').classList.remove('show');
+}
+
+/* ===== 6.4 标签页与手风琴 ===== */
+function switchTabV2(tabId) {
+  document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
+  document.querySelectorAll('.tab-panel').forEach(function(p) { p.classList.remove('active'); });
+  document.getElementById(tabId).classList.add('active');
+  var btns = document.querySelectorAll('.tab-btn');
+  for (var i = 0; i < btns.length; i++) {
+    if (btns[i].getAttribute('onclick').indexOf(tabId) >= 0) { btns[i].classList.add('active'); break; }
+  }
+}
+function toggleAccGrp(id) { var grp = document.getElementById(id); if (grp) grp.classList.toggle('open'); }
+function markMastered(grpId, btn) { btn.classList.add('done'); btn.textContent = '✅ 已掌握'; }
+
+/* ===== 6.5 答案显隐 + 选择题计分 ===== */
+function toggleAnswer(id) {
+  var el = document.getElementById(id);
+  if (el) {
+    el.classList.toggle('show');
+    var btn = el.previousElementSibling;
+    while (btn && btn.tagName !== 'BUTTON') { btn = btn.previousElementSibling; }
+    if (btn && btn.classList.contains('ans-btn')) {
+      btn.textContent = el.classList.contains('show') ? '隐藏答案' : (btn.getAttribute('data-orig') || '显示答案');
+    }
+  }
+}
+var correctAnswers = { q1:'A', q2:'C', q3:'D', q4:'A', q5:'B' };
+var mcDone = {};
+var matDone = {};
+var score = 0;
+function updateScore() { document.getElementById('scoreVal').textContent = score; }
+function optClick(el, opt, qid) {
+  if (mcDone[qid]) return;
+  var correct = correctAnswers[qid];
+  var opts = el.parentElement.querySelectorAll('label');
+  opts.forEach(function(o) {
+    o.classList.add('disabled');
+    var oText = o.textContent.trim().charAt(0);
+    if (oText === correct) { o.classList.add('correct'); }
+    else if (o === el) { o.classList.add('wrong'); }
+  });
+  mcDone[qid] = true;
+  if (opt === correct) score++;
+  updateScore();
+}
+function trackMatQ(id) {
+  if (matDone[id]) return;
+  matDone[id] = true; score++; updateScore();
+}
+function resetQuiz() {
+  mcDone = {}; matDone = {}; score = 0; updateScore();
+  document.querySelectorAll('.exercise').forEach(function(ex) {
+    ex.querySelectorAll('label').forEach(function(l) { l.classList.remove('disabled','correct','wrong'); });
+    ex.querySelectorAll('.a').forEach(function(a) { a.classList.remove('show'); });
+  });
+}
+
+/* ===== 6.6 栏目筛选 ===== */
+function filterCol(cat, chip) {
+  document.querySelectorAll('.filter-chip').forEach(function(c) { c.classList.remove('active'); });
+  chip.classList.add('active');
+  document.querySelectorAll('.col-box').forEach(function(box) {
+    if (cat === 'all' || box.getAttribute('data-cat') === cat) { box.classList.remove('filtered-out'); }
+    else { box.classList.add('filtered-out'); }
+  });
+}
+function toggleColBox(header) { header.parentElement.classList.toggle('open'); }
+
+/* ===== 6.7 拖拽排序（IIFE） ===== */
+(function initDragSort() {
+  var items = document.querySelectorAll('#sortPool1 .sort-item');
+  var slots = document.querySelectorAll('#page1 .sort-slot');
+  items.forEach(function(item) {
+    item.addEventListener('dragstart', function(e) {
+      e.dataTransfer.setData('text/plain', item.getAttribute('data-sortkey'));
+      item.classList.add('dragging');
+    });
+    item.addEventListener('dragend', function() { item.classList.remove('dragging'); });
+  });
+  slots.forEach(function(slot) {
+    slot.addEventListener('dragover', function(e) { e.preventDefault(); slot.classList.add('drag-over'); });
+    slot.addEventListener('dragleave', function() { slot.classList.remove('drag-over'); });
+    slot.addEventListener('drop', function(e) {
+      e.preventDefault(); slot.classList.remove('drag-over');
+      var key = e.dataTransfer.getData('text/plain');
+      if (slot.querySelector('.sort-item')) {
+        var old = slot.querySelector('.sort-item');
+        old.classList.remove('placed');
+        document.getElementById('sortPool1').appendChild(old);
+      }
+      var item = document.getElementById('item_' + key);
+      if (item) { slot.appendChild(item); item.classList.add('placed'); slot.classList.add('filled'); }
+    });
+    slot.addEventListener('click', function() {
+      var item = this.querySelector('.sort-item');
+      if (item && !item.classList.contains('dragging')) {
+        item.classList.remove('placed');
+        this.classList.remove('filled');
+        document.getElementById('sortPool1').appendChild(item);
+      }
+    });
+  });
+  var pool = document.getElementById('sortPool1');
+  pool.addEventListener('dragover', function(e) { e.preventDefault(); });
+  pool.addEventListener('drop', function(e) {
+    e.preventDefault();
+    var key = e.dataTransfer.getData('text/plain');
+    var item = document.getElementById('item_' + key);
+    if (item && item.classList.contains('placed')) {
+      item.classList.remove('placed');
+      var parentSlot = item.parentElement;
+      if (parentSlot.classList.contains('sort-slot')) { parentSlot.classList.remove('filled'); }
+      pool.appendChild(item);
+    }
+  });
+})();
+function checkSort() {
+  var correctOrder = ['k1351','k1368','kdadu','kfeichengxiang','kjingnan','k1421'];
+  var slots = document.querySelectorAll('#page1 .sort-slot');
+  var result = document.getElementById('sortResult');
+  var allFilled = true;
+  var allCorrect = true;
+  slots.forEach(function(slot, i) {
+    var item = slot.querySelector('.sort-item');
+    if (!item) { allFilled = false; allCorrect = false; return; }
+    if (item.getAttribute('data-sortkey') === correctOrder[i]) {
+      slot.classList.add('correct'); slot.classList.remove('wrong');
+    } else {
+      slot.classList.add('wrong'); slot.classList.remove('correct');
+      allCorrect = false;
+    }
+  });
+  if (!allFilled) {
+    result.textContent = '❌ 请先将所有卡片拖入槽位';
+    result.className = 'sort-result show fail';
+    return;
+  }
+  if (allCorrect) {
+    result.textContent = '✅ 完全正确！';
+    result.className = 'sort-result show pass';
+    stageDone.sort = true;
+    updateStageProgress();
+    document.getElementById('stageSortDone').classList.add('show');
+  } else {
+    result.textContent = '❌ 顺序不对，请重试';
+    result.className = 'sort-result show fail';
+  }
+}
+
+/* ===== 6.8 填空填词 ===== */
+function checkFillBlanks() {
+  var inputs = document.querySelectorAll('#fillBlanks .fill-input');
+  var allCorrect = true;
+  inputs.forEach(function(inp) {
+    var answer = inp.getAttribute('data-answer');
+    var val = inp.value.trim();
+    if (val === answer) { inp.classList.add('correct'); inp.classList.remove('wrong'); }
+    else { inp.classList.add('wrong'); inp.classList.remove('correct'); allCorrect = false; }
+  });
+  var result = document.getElementById('fillResult');
+  if (allCorrect) {
+    result.textContent = '✅ 完全正确！';
+    result.className = 'sort-result show pass';
+    stageDone.fill = true;
+    updateStageProgress();
+    document.getElementById('stageFillDone').classList.add('show');
+  } else {
+    result.textContent = '❌ 有错误，请检查';
+    result.className = 'sort-result show fail';
+  }
+}
+
+/* ===== 6.9 连线匹配（左 selectMatch，右 pairMatch） ===== */
+var selectedLeft = null;
+var matchedPairs = [];
+function selectMatch(el) {
+  if (el.classList.contains('matched')) return;
+  document.querySelectorAll('.match-left.selected').forEach(function(e) { e.classList.remove('selected'); });
+  el.classList.add('selected');
+  selectedLeft = el;
+}
+function pairMatch(el) {
+  if (!selectedLeft) return;
+  if (el.classList.contains('matched')) return;
+  var leftCat = selectedLeft.getAttribute('data-match');
+  var rightCat = el.getAttribute('data-match');
+  if (leftCat === rightCat) {
+    selectedLeft.classList.add('matched');
+    selectedLeft.classList.remove('selected');
+    el.classList.add('matched');
+    matchedPairs.push(leftCat);
+    selectedLeft = null;
+    if (matchedPairs.length >= 5) {
+      document.getElementById('matchResult').textContent = '✅ 全部配对正确！';
+      document.getElementById('matchResult').className = 'sort-result show pass';
+      stageDone.match = true;
+      updateStageProgress();
+      document.getElementById('stageMatchDone').classList.add('show');
+    }
+  } else {
+    document.getElementById('matchResult').textContent = '❌ 配对不正确，请重试';
+    document.getElementById('matchResult').className = 'sort-result show fail';
+  }
+}
+
+/* ===== 6.10 地图标注（IIFE） ===== */
+(function initMapMarkers() {
+  var markers = document.querySelectorAll('#mapContainer .map-marker');
+  var found = {};
+  markers.forEach(function(m) {
+    m.addEventListener('click', function() {
+      var pt = m.getAttribute('data-point');
+      if (found[pt]) return;
+      m.setAttribute('fill', 'rgba(39,174,96,0.8)');
+      m.setAttribute('stroke', '#27ae60');
+      found[pt] = true;
+      var checkItems = document.querySelectorAll('#mapChecklist .map-check-item');
+      checkItems.forEach(function(ci) {
+        if (ci.getAttribute('data-point') === pt) ci.classList.add('done');
+      });
+      var allFound = document.querySelectorAll('#mapChecklist .map-check-item.done').length;
+      var total = document.querySelectorAll('#mapChecklist .map-check-item').length;
+      if (allFound >= total) {
+        stageDone.map = true;
+        updateStageProgress();
+        document.getElementById('stageMapDone').classList.add('show');
+      }
+    });
+    m.style.cursor = 'pointer';
+  });
+})();
+
+/* ===== 6.11 翻转卡 ===== */
+function flipCard(el) {
+  el.classList.toggle('flipped');
+  var total = document.querySelectorAll('.flash-card').length;
+  var flipped = document.querySelectorAll('.flash-card.flipped').length;
+  if (total > 0 && flipped >= total) {
+    stageDone.flips = true;
+    updateStageProgress();
+    var doneEl = document.getElementById('stageFlipsDone');
+    if (doneEl) doneEl.classList.add('show');
+  }
+}
+
+/* ===== 6.12 知识结构图展开 ===== */
+function toggleKgDetail(node) {
+  node.classList.toggle('expanded');
+  var badge = node.querySelector('.kg-expand-badge');
+  if (badge) {
+    var arrow = badge.querySelector('.badge-arrow');
+    if (node.classList.contains('expanded')) {
+      if (arrow) arrow.textContent = '▼';
+      badge.childNodes[badge.childNodes.length-1].textContent = ' 收起详情';
+    } else {
+      if (arrow) arrow.textContent = '▶';
+      badge.childNodes[badge.childNodes.length-1].textContent = ' 点击展开';
+    }
+  }
+}
+
+/* ===== 6.13 deep-card 折叠 IIFE（v2.1.1 修复版） ===== */
+(function(){
+  var cards = document.querySelectorAll('.deep-card');
+  cards.forEach(function(card){
+    var hd = card.querySelector('.deep-card-hd');
+    var bd = card.querySelector('.deep-card-bd');
+    if (hd && bd) {
+      hd.removeAttribute('onclick');
+      hd.addEventListener('click', function(e) {
+        e.stopPropagation();
+        bd.classList.toggle('show');
+        hd.classList.toggle('active');
+      });
+    }
+  });
+})();
+</script>
+</body>
+</html>

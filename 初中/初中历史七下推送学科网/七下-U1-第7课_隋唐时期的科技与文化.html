@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>七下 第7课 隋唐时期的科技与文化</title>
+<style>
+/* ========== CSS 变量（11个，v2.1.1 强制） ========== */
+:root {
+  --primary: #7c6cf0;
+  --primary-dark: #3d2b8c;
+  --primary-light: #b3a8ff;
+  --bg: #f5f3ff;
+  --bg-card: #faf8ff;
+  --border: #dcd4f5;
+  --green: #27ae60;
+  --red: #e74c3c;
+  --orange: #f39c12;
+  --blue: #3498db;
+  --purple: #8e44ad;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: "SimHei","Microsoft YaHei","PingFang SC",sans-serif;
+  font-size: 14pt;
+  background: var(--bg);
+  color: #333;
+  line-height: 1.75;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 20px 80px;
+  overflow-x: hidden;
+}
+
+/* ========== 分页幻灯片系统 ========== */
+.page-slide { display: none; min-height: calc(100vh - 80px); padding-top: 10px; animation: slideIn 0.35s ease; }
+.page-slide.active { display: block; }
+@keyframes slideIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+.slide-header { text-align: center; padding: 14px 0 10px; margin-bottom: 16px; border-bottom: 2px solid var(--border); }
+.slide-header .module-num { font-size: 12pt; color: var(--primary); font-weight: 700; letter-spacing: 2px; }
+.slide-header .module-title { font-size: 18pt; color: var(--primary-dark); font-weight: 700; margin-top: 4px; }
+
+/* ========== 底部翻页导航 ========== */
+.pg-nav {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 9999;
+  background: #fff; box-shadow: 0 -2px 16px rgba(124,108,240,0.12);
+  display: flex; align-items: center; justify-content: center; gap: 14px;
+  padding: 8px 16px; height: 52px;
+}
+.pg-nav button {
+  background: var(--primary); color: #fff; border: none; border-radius: 18px;
+  padding: 6px 16px; font-size: 13pt; cursor: pointer; transition: all 0.2s; white-space: nowrap;
+}
+.pg-nav button:hover { background: #5a4ac7; transform: scale(1.05); }
+.pg-nav button:disabled { background: #ccc; cursor: not-allowed; transform: none; }
+.pg-nav .pg-dots { display: flex; gap: 8px; align-items: center; }
+.pg-nav .pg-dot { width: 12px; height: 12px; border-radius: 50%; background: #dcd4f5; cursor: pointer; transition: all 0.25s; }
+.pg-nav .pg-dot.active { background: var(--primary); transform: scale(1.3); }
+.pg-nav .pg-dot:hover:not(.active) { background: var(--primary-light); }
+.pg-nav .pg-counter { font-size: 13pt; font-weight: 700; color: var(--primary-dark); min-width: 40px; text-align: center; }
+
+/* ========== 封面页 ========== */
+.hero-wrap { background: linear-gradient(135deg,#3d2b8c,#5a4ac7,#7c6cf0); padding: 36px 20px 30px; text-align: center; color: #fff; border-radius: 0 0 36px 36px; box-shadow: 0 6px 30px rgba(61,43,140,0.20); margin: 0 -20px 28px; }
+.hero-wrap .hero-unit { font-size: 13pt; opacity: 0.82; letter-spacing: 2px; font-weight: 300; margin-bottom: 10px; }
+.hero-wrap h1 { font-size: 26pt; margin: 10px 0 8px; font-weight: 700; letter-spacing: 3px; color: #fff; }
+.hero-wrap .hero-sub { font-size: 14pt; opacity: 0.85; letter-spacing: 2px; font-weight: 300; }
+.learn-target { background: linear-gradient(135deg, #f0edff, #e0daff); border-radius: 12px; padding: 20px 24px; margin-bottom: 24px; border: 1px solid var(--border); }
+.learn-target h3 { color: var(--primary-dark); font-size: 16pt; margin-bottom: 12px; }
+.learn-target .target-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; }
+.learn-target .target-item { font-size: 13.5pt; padding: 6px 8px; border-bottom: 1px dashed var(--border); cursor: pointer; transition: all 0.2s; border-radius: 6px; }
+.learn-target .target-item:hover { background: rgba(124,108,240,0.08); }
+.learn-target .target-item.done { opacity: 0.45; text-decoration: line-through; color: #999; background: rgba(39,174,96,0.06); }
+.start-btn { display: block; margin: 20px auto 10px; background: linear-gradient(135deg, #7c6cf0, #5a4ac7); color: #fff; border: none; border-radius: 24px; padding: 12px 36px; font-size: 16pt; font-weight: 700; cursor: pointer; transition: all 0.25s; box-shadow: 0 4px 14px rgba(124,108,240,0.30); }
+.start-btn:hover { transform: scale(1.05); box-shadow: 0 6px 20px rgba(124,108,240,0.40); }
+
+/* ========== 标签页 ========== */
+.tab-bar { display: flex; gap: 0; margin-bottom: 0; border-radius: 12px 12px 0 0; overflow: hidden; }
+.tab-btn { flex: 1; padding: 14px 8px; font-size: 14pt; font-weight: 700; border: none; cursor: pointer; text-align: center; transition: all 0.25s; background: #e8e0ff; color: #5a4ac7; letter-spacing: 1px; }
+.tab-btn.active { background: linear-gradient(135deg, #7c6cf0, #5a4ac7); color: #fff; }
+.tab-btn:hover:not(.active) { background: #d5cef0; }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* ========== 闯关进度条 ========== */
+.stage-progress-wrap { background: #e8e0ff; border-radius: 10px; padding: 10px 14px; margin-bottom: 16px; }
+.stage-progress-bar-bg { background: #fff; border-radius: 6px; height: 8px; overflow: hidden; margin: 6px 0; }
+.stage-progress-bar-fill { background: linear-gradient(90deg,#7c6cf0,#5a4ac7); height: 100%; border-radius: 6px; transition: width 0.5s ease; width: 0%; }
+.stage-progress-text { display: flex; justify-content: space-between; font-size: 11pt; color: #888; }
+.stage-progress-text strong { color: var(--primary-dark); }
+.challenge-title { text-align: center; font-size: 14pt; font-weight: 700; color: var(--primary-dark); margin: 10px 0; padding: 8px; background: #f0edff; border-radius: 10px; }
+
+/* ========== 知识卡片组件 ========== */
+.timeline-bar { background: #f0edff; border-radius: 8px; padding: 8px 16px; font-size: 12pt; color: #5a4ac7; text-align: center; margin-bottom: 12px; letter-spacing: 1px; }
+.kp-card { background: var(--bg-card); border-left: 4px solid var(--primary); border-radius: 0 10px 10px 0; padding: 18px 22px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(124,108,240,0.08); }
+.kp-card h3 { color: var(--primary-dark); font-size: 16pt; margin-bottom: 10px; }
+.kp-card ul { padding-left: 22px; } .kp-card li { margin: 6px 0; font-size: 14pt; }
+.link-bar { border: 2px dashed #d5cef0; border-radius: 10px; padding: 12px 16px; margin-top: 14px; background: #faf8ff; font-size: 13pt; color: #5a4ac7; }
+.kwd { background: #ffeb3b; padding: 1px 4px; border-radius: 3px; }
+.tag-zhongkao { background: #f39c12; color: #fff; border-radius: 12px; padding: 2px 10px; font-size: 11pt; display: inline-block; margin-right: 4px; }
+.tag-value { background: #e74c3c; color: #fff; border-radius: 12px; padding: 2px 10px; font-size: 11pt; display: inline-block; margin-right: 4px; }
+.tag-soc { background: #3498db; color: #fff; border-radius: 12px; padding: 2px 10px; font-size: 11pt; display: inline-block; margin-right: 4px; }
+
+/* ========== 手风琴 + deep-card ========== */
+.acc-group { margin-bottom: 16px; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+.acc-group-hd { display: flex; justify-content: space-between; align-items: center; padding: 16px 22px; cursor: pointer; user-select: none; transition: all 0.25s; }
+.acc-group-hd.pt1 { background: linear-gradient(135deg, #3498db, #5dade2); }
+.acc-group-hd.pt2 { background: linear-gradient(135deg, #e67e22, #f0ad4e); }
+.acc-group-hd.pt3 { background: linear-gradient(135deg, #8e44ad, #a569bd); }
+.acc-group-hd h3 { color: #fff; font-size: 15pt; margin: 0; }
+.acc-group-hd .acc-arrow { color: #fff; font-size: 18pt; transition: transform 0.3s; }
+.acc-group.open .acc-arrow { transform: rotate(180deg); }
+.acc-group-bd { display: none; background: #fff; border: 1px solid #eee; border-top: none; }
+.acc-group.open .acc-group-bd { display: block; }
+.acc-mastered { display: flex; justify-content: flex-end; padding: 10px 22px; background: #faf8ff; border-top: 1px solid #eee; }
+.acc-mastered button { background: var(--green); color: #fff; border: none; border-radius: 16px; padding: 6px 16px; font-size: 12pt; cursor: pointer; transition: all 0.2s; }
+.acc-mastered button:hover { transform: scale(1.05); }
+.acc-mastered button.done { background: #ccc; pointer-events: none; }
+.deep-card { margin: 10px 18px 10px; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
+.deep-card-hd { background: linear-gradient(135deg, #e67e22, #f0ad4e); color: #fff; padding: 10px 16px; font-size: 13.5pt; font-weight: 700; cursor: pointer; user-select: none; }
+.deep-card-bd { display: none; background: #fff; padding: 14px 18px; border: 1px solid #eee; border-top: none; font-size: 13pt; }
+.deep-card-bd.show { display: block; }
+.diff-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13pt; }
+.diff-table th { background: linear-gradient(135deg, #7c6cf0, #5a4ac7); color: #fff; padding: 10px 12px; text-align: center; }
+.diff-table td { padding: 8px 12px; border: 1px solid var(--border); text-align: center; }
+.diff-table tr:nth-child(even) { background: #faf8ff; }
+
+/* ========== Page3 栏目筛选系统 ========== */
+.filter-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+.filter-chip { padding: 6px 14px; border: 2px solid var(--border); border-radius: 20px; background: #fff; font-size: 12pt; cursor: pointer; transition: all 0.2s; font-weight: 600; color: #5a4ac7; }
+.filter-chip:hover { border-color: var(--primary); background: #f0edff; }
+.filter-chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.col-box { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 18px; box-shadow: 0 2px 8px rgba(124,108,240,0.06); transition: all 0.3s; }
+.col-box.filtered-out { display: none; }
+.col-header { background: linear-gradient(135deg, #7c6cf0, #5a4ac7); color: #fff; padding: 10px 20px; font-size: 15pt; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+.col-header .col-toggle { font-size: 16pt; transition: transform 0.3s; }
+.col-box.open .col-toggle { transform: rotate(180deg); }
+.col-body { display: none; padding: 16px 20px; background: #fff; font-size: 13.5pt; }
+.col-box.open .col-body { display: block; }
+
+/* ========== Page4 课堂训练 ========== */
+.score-banner { background: linear-gradient(135deg, #f0edff, #e0daff); border-radius: 12px; padding: 14px 20px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; border: 1px solid var(--border); }
+.score-number { font-size: 22pt; font-weight: 700; color: var(--primary-dark); }
+.score-reset { background: transparent; border: 2px solid var(--primary); color: var(--primary); border-radius: 16px; padding: 4px 14px; font-size: 12pt; cursor: pointer; transition: all 0.2s; }
+.score-reset:hover { background: var(--primary); color: #fff; }
+.exercise { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px; margin-bottom: 18px; }
+.q-text { font-size: 14pt; margin: 10px 0 6px; }
+.options label { display: block; padding: 8px 14px; margin: 4px 0; border: 1px solid var(--border); border-radius: 8px; cursor: pointer; font-size: 14pt; transition: all 0.2s; background: #faf8ff; }
+.options label:hover { background: #f0edff; border-color: var(--primary); }
+.options label.disabled { pointer-events: none; }
+.options label.correct { background: #d4efdf; border-color: var(--green); color: var(--green); font-weight: 700; }
+.options label.wrong { background: #fadbd8; border-color: var(--red); color: var(--red); }
+.source-material { border-left: 4px solid var(--primary); padding: 8px 14px; margin: 8px 0; background: #faf8ff; font-size: 13pt; }
+.source-ref { text-align: right; color: #888; font-size: 10pt; margin-bottom: 8px; }
+
+/* ========== 答案区（通用） ========== */
+.a { display: none; background: #f0edff; border: 1px solid #d5cef0; border-radius: 8px; padding: 12px 16px; margin: 10px 0; font-size: 14pt; }
+.a.show { display: block; }
+.ans-btn { background: var(--primary); color: #fff; border: none; border-radius: 20px; padding: 6px 18px; font-size: 12pt; cursor: pointer; margin: 6px 0; transition: all 0.2s; }
+.ans-btn:hover { transform: scale(1.05); background: #5a4ac7; }
+
+/* ========== Page5 知识结构图 ========== */
+.kg-wrap-simple { background: #fff; border-radius: 14px; padding: 24px; max-width: 700px; margin: 0 auto; box-shadow: 0 2px 12px rgba(124,108,240,0.08); }
+.kg-title { text-align: center; font-size: 17pt; font-weight: 700; color: var(--primary-dark); margin-bottom: 20px; }
+.kg-chain { display: flex; flex-direction: column; align-items: center; }
+.kg-node { width: 90%; border-radius: 12px; padding: 16px 20px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.06); cursor: pointer; transition: all 0.3s; position: relative; }
+.kg-node:hover { transform: scale(1.03); box-shadow: 0 4px 20px rgba(124,108,240,0.25); }
+.kg-node:active { transform: scale(0.98); }
+.kg-node.left { align-self: flex-start; } .kg-node.right { align-self: flex-end; }
+.kg-node.c1 { background: #e8e0ff; border: 2px solid #7c6cf0; }
+.kg-node.c2 { background: #fff3e0; border: 2px solid #f0ad4e; }
+.kg-node.c3 { background: #e0f2e9; border: 2px solid #27ae60; }
+.kg-node.c4 { background: #fdecea; border: 2px solid #e74c3c; }
+.kg-node strong { display: block; font-size: 14pt; margin: 6px 0; }
+.kg-node p { font-size: 12pt; color: #555; margin: 4px 0; }
+.kg-icon { font-size: 22pt; }
+.kg-arrow { font-size: 20pt; color: var(--primary); margin: 4px 0; }
+@keyframes kgPulse { 0%, 100% { box-shadow: 0 2px 8px rgba(0,0,0,0.06); } 50% { box-shadow: 0 2px 20px rgba(124,108,240,0.18); } }
+.kg-node.pulse { animation: kgPulse 3s ease-in-out infinite; }
+.kg-expand-badge { position: absolute; top: -10px; right: -8px; background: var(--primary); color: #fff; font-size: 11pt; font-weight: 600; padding: 3px 10px 3px 8px; border-radius: 12px; box-shadow: 0 2px 8px rgba(124,108,240,0.35); white-space: nowrap; transition: all 0.3s; z-index: 2; }
+.kg-expand-badge .badge-arrow { display: inline-block; margin-right: 3px; transition: transform 0.3s; }
+.kg-node.expanded .kg-expand-badge { background: #27ae60; box-shadow: 0 2px 8px rgba(39,174,96,0.35); }
+.kg-node.expanded .kg-expand-badge .badge-arrow { transform: rotate(180deg); }
+.kg-detail { max-height: 0; overflow: hidden; font-size: 12pt; color: #666; margin-top: 0; padding-top: 0; border-top: none; transition: all 0.4s ease; }
+.kg-node.expanded .kg-detail { max-height: 300px; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #ddd; }
+.kg-node.expanded { animation: none; }
+.kg-hint-banner { background: linear-gradient(135deg, #e8e0ff, #f3e8ff); border: 1.5px dashed var(--primary); border-radius: 10px; padding: 10px 18px; margin-bottom: 18px; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 13pt; font-weight: 600; color: var(--primary-dark); }
+.kg-hint-banner .hint-click { display: inline-block; background: var(--primary); color: #fff; padding: 2px 10px; border-radius: 10px; font-size: 12pt; margin: 0 4px; }
+.kg-rules-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+.kg-rule { padding: 10px 14px; border-radius: 10px; font-size: 12.5pt; text-align: center; font-weight: 600; }
+.kg-rule.r1 { background: #e8e0ff; color: #5a4ac7; }
+.kg-rule.r2 { background: #fff3e0; color: #e67e22; }
+.kg-rule.r3 { background: #e0f2e9; color: #27ae60; }
+.kg-rule.r4 { background: #fdecea; color: #e74c3c; }
+
+/* ========== 五关交互组件 ========== */
+/* ① 拖拽排序 */
+.sort-pool { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; justify-content: center; }
+.sort-item { padding: 8px 16px; background: #fff; border: 2px solid var(--primary); border-radius: 10px; cursor: grab; font-weight: 700; font-size: 13pt; color: #5a4ac7; user-select: none; transition: all 0.2s; }
+.sort-item:active { cursor: grabbing; }
+.sort-item.dragging { opacity: 0.35; }
+.sort-item.placed { background: #e0daff; cursor: default; pointer-events: none; opacity: 0.6; }
+.sort-slots { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; justify-content: center; }
+.sort-slot { min-width: 90px; min-height: 46px; border: 2px dashed #dcd4f5; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 12pt; transition: all 0.2s; background: #faf8ff; position: relative; }
+.sort-slot.filled { border-style: solid; background: #f0edff; }
+.sort-slot.correct { border-color: var(--green); background: #d4efdf; }
+.sort-slot.wrong { border-color: var(--red); background: #fadbd8; }
+.sort-slot .slot-label { position: absolute; top: -20px; font-size: 10pt; color: #999; white-space: nowrap; }
+.sort-check-btn { display: block; margin: 10px auto; }
+.sort-result { display: none; text-align: center; padding: 8px; border-radius: 8px; margin-top: 8px; font-weight: 700; font-size: 13pt; }
+.sort-result.show { display: block; }
+.sort-result.pass { background: #d4efdf; color: var(--green); border: 1px solid var(--green); }
+.sort-result.fail { background: #fadbd8; color: var(--red); border: 1px solid var(--red); }
+/* ② 填空填词 */
+.fill-blank-wrap { margin: 14px 0; }
+.fill-blank-row { display: flex; align-items: center; margin: 8px 0; font-size: 13pt; flex-wrap: wrap; gap: 6px; }
+.fill-input { width: 110px; padding: 8px 12px; border: 2px solid #dcd4f5; border-radius: 8px; font-size: 13pt; text-align: center; transition: all 0.2s; background: #faf8ff; }
+.fill-input:focus { border-color: var(--primary); outline: none; box-shadow: 0 0 0 3px rgba(124,108,240,0.15); }
+.fill-input.correct { border-color: var(--green); background: #d4efdf; color: var(--green); font-weight: 700; }
+.fill-input.wrong { border-color: var(--red); background: #fadbd8; color: var(--red); }
+/* ③ 连线匹配 */
+.match-area { background: #faf8ff; border-radius: 12px; padding: 16px; margin: 12px 0; border: 1px solid var(--border); }
+.match-cols { display: flex; gap: 30px; justify-content: center; flex-wrap: wrap; }
+.match-col { display: flex; flex-direction: column; gap: 8px; min-width: 110px; }
+.match-col-label { text-align: center; font-weight: 700; font-size: 12pt; color: var(--primary-dark); margin-bottom: 4px; }
+.match-item { padding: 10px 14px; border-radius: 10px; font-size: 12pt; cursor: pointer; transition: all 0.2s; border: 2px solid #dcd4f5; background: #fff; text-align: center; }
+.match-item.selected { border-color: var(--primary); background: #f0edff; box-shadow: 0 0 0 3px rgba(124,108,240,0.2); }
+.match-item.matched { border-color: var(--green); background: #d4efdf; color: var(--green); cursor: default; opacity: 0.75; }
+/* ④ SVG 地图标注 */
+.map-zone { position: relative; width: 100%; max-width: 520px; margin: 14px auto; background: #faf8ff; border: 2px solid var(--border); border-radius: 14px; padding: 16px; text-align: center; }
+.map-instruction { font-size: 11pt; color: #888; margin-bottom: 8px; }
+.map-marker { cursor: pointer; transition: all 0.2s; }
+.map-marker:hover { filter: brightness(0.9); }
+.map-checklist { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 10px; }
+.map-check-item { font-size: 11pt; padding: 4px 10px; border-radius: 8px; background: #fff; border: 1px solid var(--border); transition: all 0.2s; }
+.map-check-item.done { background: #d4efdf; border-color: var(--green); color: var(--green); }
+/* ⑤ 翻转卡 */
+.flash-section { margin: 18px 0; }
+.flash-section-title { text-align: center; font-size: 13pt; color: var(--primary-dark); margin-bottom: 10px; font-weight: 700; }
+.flash-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; }
+.flash-card { perspective: 700px; height: 140px; cursor: pointer; }
+.flash-inner { position: relative; width: 100%; height: 100%; transition: transform 0.5s; transform-style: preserve-3d; }
+.flash-card.flipped .flash-inner { transform: rotateY(180deg); }
+.flash-front, .flash-back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 12px; display: flex; align-items: center; justify-content: center; padding: 10px; font-size: 11pt; text-align: center; }
+.flash-front { background: linear-gradient(135deg,#7c6cf0,#5a4ac7); color: #fff; font-weight: 700; }
+.flash-back { background: #fff; color: #333; transform: rotateY(180deg); border: 2px solid var(--primary); font-size: 10.5pt; line-height: 1.5; }
+/* 关卡通过动画 */
+.stage-done { display: none; background: linear-gradient(135deg,#d4efdf,#a9dfbf); border: 2px solid var(--green); border-radius: 14px; padding: 14px 18px; margin: 12px 0; text-align: center; font-size: 14pt; font-weight: 700; color: var(--green); animation: fadeInUp 0.4s ease; }
+.stage-done.show { display: block; }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ========== 结束页 ========== */
+.recap-section { margin-bottom: 24px; }
+.recap-title { text-align: center; font-size: 17pt; font-weight: 700; color: var(--primary-dark); margin-bottom: 16px; }
+.recap-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.recap-card { background: #fff; border-radius: 14px; padding: 20px 16px 14px; border: 1px solid var(--border); box-shadow: 0 3px 12px rgba(124,108,240,0.08); position: relative; text-align: left; }
+.recap-card-num { position: absolute; top: -12px; left: 16px; width: 28px; height: 28px; border-radius: 50%; background: var(--primary); color: #fff; font-size: 14pt; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.recap-card h3 { font-size: 14pt; font-weight: 700; color: var(--primary-dark); margin: 4px 0 10px; padding-bottom: 8px; border-bottom: 2px solid var(--primary-light); }
+.recap-card ul { list-style: none; padding: 0; }
+.recap-card ul li { font-size: 12.5pt; line-height: 1.7; padding: 4px 0 4px 18px; position: relative; color: #444; }
+.recap-card ul li::before { content: '▸'; position: absolute; left: 0; top: 4px; color: var(--primary); font-size: 10pt; }
+.recap-card ul li strong { color: var(--primary-dark); }
+.bottom-nav { display: flex; justify-content: space-between; align-items: center; background: #fff; padding: 14px 20px; margin: 20px 0; border-radius: 12px; box-shadow: 0 2px 10px rgba(124,108,240,0.08); font-size: 12pt; }
+.bottom-nav a { color: #5a4ac7; text-decoration: none; }
+.bottom-nav .nav-center { font-weight: 700; color: var(--primary-dark); }
+footer { text-align: center; padding: 20px 0 10px; border-top: 2px solid var(--border); margin-top: 24px; font-size: 12pt; color: #999; }
+footer p { margin: 4px 0; }
+
+/* ========== 响应式 ========== */
+@media (max-width: 680px) {
+  .recap-grid { grid-template-columns: 1fr; }
+  .flash-grid { grid-template-columns: 1fr 1fr; }
+  .learn-target .target-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============ page0 封面 ============ -->
+<div class="page-slide active" id="page0">
+  <div class="hero-wrap">
+    <div class="hero-unit">第一单元 · 隋唐时期：繁荣与开放的时代</div>
+    <h1>第7课 · 隋唐时期的科技与文化</h1>
+    <div class="hero-sub">统编版初中历史  七年级下册</div>
+  </div>
+  <div class="learn-target" id="learnTargets">
+    <h3>🎯 学习目标（点击标记已了解 → 闯关解锁知识要点）</h3>
+    <div class="target-grid">
+      <div class="target-item" onclick="toggleTarget(this)" data-id="t1">🕐 <strong>时空观念：</strong>知道雕版印刷术、僧一行、孙思邈、唐诗等科技文化成就的时间与地位</div>
+      <div class="target-item" onclick="toggleTarget(this)" data-id="t2">📜 <strong>史料实证：</strong>依据《金刚经》《千金方》《与元九书》等材料说明隋唐科技文化成就</div>
+      <div class="target-item" onclick="toggleTarget(this)" data-id="t3">🔍 <strong>历史解释：</strong>理解雕版印刷术的传播、唐诗繁荣的表现及思想文化特点</div>
+      <div class="target-item" onclick="toggleTarget(this)" data-id="t4">❤️ <strong>家国情怀：</strong>感受中华优秀传统文化的博大精深，增强文化自信</div>
+    </div>
+    <div class="stage-done" id="targetsDone">✅ 学习目标已全部了解，可以开始学习！</div>
+  </div>
+  <button class="start-btn" onclick="goPage(1)">📖 开始学习 →</button>
+</div>
+
+<!-- ============ page1 知识要点 + 五关闯关 ============ -->
+<div class="page-slide" id="page1">
+  <div class="slide-header">
+    <div class="module-num">模块一</div>
+    <div class="module-title">知识要点 · 闯关解锁</div>
+  </div>
+  <div class="stage-progress-wrap">
+    <div class="stage-progress-text">
+      <span>🏆 学习进度</span><strong id="stageProgressLabel">0/5 关完成</strong>
+    </div>
+    <div class="stage-progress-bar-bg">
+      <div class="stage-progress-bar-fill" id="stageProgressBar" style="width:0%"></div>
+    </div>
+  </div>
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTabV2('tab1')">一、雕版印刷术</button>
+    <button class="tab-btn" onclick="switchTabV2('tab2')">二、天文学、医药学与思想家</button>
+    <button class="tab-btn" onclick="switchTabV2('tab3')">三、唐诗、书法绘画与敦煌</button>
+  </div>
+
+  <!-- ===== Tab1：雕版印刷术 + ①拖拽排序 + 翻转卡 ===== -->
+  <div class="kp-card tab-panel active" id="tab1">
+    <div class="timeline-bar">唐朝前期出现雕版印刷　→　868年印《金刚经》　→　传入新罗、日本、波斯并西传欧洲</div>
+    <h3>一、雕版印刷术</h3>
+    <ul>
+      <li><span class="kwd">出现</span>：唐朝时，我国已有雕版印刷的佛经、日历和书籍等。目前已经发现若干件唐朝前期的雕版印刷品，说明雕版印刷术至少在<span class="kwd">唐朝前期</span>已经出现。</li>
+      <li><span class="kwd">《金刚经》</span>：868年，一个叫王玠的人用雕版印刷了一部《金刚经》。1900年，这部《金刚经》在我国敦煌莫高窟藏经洞被发现，是世界上现存有明确日期的雕版印刷品。</li>
+      <li><span class="kwd">传播与影响</span>：雕版印刷术传入<span class="kwd">新罗、日本和波斯</span>，经波斯传到埃及与欧洲，促进了世界不同地区文化的交流传播与文明的发展。</li>
+    </ul>
+    <div class="link-bar">📌 <strong>中考常考：</strong>雕版印刷术是我国古代重要发明，是世界上最早的印刷术之一；《金刚经》是世界现存有明确日期的雕版印刷品，常作为史料实证题的素材。<span class="tag-zhongkao">中考链接</span></div>
+
+    <!-- ① 拖拽排序 -->
+    <div class="challenge-title">🎮 挑战一：请将隋唐科技文化成就按时间顺序拖入槽位</div>
+    <div class="sort-pool" id="sortPool1">
+      <span class="sort-item" draggable="true" data-sortkey="kprint" id="item_kprint">唐朝前期 雕版印刷术出现</span>
+      <span class="sort-item" draggable="true" data-sortkey="ksun" id="item_ksun">唐初 孙思邈著《千金方》</span>
+      <span class="sort-item" draggable="true" data-sortkey="ktangbencao" id="item_ktangbencao">唐高宗时 编修《唐本草》</span>
+      <span class="sort-item" draggable="true" data-sortkey="kyiheng" id="item_kyiheng">唐玄宗时 僧一行测子午线</span>
+      <span class="sort-item" draggable="true" data-sortkey="ksi" id="item_ksi">唐朝 唐诗创作黄金时期</span>
+      <span class="sort-item" draggable="true" data-sortkey="kmogao" id="item_kmogao">唐朝 莫高窟开凿最盛</span>
+    </div>
+    <div class="sort-slots">
+      <div class="sort-slot" data-slot="0"><span class="slot-label">第1步</span></div>
+      <div class="sort-slot" data-slot="1"><span class="slot-label">第2步</span></div>
+      <div class="sort-slot" data-slot="2"><span class="slot-label">第3步</span></div>
+      <div class="sort-slot" data-slot="3"><span class="slot-label">第4步</span></div>
+      <div class="sort-slot" data-slot="4"><span class="slot-label">第5步</span></div>
+      <div class="sort-slot" data-slot="5"><span class="slot-label">第6步</span></div>
+    </div>
+    <button class="ans-btn sort-check-btn" onclick="checkSort()">✅ 提交排序</button>
+    <div class="sort-result" id="sortResult"></div>
+    <div class="stage-done" id="stageSortDone">🎉 第①关通过！时序逻辑已掌握</div>
+
+    <!-- 翻转卡 -->
+    <div class="flash-section">
+      <div class="flash-section-title">🧠 核心概念翻转卡（点击翻面）</div>
+      <div class="flash-grid">
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">雕版印刷术</div><div class="flash-back">在版料上雕刻图文进行印刷的技术。唐朝前期已出现，传入新罗、日本、波斯，经波斯传到埃及与欧洲，促进世界文化交流传播与文明发展。</div></div></div>
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">《金刚经》</div><div class="flash-back">868年王玠为父母祈福消灾用雕版印刷的佛经，1900年在敦煌莫高窟藏经洞被发现，是世界上现存有明确日期的雕版印刷品，震惊世界。</div></div></div>
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">敦煌藏经洞</div><div class="flash-back">1900年敦煌莫高窟藏经洞被发现，出土大量雕版印刷品、写经、文书与艺术品，为研究隋唐科技文化提供珍贵实物，使《金刚经》重见天日。</div></div></div>
+      </div>
+    </div>
+    <div class="stage-done" id="stageFlipsDone">🎉 第⑤关通过！概念翻转卡已全部查看</div>
+  </div>
+
+  <!-- ===== Tab2：天文学医药学 + 思想家 + ②填空 + 翻转卡 ===== -->
+  <div class="kp-card tab-panel" id="tab2">
+    <div class="timeline-bar">僧一行制《大衍历》测子午线　→　孙思邈著《千金方》　→　韩愈、柳宗元阐发思想</div>
+    <h3>二、天文学与医药学、唐朝的思想家</h3>
+    <ul>
+      <li><span class="kwd">僧一行</span>：隋唐时期在天文学领域成就辉煌。僧一行在唐玄宗时被征召入宫，专门从事天文历法研究，通过天文观测制定了<span class="kwd">《大衍历》</span>，还组织实测<span class="kwd">地球子午线长度</span>。他的成就既对天文学发展有重要意义，也对世界数学的发展具有价值。</li>
+      <li><span class="kwd">孙思邈</span>：所著<span class="kwd">《千金方》</span>总结唐以前历代的医学理论和实践经验，收集5300多个方剂，记载800多种药物，他非常重视药物的采集、配制和使用，在医学和药物学方面贡献很大，被后世尊为<span class="kwd">"药王"</span>。</li>
+      <li><span class="kwd">《唐本草》</span>：唐高宗时编修的《唐本草》，是世界上第一部由国家规定颁布的药典。</li>
+      <li><span class="kwd">韩愈</span>：唐朝思想家，强烈抨击佛教，主张复兴儒学。他指责佛教耗费大量财富、加重百姓负担，应全面加以禁绝。唐宪宗迎佛骨至宫中供奉，韩愈上表反对，甚至主张将佛骨"投诸水火，永绝根本，断天下之疑，绝万代之惑"。</li>
+      <li><span class="kwd">柳宗元</span>：唐朝<span class="kwd">无神论和朴素唯物主义</span>思想的杰出代表。他认为宇宙由混沌的、运动着的元气构成；向天呼号希望它有赏罚、怜悯和恩赐都是荒谬的；只要人们掌握了客观规律，人力足以支配自然。</li>
+    </ul>
+    <div class="link-bar">📌 <strong>贯通：</strong>韩愈复兴儒学、柳宗元朴素唯物主义，都体现唐代思想家对佛教势力的反思；孙思邈"人命至重"的医德与僧一行的科学实测，共同彰显隋唐科技文化的理性精神。<span class="tag-value">唯物史观</span><span class="tag-soc">历史解释</span></div>
+
+    <!-- ② 填空填词 -->
+    <div class="challenge-title">🎮 挑战二：填写下列关键词（科技与思想）</div>
+    <div class="fill-blank-wrap" id="fillBlanks">
+      <div class="fill-blank-row">1. 世界上现存有明确日期的雕版印刷品是868年印制的《<input type="text" class="fill-input" data-answer="金刚经" placeholder="填书名">》。</div>
+      <div class="fill-blank-row">2. 僧一行通过天文观测制定了《<input type="text" class="fill-input" data-answer="大衍历" placeholder="填历法">》，还组织实测地球子午线长度。</div>
+      <div class="fill-blank-row">3. 孙思邈所著的《<input type="text" class="fill-input" data-answer="千金方" placeholder="填书名">》，被后世尊为"药王"。</div>
+      <div class="fill-blank-row">4. 唐高宗时编修的《<input type="text" class="fill-input" data-answer="唐本草" placeholder="填书名">》，是世界上第一部由国家规定颁布的药典。</div>
+      <div class="fill-blank-row">5. 唐朝无神论和朴素唯物主义思想的杰出代表是 <input type="text" class="fill-input" data-answer="柳宗元" placeholder="填人名">。</div>
+    </div>
+    <button class="ans-btn" onclick="checkFillBlanks()" style="display:block;margin:10px auto;">✅ 提交答案</button>
+    <div class="sort-result" id="fillResult"></div>
+    <div class="stage-done" id="stageFillDone">🎉 第②关通过！关键词已掌握</div>
+
+    <!-- 翻转卡 -->
+    <div class="flash-section">
+      <div class="flash-section-title">🧠 核心概念翻转卡（点击翻面）</div>
+      <div class="flash-grid">
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">僧一行</div><div class="flash-back">唐玄宗时入宫从事天文历法研究，制定《大衍历》，组织实测地球子午线长度，成就对天文学、世界数学发展都有重要价值。</div></div></div>
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">孙思邈与《千金方》</div><div class="flash-back">唐代医药学家，著《千金方》收集5300多个方剂、记载800多种药物，重视药物采集配制，被后世尊为"药王"。</div></div></div>
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">韩愈与柳宗元</div><div class="flash-back">韩愈强烈抨击佛教、主张复兴儒学；柳宗元是无神论和朴素唯物主义代表，认为宇宙由元气构成，掌握规律人力可支配自然。</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Tab3：唐诗书法绘画 + 敦煌 + ③连线 + ④地图 + 翻转卡 ===== -->
+  <div class="kp-card tab-panel" id="tab3">
+    <div class="timeline-bar">唐诗黄金时期（近五万首）　→　书法绘画名家辈出　→　敦煌莫高窟艺术宝库</div>
+    <h3>三、唐诗、书法与绘画、敦煌莫高窟</h3>
+    <ul>
+      <li><span class="kwd">唐诗</span>：唐朝是我国历史上诗歌创作的黄金时期。上自朝廷、下至民间，都以唱和吟诵诗歌作为社会交往和抒发情怀的重要方式。唐诗题材丰富、风格多样，传世诗歌有近<span class="kwd">五万首</span>，著名诗人有李白、杜甫和白居易等。</li>
+      <li><span class="kwd">李白</span>：盛唐诗人，有<span class="kwd">"诗仙"</span>美誉，诗风浓郁浪漫，抒发昂扬进取的时代精神。<span class="kwd">杜甫</span>：被誉为<span class="kwd">"诗圣"</span>，生活在唐朝由盛转衰时期，诗作反映战争和政治腐败给人民带来的痛苦，有<span class="kwd">"诗史"</span>之称。<span class="kwd">白居易</span>：生活在唐朝后期，诗直面社会现实、通俗易懂，深受大众欢迎。</li>
+      <li><span class="kwd">书法</span>：隋唐书法名家辈出，颜真卿的字端正劲美、雄浑敦厚，柳公权的字方折峻丽、笔力劲健。<span class="kwd">绘画</span>：题材类型广泛，有人物画、山水画、花鸟画及宗教画；阎立本人物画形态各异、神形兼备，吴道子落笔雄劲、风格奔放。</li>
+      <li><span class="kwd">敦煌莫高窟</span>：4世纪到13世纪的900多年间，人们在甘肃敦煌东南鸣沙山上开凿莫高窟，创作了大量造型精美的雕塑和色彩绚丽的壁画，唐朝开凿的石窟数量最多、保存最完好。现存壁画约<span class="kwd">45000平方米</span>、彩塑3000多身，是闻名世界的艺术宝库。</li>
+    </ul>
+    <div class="link-bar">📌 <strong>历史解释：</strong>唐诗、书法、绘画、敦煌艺术共同体现隋唐文化的繁荣开放；文学艺术是时代风貌的反映——李白的浪漫映射盛唐昂扬，杜甫的沉郁折射由盛转衰。<span class="tag-zhongkao">中考链接</span></div>
+
+    <!-- ③ 连线匹配 -->
+    <div class="challenge-title">🎮 挑战三：将左侧人物与右侧对应的史事配对（先点左，再点右）</div>
+    <div class="match-area">
+      <div class="match-cols">
+        <div class="match-col match-left">
+          <div class="match-col-label">人物</div>
+          <div class="match-item match-left" data-match="a" onclick="selectMatch(this)">僧一行</div>
+          <div class="match-item match-left" data-match="b" onclick="selectMatch(this)">孙思邈</div>
+          <div class="match-item match-left" data-match="c" onclick="selectMatch(this)">李白</div>
+          <div class="match-item match-left" data-match="d" onclick="selectMatch(this)">杜甫</div>
+          <div class="match-item match-left" data-match="e" onclick="selectMatch(this)">韩愈</div>
+        </div>
+        <div class="match-col match-right">
+          <div class="match-col-label">史事 / 特征</div>
+          <div class="match-item match-right" data-match="d" onclick="pairMatch(this)">"诗圣"，诗作有"诗史"之称</div>
+          <div class="match-item match-right" data-match="a" onclick="pairMatch(this)">制《大衍历》、实测子午线</div>
+          <div class="match-item match-right" data-match="e" onclick="pairMatch(this)">抨击佛教，主张复兴儒学</div>
+          <div class="match-item match-right" data-match="b" onclick="pairMatch(this)">著《千金方》，被尊"药王"</div>
+          <div class="match-item match-right" data-match="c" onclick="pairMatch(this)">"诗仙"，浪漫主义诗人</div>
+        </div>
+      </div>
+      <div class="sort-result" id="matchResult"></div>
+    </div>
+    <div class="stage-done" id="stageMatchDone">🎉 第③关通过！人物与史事对应正确</div>
+
+    <!-- ④ 地图标注 -->
+    <div class="challenge-title">🎮 挑战四：在隋唐文化成就分布示意图上依次点击标注三处地点</div>
+    <div class="map-zone">
+      <div class="map-instruction">点击下方圆点，完成长安（唐朝都城）、敦煌莫高窟（甘肃）、赵州桥（河北赵县）的标注</div>
+      <svg id="mapContainer" viewBox="0 0 400 300" width="100%" style="max-width:400px;">
+        <rect x="0" y="0" width="400" height="300" fill="#f0edff" rx="12"/>
+        <path d="M 80 120 Q 200 90 320 130" stroke="#b3a8ff" stroke-width="8" fill="none" stroke-linecap="round"/>
+        <text x="200" y="45" font-size="14" fill="#5a4ac7" text-anchor="middle">隋唐文化成就分布示意</text>
+        <circle class="map-marker" data-point="pt-changan" cx="300" cy="140" r="14" fill="#fff" stroke="#7c6cf0" stroke-width="3"/>
+        <circle class="map-marker" data-point="pt-dunhuang" cx="85" cy="150" r="14" fill="#fff" stroke="#7c6cf0" stroke-width="3"/>
+        <circle class="map-marker" data-point="pt-zhaozhou" cx="255" cy="110" r="14" fill="#fff" stroke="#7c6cf0" stroke-width="3"/>
+        <text x="55" y="255" font-size="12" fill="#5a4ac7">西（敦煌）</text>
+        <text x="295" y="255" font-size="12" fill="#5a4ac7">东（长安）</text>
+      </svg>
+      <div class="map-checklist" id="mapChecklist">
+        <span class="map-check-item" data-point="pt-changan">长安（今陕西西安）</span>
+        <span class="map-check-item" data-point="pt-dunhuang">敦煌莫高窟（今甘肃敦煌）</span>
+        <span class="map-check-item" data-point="pt-zhaozhou">赵州桥（今河北赵县）</span>
+      </div>
+    </div>
+    <div class="stage-done" id="stageMapDone">🎉 第④关通过！空间定位已掌握</div>
+
+    <!-- 翻转卡 -->
+    <div class="flash-section">
+      <div class="flash-section-title">🧠 核心概念翻转卡（点击翻面）</div>
+      <div class="flash-grid">
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">唐诗黄金时期</div><div class="flash-back">唐朝诗歌创作黄金时期，传世近五万首。李白"诗仙"、杜甫"诗圣"（诗史）、白居易通俗易懂，反映唐代社会风貌。</div></div></div>
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">颜真卿与柳公权</div><div class="flash-back">隋唐书法名家。颜真卿字端正劲美、雄浑敦厚；柳公权字方折峻丽、笔力劲健，并称"颜筋柳骨"。</div></div></div>
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">敦煌莫高窟</div><div class="flash-back">4—13世纪开凿于甘肃敦煌鸣沙山，唐朝石窟数量最多、保存最完好；现存壁画约45000平方米、彩塑3000多身，是闻名世界的艺术宝库。</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ page2 重难点解析 ============ -->
+<div class="page-slide" id="page2">
+  <div class="slide-header">
+    <div class="module-num">模块二</div>
+    <div class="module-title">重难点解析</div>
+  </div>
+
+  <!-- 组1 -->
+  <div class="acc-group open" id="acc1">
+    <div class="acc-group-hd pt1" onclick="toggleAccGrp('acc1')">
+      <h3>重点一 · 雕版印刷术的发明与传播</h3>
+      <span class="acc-arrow">▼</span>
+    </div>
+    <div class="acc-group-bd">
+      <div class="deep-card">
+        <div class="deep-card-hd">【基础理解】雕版印刷的出现</div>
+        <div class="deep-card-bd show">唐朝时我国已有雕版印刷的佛经、日历和书籍。目前已发现若干件唐朝前期的雕版印刷品，说明雕版印刷术至少在唐朝前期已经出现。868年印制的《金刚经》是世界上现存有明确日期的雕版印刷品，1900年在敦煌莫高窟藏经洞被发现。</div>
+      </div>
+      <div class="deep-card">
+        <div class="deep-card-hd">【联系拓展】传播与意义</div>
+        <div class="deep-card-bd">雕版印刷术传入新罗、日本和波斯，经波斯传到埃及与欧洲，促进了世界不同地区文化的交流传播与文明的发展。印刷术大大促进了文化的传播与普及，是我国对世界文明的卓越贡献，为后世活字印刷术的发明奠定基础。</div>
+      </div>
+      <div class="deep-card">
+        <div class="deep-card-hd">【素养提升】中考典型例题</div>
+        <div class="deep-card-bd">
+          <p><span class="tag-zhongkao">中考链接</span><strong>例题：</strong>世界上现存有明确日期的雕版印刷品是（　）A.《金刚经》 B.《千金方》 C.《唐本草》 D.《大衍历》</p>
+          <p>🎯 <strong>答案：A。</strong>868年印制的《金刚经》是世界上现存有明确日期的雕版印刷品，1900年发现于敦煌莫高窟藏经洞。《千金方》是医学著作、《唐本草》是药典、《大衍历》是历法。解题关键：抓住"雕版印刷品"这一限定。</p>
+        </div>
+      </div>
+      <div class="acc-mastered"><button onclick="markMastered('acc1',this)">✅ 我已掌握</button></div>
+    </div>
+  </div>
+
+  <!-- 组2 -->
+  <div class="acc-group" id="acc2">
+    <div class="acc-group-hd pt2" onclick="toggleAccGrp('acc2')">
+      <h3>重点二 · 隋唐的科技成就（天文与医药）</h3>
+      <span class="acc-arrow">▼</span>
+    </div>
+    <div class="acc-group-bd">
+      <div class="deep-card">
+        <div class="deep-card-hd">【基础理解】僧一行的天文学贡献</div>
+        <div class="deep-card-bd">僧一行在唐玄宗时被征召入宫，专门从事天文历法研究。他通过天文观测制定了《大衍历》，还组织实测地球子午线长度，这是世界上首次对子午线长度的实测，其成就对天文学发展和世界数学发展都具有重要价值。</div>
+      </div>
+      <div class="deep-card">
+        <div class="deep-card-hd">【联系拓展】医药学的辉煌</div>
+        <div class="deep-card-bd">孙思邈著《千金方》，总结唐以前历代医学理论和实践经验，收集5300多个方剂、记载800多种药物，被后世尊为"药王"。他提出"人命至重，有贵千金"，体现崇高医德。唐高宗时编修的《唐本草》是世界上第一部由国家规定颁布的药典，反映国家医药管理水平。</div>
+      </div>
+      <div class="deep-card">
+        <div class="deep-card-hd">【素养提升】中考典型例题</div>
+        <div class="deep-card-bd">
+          <p><span class="tag-zhongkao">中考链接</span><strong>例题：</strong>被后世尊为"药王"、著《千金方》的唐代医药学家是（　）A.张仲景 B.华佗 C.孙思邈 D.李时珍</p>
+          <p>🎯 <strong>答案：C。</strong>孙思邈著《千金方》，被后世尊为"药王"。张仲景是东汉"医圣"著《伤寒杂病论》；华佗是东汉神医；李时珍是明代医药学家著《本草纲目》。解题关键：注意人物所处朝代与代表作对应。</p>
+        </div>
+      </div>
+      <div class="acc-mastered"><button onclick="markMastered('acc2',this)">✅ 我已掌握</button></div>
+    </div>
+  </div>
+
+  <!-- 组3 -->
+  <div class="acc-group" id="acc3">
+    <div class="acc-group-hd pt3" onclick="toggleAccGrp('acc3')">
+      <h3>难点 · 唐诗繁荣与思想文化的特点</h3>
+      <span class="acc-arrow">▼</span>
+    </div>
+    <div class="acc-group-bd">
+      <div class="deep-card">
+        <div class="deep-card-hd">【基础理解】唐诗的繁荣</div>
+        <div class="deep-card-bd">唐朝是我国历史上诗歌创作的黄金时期，传世诗歌近五万首。李白有"诗仙"美誉，诗风浪漫、抒发昂扬进取精神；杜甫被誉为"诗圣"，其诗反映战争与政治腐败给人民带来的痛苦，有"诗史"之称；白居易诗直面社会现实、通俗易懂。白居易主张"文章合为时而著，歌诗合为事而作"，强调文学反映现实。</div>
+      </div>
+      <div class="deep-card">
+        <div class="deep-card-hd">【联系拓展】思想的交锋</div>
+        <div class="deep-card-bd">隋唐时期佛教广泛传播，寺院大量占有土地和劳动人口，引发社会问题，儒学正统地位受到挑战。韩愈强烈抨击佛教、主张复兴儒学，甚至反对迎佛骨入宫；柳宗元是无神论和朴素唯物主义代表，认为宇宙由元气构成、掌握规律人力可支配自然。二者都体现对宗教迷信的理性反思。</div>
+      </div>
+      <div class="deep-card">
+        <div class="deep-card-hd">【素养提升】中考典型例题</div>
+        <div class="deep-card-bd">
+          <p><span class="tag-zhongkao">中考链接</span><strong>例题：</strong>白居易《与元九书》中"文章合为时而著，歌诗合为事而作"的主张强调（　）A.诗歌讲究格律 B.文学反映现实 C.诗歌只在宫廷流传 D.诗人应避谈时事</p>
+          <p>🎯 <strong>答案：B。</strong>"合为时""合为事"强调文章诗歌要反映时代与现实，体现白居易直面社会现实、通俗易懂的创作主张。A、C、D均与材料主旨不符。解题关键：理解文言句意，联系白居易诗风特点。</p>
+        </div>
+      </div>
+      <div class="acc-mastered"><button onclick="markMastered('acc3',this)">✅ 我已掌握</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ page3 教材栏目解答 ============ -->
+<div class="page-slide" id="page3">
+  <div class="slide-header">
+    <div class="module-num">模块三</div>
+    <div class="module-title">教材栏目解答</div>
+  </div>
+  <div class="filter-bar">
+    <button class="filter-chip active" onclick="filterCol('all',this)">全部</button>
+    <button class="filter-chip" onclick="filterCol('导入',this)">导入</button>
+    <button class="filter-chip" onclick="filterCol('相关史事',this)">相关史事</button>
+    <button class="filter-chip" onclick="filterCol('学史崇德',this)">学史崇德</button>
+    <button class="filter-chip" onclick="filterCol('材料研读',this)">材料研读</button>
+    <button class="filter-chip" onclick="filterCol('想一想',this)">想一想</button>
+    <button class="filter-chip" onclick="filterCol('课后活动',this)">课后活动</button>
+    <button class="filter-chip" onclick="filterCol('知识拓展',this)">知识拓展</button>
+  </div>
+
+  <!-- 导入 -->
+  <div class="col-box" data-cat="导入">
+    <div class="col-header" onclick="toggleColBox(this)"><span>📖 导入：敦煌发现的雕版印刷品《金刚经》</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p>868年，一个叫王玠（jiè）的人为他父母祈福消灾，用雕版印刷了一部《金刚经》。1900年，这部《金刚经》在我国敦煌莫高窟藏经洞被发现，震惊世界。你知道雕版印刷术的发明和推广有什么重要意义吗？隋唐时期在科学技术和文学艺术领域还有哪些成就呢？</p>
+      <div class="a" id="ans-p3-import" style="font-size:12pt;"><strong>📝 参考：</strong>雕版印刷术的发明与推广，大大提高了印刷效率，促进了书籍的传播和文化的普及；它传入新罗、日本、波斯，并经波斯传到埃及与欧洲，促进了世界不同地区文化的交流传播与文明发展。隋唐时期科技文化成就还有：僧一行制定《大衍历》并实测子午线，孙思邈著《千金方》、唐高宗时编修《唐本草》，唐诗繁荣（李白、杜甫、白居易），书法绘画名家辈出，敦煌莫高窟艺术宝库等。<span class="tag-value">时空观念</span></div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-import')">📝 查看解析</button>
+    </div>
+  </div>
+
+  <!-- 相关史事 -->
+  <div class="col-box" data-cat="相关史事">
+    <div class="col-header" onclick="toggleColBox(this)"><span>📖 相关史事：雕版印刷术的技术积累</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p>随着社会经济的发展，人们对精神文化生活的需求也日益增长。雕版印刷术是我国古代的重要发明，是在版料上雕刻图文进行印刷的技术。我国古代的印章、碑石拓印、纺织印花技术，都为雕版印刷的发明积累了技术手段。</p>
+      <div class="a" id="ans-p3-story1" style="font-size:12pt;"><strong>📝 要点：</strong>社会经济文化需求的增长是雕版印刷术发明推动力；印章、碑石拓印、纺织印花等技术积累了雕刻与转印经验，说明任何发明都不是凭空出现，而是在前人技术积累基础上的创新。<span class="tag-value">唯物史观</span></div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-story1')">📝 查看要点</button>
+    </div>
+  </div>
+
+  <!-- 想一想 -->
+  <div class="col-box" data-cat="想一想">
+    <div class="col-header" onclick="toggleColBox(this)"><span>💡 想一想：雕版印刷术发明和使用的作用</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p><strong>问题：</strong>雕版印刷术的发明和使用，对中国和世界文化的进步起到了什么作用？</p>
+      <div class="a" id="ans-p3-think1" style="font-size:12pt;"><strong>📝 参考：</strong>对中国：提高印刷效率，促进佛经、历法、书籍的传播，推动文化教育普及与科技文化传承。对世界：传入新罗、日本、波斯，经波斯传到埃及与欧洲，促进世界不同地区文化交流传播与文明发展，是中国对世界文明的卓越贡献，为后世印刷技术的发展奠定基础。</div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-think1')">📝 查看参考答案</button>
+    </div>
+  </div>
+
+  <!-- 学史崇德 -->
+  <div class="col-box" data-cat="学史崇德">
+    <div class="col-header" onclick="toggleColBox(this)"><span>💚 学史崇德：孙思邈的医术与医德</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p>孙思邈天赋聪明，少年时立志学医。他努力钻研古代医书，亲自采药，广泛收集民间药方，热心为乡亲治病，不仅精内科，而且擅长妇科、儿科，亲自实践。"人命至重，有贵千金，一方济之，德逾于此"。所撰医学书特以"千金"命名。孙思邈精湛的医术和高尚的医德获得广泛赞誉。</p>
+      <div class="a" id="ans-p3-virtue1" style="font-size:12pt;"><strong>📝 要点：</strong>孙思邈"人命至重，有贵千金"体现以生命为重、救死扶伤的人道主义精神和崇高医德；他钻研医书、亲自采药、广集民间药方、热心为乡亲治病，体现勤奋钻研、服务百姓的品质。医术与医德并重，是值得学习的榜样。<span class="tag-value">家国情怀</span></div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-virtue1')">📝 查看要点</button>
+    </div>
+  </div>
+
+  <!-- 材料研读 -->
+  <div class="col-box" data-cat="材料研读">
+    <div class="col-header" onclick="toggleColBox(this)"><span>📖 材料研读：白居易《与元九书》</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p>自贞元末，年齿渐长，阅事渐多。每与人言，多询时务。每读书史，多求理道。始知文章合为时而著，歌诗合为事而作。——白居易《与元九书》</p>
+      <p><strong>问题：</strong>如何理解白居易所说的"合为事而作"？</p>
+      <div class="a" id="ans-p3-material1" style="font-size:12pt;"><strong>📝 参考：</strong>"合为事而作"指诗歌创作要针对现实事件、反映社会现实，为现实生活而写。白居易主张"文章合为时而著，歌诗合为事而作"，强调文学应反映时代、关注现实，他的《长恨歌》《琵琶行》等直面社会现实、通俗易懂。这体现现实主义创作主张，与其"诗直面社会现实"的特点一致。<span class="tag-value">史料实证</span></div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-material1')">📝 查看参考答案</button>
+    </div>
+  </div>
+
+  <!-- 课后活动 -->
+  <div class="col-box" data-cat="课后活动">
+    <div class="col-header" onclick="toggleColBox(this)"><span>✏️ 课后活动</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p>1. 列举隋唐时期的科技与文化成就。</p>
+      <p>2. 搜集有关敦煌的资料，制作敦煌壁画展，展现敦煌艺术之美。</p>
+      <div class="a" id="ans-p3-activity1" style="font-size:12pt;"><strong>📝 第1题参考：</strong>科技：雕版印刷术（含《金刚经》）、僧一行制《大衍历》并实测子午线、孙思邈《千金方》、唐高宗时《唐本草》、赵州桥（隋朝李春设计）。文化：唐诗繁荣（李白、杜甫、白居易）、书法（颜真卿、柳公权）、绘画（阎立本、吴道子）、敦煌莫高窟艺术、思想（韩愈、柳宗元）。</div>
+      <div class="a" id="ans-p3-activity2" style="font-size:12pt;"><strong>📝 第2题参考：</strong>可从敦煌莫高窟的开凿年代（4—13世纪）、现存壁画约45000平方米与彩塑3000多身、唐朝石窟数量最多保存最完好、壁画反映中外交流民族交往社会生活等方面搜集资料；制作壁画展可选取代表性壁画，配以说明展现其艺术价值与世界地位，感受中华艺术之美。</div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-activity1')">📝 查看第1题</button>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-activity2')">📝 查看第2题</button>
+    </div>
+  </div>
+
+  <!-- 知识拓展 -->
+  <div class="col-box" data-cat="知识拓展">
+    <div class="col-header" onclick="toggleColBox(this)"><span>📚 知识拓展：赵州桥</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p>赵州桥又名安济桥，坐落在河北赵县的洨（xiáo）河上，是由隋朝工匠李春设计并主持建造的石桥。桥身由28道拱圈拼成，形成弧形的大桥洞。大桥洞顶上两边各有两个小桥洞，不仅减轻桥身和桥基的重量，而且河水暴涨时，便于排洪，减轻大水对桥身的冲击。赵州桥建成后，桥上可通行车马行人，桥下可通行船只，便利了河南北两岸的交通往来。1400多年来，赵州桥遭受了多次水灾、地震和战火，经过数次修缮，至今仍然保存完好。赵州桥是世界上现存最古老的石拱桥之一，是我国桥梁建筑发展史上的伟大成就。</p>
+      <div class="a" id="ans-p3-expand1" style="font-size:12pt;"><strong>📝 要点：</strong>赵州桥由隋朝工匠李春设计建造，采用大拱两肩上各开两个小桥洞的"敞肩拱"设计，既减轻桥身重量、便于排洪，又坚固耐久，1400多年保存完好，是世界上现存最古老的石拱桥之一，体现中国古代高超的桥梁建筑技术。<span class="tag-value">家国情怀</span></div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-expand1')">📝 查看要点</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ page4 课堂训练 ============ -->
+<div class="page-slide" id="page4">
+  <div class="slide-header">
+    <div class="module-num">模块四</div>
+    <div class="module-title">课堂训练</div>
+  </div>
+  <div class="score-banner">
+    <div>
+      <div style="font-size:11pt;color:#888;">当前得分</div>
+      <div class="score-number" id="scoreVal">0</div>
+    </div>
+    <button class="score-reset" onclick="resetQuiz()">🔄 重新作答</button>
+  </div>
+
+  <!-- 选择题1 -->
+  <div class="exercise" id="q1">
+    <div class="q-text"><strong>1.</strong> 世界上现存有明确日期的雕版印刷品是（　）</div>
+    <div class="options">
+      <label onclick="optClick(this,'A','q1')">A. 《金刚经》</label>
+      <label onclick="optClick(this,'B','q1')">B. 《千金方》</label>
+      <label onclick="optClick(this,'C','q1')">C. 《唐本草》</label>
+      <label onclick="optClick(this,'D','q1')">D. 《大衍历》</label>
+    </div>
+    <div class="a" id="ans-p4-q1" style="font-size:14pt;"><strong>答案：A。</strong>868年印制的《金刚经》是世界上现存有明确日期的雕版印刷品，1900年发现于敦煌莫高窟藏经洞。《千金方》是医学著作、《唐本草》是药典、《大衍历》是历法，均非印刷品。<span class="tag-zhongkao">中考链接</span></div>
+    <button class="ans-btn" onclick="toggleAnswer('ans-p4-q1')">📝 查看解析</button>
+  </div>
+
+  <!-- 选择题2 -->
+  <div class="exercise" id="q2">
+    <div class="q-text"><strong>2.</strong> 通过天文观测制定《大衍历》、还组织实测地球子午线长度的是（　）</div>
+    <div class="options">
+      <label onclick="optClick(this,'A','q2')">A. 孙思邈</label>
+      <label onclick="optClick(this,'B','q2')">B. 僧一行</label>
+      <label onclick="optClick(this,'C','q2')">C. 韩愈</label>
+      <label onclick="optClick(this,'D','q2')">D. 柳宗元</label>
+    </div>
+    <div class="a" id="ans-p4-q2" style="font-size:14pt;"><strong>答案：B。</strong>僧一行在唐玄宗时从事天文历法研究，制定《大衍历》，组织实测地球子午线长度，对天文学和世界数学发展有重要价值。孙思邈是医药学家，韩愈、柳宗元是思想家。</div>
+    <button class="ans-btn" onclick="toggleAnswer('ans-p4-q2')">📝 查看解析</button>
+  </div>
+
+  <!-- 选择题3 -->
+  <div class="exercise" id="q3">
+    <div class="q-text"><strong>3.</strong> 被后世尊为"药王"、著《千金方》的唐代医药学家是（　）</div>
+    <div class="options">
+      <label onclick="optClick(this,'A','q3')">A. 张仲景</label>
+      <label onclick="optClick(this,'B','q3')">B. 孙思邈</label>
+      <label onclick="optClick(this,'C','q3')">C. 华佗</label>
+      <label onclick="optClick(this,'D','q3')">D. 李时珍</label>
+    </div>
+    <div class="a" id="ans-p4-q3" style="font-size:14pt;"><strong>答案：B。</strong>孙思邈著《千金方》，收集5300多个方剂、记载800多种药物，被后世尊为"药王"。张仲景（东汉"医圣"）、华佗（东汉神医）、李时珍（明代《本草纲目》）均非唐代。</div>
+    <button class="ans-btn" onclick="toggleAnswer('ans-p4-q3')">📝 查看解析</button>
+  </div>
+
+  <!-- 选择题4 -->
+  <div class="exercise" id="q4">
+    <div class="q-text"><strong>4.</strong> 被誉为"诗仙"，诗风浪漫、抒发昂扬进取时代精神的唐代诗人是（　）</div>
+    <div class="options">
+      <label onclick="optClick(this,'A','q4')">A. 杜甫</label>
+      <label onclick="optClick(this,'B','q4')">B. 白居易</label>
+      <label onclick="optClick(this,'C','q4')">C. 李白</label>
+      <label onclick="optClick(this,'D','q4')">D. 王维</label>
+    </div>
+    <div class="a" id="ans-p4-q4" style="font-size:14pt;"><strong>答案：C。</strong>盛唐诗人李白有"诗仙"美誉，诗风浪漫、抒发昂扬进取精神。杜甫被誉为"诗圣"，其诗有"诗史"之称；白居易诗直面现实、通俗易懂；王维以山水诗著称。</div>
+    <button class="ans-btn" onclick="toggleAnswer('ans-p4-q4')">📝 查看解析</button>
+  </div>
+
+  <!-- 选择题5 -->
+  <div class="exercise" id="q5">
+    <div class="q-text"><strong>5.</strong> 世界上第一部由国家规定颁布的药典是（　）</div>
+    <div class="options">
+      <label onclick="optClick(this,'A','q5')">A. 《千金方》</label>
+      <label onclick="optClick(this,'B','q5')">B. 《唐本草》</label>
+      <label onclick="optClick(this,'C','q5')">C. 《大衍历》</label>
+      <label onclick="optClick(this,'D','q5')">D. 《金刚经》</label>
+    </div>
+    <div class="a" id="ans-p4-q5" style="font-size:14pt;"><strong>答案：B。</strong>唐高宗时编修的《唐本草》是世界上第一部由国家规定颁布的药典，反映国家医药管理水平。《千金方》是孙思邈个人医学著作；《大衍历》是历法；《金刚经》是佛经印刷品。<span class="tag-value">唯物史观</span></div>
+    <button class="ans-btn" onclick="toggleAnswer('ans-p4-q5')">📝 查看解析</button>
+  </div>
+
+  <!-- 材料题1 -->
+  <div class="exercise" id="mq1">
+    <div class="q-text"><strong>材料题1（3则材料对比）</strong> 阅读材料，回答问题：</div>
+    <div class="source-material">材料一：唐朝时，我国已有雕版印刷的佛经、日历和书籍等。目前已经发现若干件唐朝前期的雕版印刷品，说明雕版印刷术至少在唐朝前期已经出现。——据教材整理</div>
+    <div class="source-material">材料二：868年，一个叫王玠的人为他父母祈福消灾，用雕版印刷了一部《金刚经》。1900年，这部《金刚经》在我国敦煌莫高窟藏经洞被发现，震惊世界。——据教材整理</div>
+    <div class="source-material">材料三：雕版印刷术传入新罗、日本和波斯，经波斯传到埃及与欧洲，促进了世界不同地区文化的交流传播与文明的发展。——据教材整理</div>
+    <div class="q-text">（1）据材料一、二指出雕版印刷术出现的时间及实物见证。</div>
+    <div class="q-text">（2）据材料三概括雕版印刷术传播的方向及其影响。</div>
+    <div class="q-text">（3）综合上述材料，谈谈雕版印刷术发明的历史意义。</div>
+    <div class="a" id="ans-p4-mat1" style="font-size:14pt;">
+      <p><strong>参考答案：</strong></p>
+      <p>（1）时间：至少在唐朝前期已经出现。实物见证：868年印制的《金刚经》是世界上现存有明确日期的雕版印刷品，1900年发现于敦煌莫高窟藏经洞。</p>
+      <p>（2）方向：传入新罗、日本和波斯，经波斯传到埃及与欧洲，由近及远、由东向西传播。影响：促进了世界不同地区文化的交流传播与文明的发展。</p>
+      <p>（3）意义：雕版印刷术提高印刷效率、促进文化普及与知识传播，是中国古代重要发明，对世界文明发展作出卓越贡献，体现中华文明的创造力与影响力。</p>
+    </div>
+    <button class="ans-btn" onclick="toggleAnswer('ans-p4-mat1');trackMatQ('mat1')">📝 查看答案</button>
+  </div>
+
+  <!-- 材料题2 -->
+  <div class="exercise" id="mq2">
+    <div class="q-text"><strong>材料题2</strong> 阅读材料，回答问题：</div>
+    <div class="source-material">材料一：盛唐时期的李白有"诗仙"的美誉。他的诗具有浓郁的浪漫情怀，抒发了昂扬进取的时代精神。被誉为"诗圣"的杜甫，生活在唐朝由盛转衰的时期，他的很多诗作反映了战争和政治腐败给人民带来的痛苦，有"诗史"之称。——据教材整理</div>
+    <div class="source-material">材料二：自贞元末，年齿渐长，阅事渐多。每与人言，多询时务。每读书史，多求理道。始知文章合为时而著，歌诗合为事而作。——白居易《与元九书》</div>
+    <div class="q-text">（1）据材料一分别概括李白、杜甫的诗歌特点。</div>
+    <div class="q-text">（2）材料二体现了白居易怎样的文学主张？</div>
+    <div class="q-text">（3）综合上述材料，说明文学与时代的关系。</div>
+    <div class="a" id="ans-p4-mat2" style="font-size:14pt;">
+      <p><strong>参考答案：</strong></p>
+      <p>（1）李白：诗风浪漫，抒发昂扬进取的时代精神，被誉为"诗仙"；杜甫：诗作反映战争和政治腐败给人民带来的痛苦，被誉为"诗圣"，其诗有"诗史"之称。</p>
+      <p>（2）主张"文章合为时而著，歌诗合为事而作"，即文学要反映时代、针对现实事件而创作，强调文学的现实关怀。</p>
+      <p>（3）文学是时代的反映：盛唐的昂扬造就李白浪漫诗风，唐朝由盛转衰的现实催生杜甫沉郁的"诗史"，中唐社会问题促使白居易主张文学反映现实。一定的文学艺术是一定时代政治经济的反映。</p>
+    </div>
+    <button class="ans-btn" onclick="toggleAnswer('ans-p4-mat2');trackMatQ('mat2')">📝 查看答案</button>
+  </div>
+</div>
+
+<!-- ============ page5 知识结构图 ============ -->
+<div class="page-slide" id="page5">
+  <div class="slide-header">
+    <div class="module-num">模块五</div>
+    <div class="module-title">知识结构图</div>
+  </div>
+  <div class="kg-wrap-simple">
+    <div class="kg-title">📊 知识结构 · 因果链</div>
+    <div class="kg-hint-banner">
+      <span class="hint-icon">💡</span>
+      <span>知识结构图已生成。点击下方</span>
+      <span class="hint-click">各节点</span>
+      <span>查看详细解析与考点说明</span>
+    </div>
+    <div class="kg-chain">
+      <div class="kg-node left c1 pulse" onclick="toggleKgDetail(this)">
+        <span class="kg-expand-badge"><span class="badge-arrow">▶</span> 点击展开</span>
+        <span class="kg-icon">📖</span><strong>科技：雕版印刷术</strong>
+        <p>唐朝前期出现，传播世界</p>
+        <div class="kg-detail"><p>唐朝前期出现雕版印刷术，868年印制《金刚经》是世界上现存有明确日期的雕版印刷品，1900年发现于敦煌藏经洞。传入新罗、日本、波斯并经波斯传到埃及与欧洲，促进世界文化交流传播与文明发展。</p></div>
+      </div>
+      <div class="kg-arrow">⬇️</div>
+      <div class="kg-node right c2 pulse" onclick="toggleKgDetail(this)">
+        <span class="kg-expand-badge"><span class="badge-arrow">▶</span> 点击展开</span>
+        <span class="kg-icon">🔭</span><strong>天文医药：一行与思邈</strong>
+        <p>《大衍历》《千金方》《唐本草》</p>
+        <div class="kg-detail"><p>僧一行制定《大衍历》并组织实测地球子午线长度；孙思邈著《千金方》被尊"药王"；唐高宗时编修《唐本草》是世界上第一部由国家规定颁布的药典。体现隋唐科技的辉煌成就。</p></div>
+      </div>
+      <div class="kg-arrow">⬇️</div>
+      <div class="kg-node left c3 pulse" onclick="toggleKgDetail(this)">
+        <span class="kg-expand-badge"><span class="badge-arrow">▶</span> 点击展开</span>
+        <span class="kg-icon">✍️</span><strong>思想文学：唐诗与大家</strong>
+        <p>韩愈柳宗元，李杜白诗篇</p>
+        <div class="kg-detail"><p>唐诗黄金时期近五万首，李白"诗仙"、杜甫"诗圣"（诗史）、白居易通俗易懂；韩愈抨击佛教主张复兴儒学，柳宗元是无神论和朴素唯物主义代表；书法颜真卿、柳公权，绘画阎立本、吴道子。</p></div>
+      </div>
+      <div class="kg-arrow">⬇️</div>
+      <div class="kg-node right c4 pulse" onclick="toggleKgDetail(this)">
+        <span class="kg-expand-badge"><span class="badge-arrow">▶</span> 点击展开</span>
+        <span class="kg-icon">🏛️</span><strong>艺术：敦煌莫高窟</strong>
+        <p>世界闻名的艺术宝库</p>
+        <div class="kg-detail"><p>4—13世纪开凿于甘肃敦煌鸣沙山，唐朝石窟数量最多、保存最完好；现存壁画约45000平方米、彩塑3000多身，反映中外交流、民族交往与社会生活，是闻名世界的艺术宝库。赵州桥是隋朝李春设计建造的世界上现存最古老石拱桥之一。</p></div>
+      </div>
+    </div>
+    <div class="kg-rules-grid">
+      <div class="kg-rule r1">🔵 科技：雕版印刷术与《金刚经》</div>
+      <div class="kg-rule r2">🟠 天文医药：《大衍历》《千金方》《唐本草》</div>
+      <div class="kg-rule r3">🟢 思想文学：唐诗与韩愈、柳宗元</div>
+      <div class="kg-rule r4">🔴 艺术：敦煌莫高窟与书法绘画</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ page6 结束页 ============ -->
+<div class="page-slide" id="page6">
+  <div class="hero-wrap" style="border-radius:36px; margin:0 -20px 28px;">
+    <div class="hero-unit">第一单元 · 隋唐时期：繁荣与开放的时代</div>
+    <h1 style="font-size:22pt;">第7课 · 隋唐时期的科技与文化</h1>
+    <div class="hero-sub" style="margin-top:14px;">✅ 本课学习完成</div>
+  </div>
+  <section class="recap-section">
+    <h2 class="recap-title">📋 核心要点回顾</h2>
+    <div class="recap-grid">
+      <div class="recap-card">
+        <div class="recap-card-num">一</div>
+        <h3>科技成就</h3>
+        <ul>
+          <li><strong>雕版印刷术</strong>，868年《金刚经》</li>
+          <li>僧一行制《大衍历》测子午线</li>
+          <li>孙思邈《千金方》、<strong>《唐本草》</strong></li>
+        </ul>
+      </div>
+      <div class="recap-card">
+        <div class="recap-card-num">二</div>
+        <h3>思想文学</h3>
+        <ul>
+          <li>唐诗黄金期，近<strong>五万首</strong></li>
+          <li>李白"诗仙"、杜甫"诗圣"</li>
+          <li>韩愈、柳宗元的思想</li>
+        </ul>
+      </div>
+      <div class="recap-card">
+        <div class="recap-card-num">三</div>
+        <h3>艺术宝库</h3>
+        <ul>
+          <li>颜真卿、柳公权书法</li>
+          <li>阎立本、吴道子绘画</li>
+          <li><strong>敦煌莫高窟</strong>、赵州桥</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <div class="bottom-nav">
+    <div><a href="七下-U1-第6课_隋唐时期的中外文化交流.html">← 上一课：第6课 隋唐时期的中外文化交流</a></div>
+    <div><a href="七下导航页.html">🏠 返回导航页</a></div>
+    <div><a href="七下-U2-第8课_北宋的政治.html">下一课：第8课 北宋的政治 →</a></div>
+  </div>
+  <footer>
+    <p>统编版初中历史 · 七年级下册 · 第一单元</p>
+    <p>基于教材内容整理 · 仅供教学参考使用</p>
+  </footer>
+</div>
+
+<!-- ============ 底部翻页导航 ============ -->
+<div class="pg-nav">
+  <button onclick="prevPage()" id="pgPrev">◀ 上一页</button>
+  <div class="pg-dots" id="pgDots">
+    <span class="pg-dot active" onclick="goPage(0)"></span>
+    <span class="pg-dot" onclick="goPage(1)"></span>
+    <span class="pg-dot" onclick="goPage(2)"></span>
+    <span class="pg-dot" onclick="goPage(3)"></span>
+    <span class="pg-dot" onclick="goPage(4)"></span>
+    <span class="pg-dot" onclick="goPage(5)"></span>
+    <span class="pg-dot" onclick="goPage(6)"></span>
+  </div>
+  <span class="pg-counter" id="pgCounter">1/7</span>
+  <button onclick="nextPage()" id="pgNext">下一页 ▶</button>
+</div>
+
+<script>
+/* ===== 6.1 分页导航 ===== */
+var totalPages = 7;
+var currentPage = 0;
+var pgDots = document.querySelectorAll('.pg-dot');
+var pgCounter = document.getElementById('pgCounter');
+var pgPrev = document.getElementById('pgPrev');
+var pgNext = document.getElementById('pgNext');
+
+function goPage(n) {
+  if (n < 0 || n >= totalPages) return;
+  document.getElementById('page' + currentPage).classList.remove('active');
+  pgDots[currentPage].classList.remove('active');
+  currentPage = n;
+  document.getElementById('page' + currentPage).classList.add('active');
+  pgDots[currentPage].classList.add('active');
+  pgCounter.textContent = (currentPage + 1) + '/' + totalPages;
+  pgPrev.disabled = (currentPage === 0);
+  pgNext.disabled = (currentPage === totalPages - 1);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function nextPage() { if (currentPage < totalPages - 1) goPage(currentPage + 1); }
+function prevPage() { if (currentPage > 0) goPage(currentPage - 1); }
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); nextPage(); }
+  else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); prevPage(); }
+  else if (e.key === 'Home') { e.preventDefault(); goPage(0); }
+  else if (e.key === 'End') { e.preventDefault(); goPage(totalPages - 1); }
+});
+pgPrev.disabled = true;
+
+/* ===== 6.2 闯关进度追踪 ===== */
+var stageDone = { sort:false, fill:false, match:false, map:false, flips:false };
+function updateStageProgress() {
+  var stages = ['sort','fill','match','map','flips'];
+  var done = 0;
+  stages.forEach(function(s) { if (stageDone[s]) done++; });
+  var pct = Math.round(done / 5 * 100);
+  var bar = document.getElementById('stageProgressBar');
+  var lbl = document.getElementById('stageProgressLabel');
+  if (bar) bar.style.width = pct + '%';
+  if (lbl) {
+    if (done >= 5) lbl.textContent = '🏆 全部闯关完成！';
+    else lbl.textContent = done + '/5 关完成';
+  }
+}
+
+/* ===== 6.3 学习目标标记 ===== */
+var targetsDone = 0;
+function toggleTarget(el) {
+  el.classList.toggle('done');
+  targetsDone = document.querySelectorAll('.target-item.done').length;
+  if (targetsDone >= 4) document.getElementById('targetsDone').classList.add('show');
+  else document.getElementById('targetsDone').classList.remove('show');
+}
+
+/* ===== 6.4 标签页与手风琴 ===== */
+function switchTabV2(tabId) {
+  document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
+  document.querySelectorAll('.tab-panel').forEach(function(p) { p.classList.remove('active'); });
+  document.getElementById(tabId).classList.add('active');
+  var btns = document.querySelectorAll('.tab-btn');
+  for (var i = 0; i < btns.length; i++) {
+    if (btns[i].getAttribute('onclick').indexOf(tabId) >= 0) { btns[i].classList.add('active'); break; }
+  }
+}
+function toggleAccGrp(id) { var grp = document.getElementById(id); if (grp) grp.classList.toggle('open'); }
+function markMastered(grpId, btn) { btn.classList.add('done'); btn.textContent = '✅ 已掌握'; }
+
+/* ===== 6.5 答案显隐 + 选择题计分 ===== */
+function toggleAnswer(id) {
+  var el = document.getElementById(id);
+  if (el) {
+    el.classList.toggle('show');
+    var btn = el.previousElementSibling;
+    while (btn && btn.tagName !== 'BUTTON') { btn = btn.previousElementSibling; }
+    if (btn && btn.classList.contains('ans-btn')) {
+      btn.textContent = el.classList.contains('show') ? '隐藏答案' : (btn.getAttribute('data-orig') || '显示答案');
+    }
+  }
+}
+var correctAnswers = { q1:'A', q2:'B', q3:'B', q4:'C', q5:'B' };
+var mcDone = {};
+var matDone = {};
+var score = 0;
+function updateScore() { document.getElementById('scoreVal').textContent = score; }
+function optClick(el, opt, qid) {
+  if (mcDone[qid]) return;
+  var correct = correctAnswers[qid];
+  var opts = el.parentElement.querySelectorAll('label');
+  opts.forEach(function(o) {
+    o.classList.add('disabled');
+    var oText = o.textContent.trim().charAt(0);
+    if (oText === correct) { o.classList.add('correct'); }
+    else if (o === el) { o.classList.add('wrong'); }
+  });
+  mcDone[qid] = true;
+  if (opt === correct) score++;
+  updateScore();
+}
+function trackMatQ(id) {
+  if (matDone[id]) return;
+  matDone[id] = true; score++; updateScore();
+}
+function resetQuiz() {
+  mcDone = {}; matDone = {}; score = 0; updateScore();
+  document.querySelectorAll('.exercise').forEach(function(ex) {
+    ex.querySelectorAll('label').forEach(function(l) { l.classList.remove('disabled','correct','wrong'); });
+    ex.querySelectorAll('.a').forEach(function(a) { a.classList.remove('show'); });
+  });
+}
+
+/* ===== 6.6 栏目筛选 ===== */
+function filterCol(cat, chip) {
+  document.querySelectorAll('.filter-chip').forEach(function(c) { c.classList.remove('active'); });
+  chip.classList.add('active');
+  document.querySelectorAll('.col-box').forEach(function(box) {
+    if (cat === 'all' || box.getAttribute('data-cat') === cat) { box.classList.remove('filtered-out'); }
+    else { box.classList.add('filtered-out'); }
+  });
+}
+function toggleColBox(header) { header.parentElement.classList.toggle('open'); }
+
+/* ===== 6.7 拖拽排序（IIFE） ===== */
+(function initDragSort() {
+  var items = document.querySelectorAll('#sortPool1 .sort-item');
+  var slots = document.querySelectorAll('#page1 .sort-slot');
+  items.forEach(function(item) {
+    item.addEventListener('dragstart', function(e) {
+      e.dataTransfer.setData('text/plain', item.getAttribute('data-sortkey'));
+      item.classList.add('dragging');
+    });
+    item.addEventListener('dragend', function() { item.classList.remove('dragging'); });
+  });
+  slots.forEach(function(slot) {
+    slot.addEventListener('dragover', function(e) { e.preventDefault(); slot.classList.add('drag-over'); });
+    slot.addEventListener('dragleave', function() { slot.classList.remove('drag-over'); });
+    slot.addEventListener('drop', function(e) {
+      e.preventDefault(); slot.classList.remove('drag-over');
+      var key = e.dataTransfer.getData('text/plain');
+      if (slot.querySelector('.sort-item')) {
+        var old = slot.querySelector('.sort-item');
+        old.classList.remove('placed');
+        document.getElementById('sortPool1').appendChild(old);
+      }
+      var item = document.getElementById('item_' + key);
+      if (item) { slot.appendChild(item); item.classList.add('placed'); slot.classList.add('filled'); }
+    });
+    slot.addEventListener('click', function() {
+      var item = this.querySelector('.sort-item');
+      if (item && !item.classList.contains('dragging')) {
+        item.classList.remove('placed');
+        this.classList.remove('filled');
+        document.getElementById('sortPool1').appendChild(item);
+      }
+    });
+  });
+  var pool = document.getElementById('sortPool1');
+  pool.addEventListener('dragover', function(e) { e.preventDefault(); });
+  pool.addEventListener('drop', function(e) {
+    e.preventDefault();
+    var key = e.dataTransfer.getData('text/plain');
+    var item = document.getElementById('item_' + key);
+    if (item && item.classList.contains('placed')) {
+      item.classList.remove('placed');
+      var parentSlot = item.parentElement;
+      if (parentSlot.classList.contains('sort-slot')) { parentSlot.classList.remove('filled'); }
+      pool.appendChild(item);
+    }
+  });
+})();
+function checkSort() {
+  var correctOrder = ['kprint','ksun','ktangbencao','kyiheng','ksi','kmogao'];
+  var slots = document.querySelectorAll('#page1 .sort-slot');
+  var result = document.getElementById('sortResult');
+  var allFilled = true;
+  var allCorrect = true;
+  slots.forEach(function(slot, i) {
+    var item = slot.querySelector('.sort-item');
+    if (!item) { allFilled = false; allCorrect = false; return; }
+    if (item.getAttribute('data-sortkey') === correctOrder[i]) {
+      slot.classList.add('correct'); slot.classList.remove('wrong');
+    } else {
+      slot.classList.add('wrong'); slot.classList.remove('correct');
+      allCorrect = false;
+    }
+  });
+  if (!allFilled) {
+    result.textContent = '❌ 请先将所有卡片拖入槽位';
+    result.className = 'sort-result show fail';
+    return;
+  }
+  if (allCorrect) {
+    result.textContent = '✅ 完全正确！';
+    result.className = 'sort-result show pass';
+    stageDone.sort = true;
+    updateStageProgress();
+    document.getElementById('stageSortDone').classList.add('show');
+  } else {
+    result.textContent = '❌ 顺序不对，请重试';
+    result.className = 'sort-result show fail';
+  }
+}
+
+/* ===== 6.8 填空填词 ===== */
+function checkFillBlanks() {
+  var inputs = document.querySelectorAll('#fillBlanks .fill-input');
+  var allCorrect = true;
+  inputs.forEach(function(inp) {
+    var answer = inp.getAttribute('data-answer');
+    var val = inp.value.trim();
+    if (val === answer) { inp.classList.add('correct'); inp.classList.remove('wrong'); }
+    else { inp.classList.add('wrong'); inp.classList.remove('correct'); allCorrect = false; }
+  });
+  var result = document.getElementById('fillResult');
+  if (allCorrect) {
+    result.textContent = '✅ 完全正确！';
+    result.className = 'sort-result show pass';
+    stageDone.fill = true;
+    updateStageProgress();
+    document.getElementById('stageFillDone').classList.add('show');
+  } else {
+    result.textContent = '❌ 有错误，请检查';
+    result.className = 'sort-result show fail';
+  }
+}
+
+/* ===== 6.9 连线匹配（左 selectMatch，右 pairMatch） ===== */
+var selectedLeft = null;
+var matchedPairs = [];
+function selectMatch(el) {
+  if (el.classList.contains('matched')) return;
+  document.querySelectorAll('.match-left.selected').forEach(function(e) { e.classList.remove('selected'); });
+  el.classList.add('selected');
+  selectedLeft = el;
+}
+function pairMatch(el) {
+  if (!selectedLeft) return;
+  if (el.classList.contains('matched')) return;
+  var leftCat = selectedLeft.getAttribute('data-match');
+  var rightCat = el.getAttribute('data-match');
+  if (leftCat === rightCat) {
+    selectedLeft.classList.add('matched');
+    selectedLeft.classList.remove('selected');
+    el.classList.add('matched');
+    matchedPairs.push(leftCat);
+    selectedLeft = null;
+    if (matchedPairs.length >= 5) {
+      document.getElementById('matchResult').textContent = '✅ 全部配对正确！';
+      document.getElementById('matchResult').className = 'sort-result show pass';
+      stageDone.match = true;
+      updateStageProgress();
+      document.getElementById('stageMatchDone').classList.add('show');
+    }
+  } else {
+    document.getElementById('matchResult').textContent = '❌ 配对不正确，请重试';
+    document.getElementById('matchResult').className = 'sort-result show fail';
+  }
+}
+
+/* ===== 6.10 地图标注（IIFE） ===== */
+(function initMapMarkers() {
+  var markers = document.querySelectorAll('#mapContainer .map-marker');
+  var found = {};
+  markers.forEach(function(m) {
+    m.addEventListener('click', function() {
+      var pt = m.getAttribute('data-point');
+      if (found[pt]) return;
+      m.setAttribute('fill', 'rgba(39,174,96,0.8)');
+      m.setAttribute('stroke', '#27ae60');
+      found[pt] = true;
+      var checkItems = document.querySelectorAll('#mapChecklist .map-check-item');
+      checkItems.forEach(function(ci) {
+        if (ci.getAttribute('data-point') === pt) ci.classList.add('done');
+      });
+      var allFound = document.querySelectorAll('#mapChecklist .map-check-item.done').length;
+      var total = document.querySelectorAll('#mapChecklist .map-check-item').length;
+      if (allFound >= total) {
+        stageDone.map = true;
+        updateStageProgress();
+        document.getElementById('stageMapDone').classList.add('show');
+      }
+    });
+    m.style.cursor = 'pointer';
+  });
+})();
+
+/* ===== 6.11 翻转卡 ===== */
+function flipCard(el) {
+  el.classList.toggle('flipped');
+  var total = document.querySelectorAll('.flash-card').length;
+  var flipped = document.querySelectorAll('.flash-card.flipped').length;
+  if (total > 0 && flipped >= total) {
+    stageDone.flips = true;
+    updateStageProgress();
+    var doneEl = document.getElementById('stageFlipsDone');
+    if (doneEl) doneEl.classList.add('show');
+  }
+}
+
+/* ===== 6.12 知识结构图展开 ===== */
+function toggleKgDetail(node) {
+  node.classList.toggle('expanded');
+  var badge = node.querySelector('.kg-expand-badge');
+  if (badge) {
+    var arrow = badge.querySelector('.badge-arrow');
+    if (node.classList.contains('expanded')) {
+      if (arrow) arrow.textContent = '▼';
+      badge.childNodes[badge.childNodes.length-1].textContent = ' 收起详情';
+    } else {
+      if (arrow) arrow.textContent = '▶';
+      badge.childNodes[badge.childNodes.length-1].textContent = ' 点击展开';
+    }
+  }
+}
+
+/* ===== 6.13 deep-card 折叠 IIFE（v2.1.1 修复版） ===== */
+(function(){
+  var cards = document.querySelectorAll('.deep-card');
+  cards.forEach(function(card){
+    var hd = card.querySelector('.deep-card-hd');
+    var bd = card.querySelector('.deep-card-bd');
+    if (hd && bd) {
+      hd.removeAttribute('onclick');
+      hd.addEventListener('click', function(e) {
+        e.stopPropagation();
+        bd.classList.toggle('show');
+        hd.classList.toggle('active');
+      });
+    }
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>七下 第18课 清朝的边疆治理</title>
+<style>
+/* ========== CSS 变量（11个，v2.1.1 强制） ========== */
+:root {
+  --primary: #7c6cf0;
+  --primary-dark: #3d2b8c;
+  --primary-light: #b3a8ff;
+  --bg: #f5f3ff;
+  --bg-card: #faf8ff;
+  --border: #dcd4f5;
+  --green: #27ae60;
+  --red: #e74c3c;
+  --orange: #f39c12;
+  --blue: #3498db;
+  --purple: #8e44ad;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: "SimHei","Microsoft YaHei","PingFang SC",sans-serif;
+  font-size: 14pt;
+  background: var(--bg);
+  color: #333;
+  line-height: 1.75;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 20px 80px;
+  overflow-x: hidden;
+}
+
+/* ========== 分页幻灯片系统 ========== */
+.page-slide { display: none; min-height: calc(100vh - 80px); padding-top: 10px; animation: slideIn 0.35s ease; }
+.page-slide.active { display: block; }
+@keyframes slideIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+.slide-header { text-align: center; padding: 14px 0 10px; margin-bottom: 16px; border-bottom: 2px solid var(--border); }
+.slide-header .module-num { font-size: 12pt; color: var(--primary); font-weight: 700; letter-spacing: 2px; }
+.slide-header .module-title { font-size: 18pt; color: var(--primary-dark); font-weight: 700; margin-top: 4px; }
+
+/* ========== 底部翻页导航 ========== */
+.pg-nav {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 9999;
+  background: #fff; box-shadow: 0 -2px 16px rgba(124,108,240,0.12);
+  display: flex; align-items: center; justify-content: center; gap: 14px;
+  padding: 8px 16px; height: 52px;
+}
+.pg-nav button {
+  background: var(--primary); color: #fff; border: none; border-radius: 18px;
+  padding: 6px 16px; font-size: 13pt; cursor: pointer; transition: all 0.2s; white-space: nowrap;
+}
+.pg-nav button:hover { background: #5a4ac7; transform: scale(1.05); }
+.pg-nav button:disabled { background: #ccc; cursor: not-allowed; transform: none; }
+.pg-nav .pg-dots { display: flex; gap: 8px; align-items: center; }
+.pg-nav .pg-dot { width: 12px; height: 12px; border-radius: 50%; background: #dcd4f5; cursor: pointer; transition: all 0.25s; }
+.pg-nav .pg-dot.active { background: var(--primary); transform: scale(1.3); }
+.pg-nav .pg-dot:hover:not(.active) { background: var(--primary-light); }
+.pg-nav .pg-counter { font-size: 13pt; font-weight: 700; color: var(--primary-dark); min-width: 40px; text-align: center; }
+
+/* ========== 封面页 ========== */
+.hero-wrap { background: linear-gradient(135deg,#3d2b8c,#5a4ac7,#7c6cf0); padding: 36px 20px 30px; text-align: center; color: #fff; border-radius: 0 0 36px 36px; box-shadow: 0 6px 30px rgba(61,43,140,0.20); margin: 0 -20px 28px; }
+.hero-wrap .hero-unit { font-size: 13pt; opacity: 0.82; letter-spacing: 2px; font-weight: 300; margin-bottom: 10px; }
+.hero-wrap h1 { font-size: 26pt; margin: 10px 0 8px; font-weight: 700; letter-spacing: 3px; color: #fff; }
+.hero-wrap .hero-sub { font-size: 14pt; opacity: 0.85; letter-spacing: 2px; font-weight: 300; }
+.learn-target { background: linear-gradient(135deg, #f0edff, #e0daff); border-radius: 12px; padding: 20px 24px; margin-bottom: 24px; border: 1px solid var(--border); }
+.learn-target h3 { color: var(--primary-dark); font-size: 16pt; margin-bottom: 12px; }
+.learn-target .target-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; }
+.learn-target .target-item { font-size: 13.5pt; padding: 6px 8px; border-bottom: 1px dashed var(--border); cursor: pointer; transition: all 0.2s; border-radius: 6px; }
+.learn-target .target-item:hover { background: rgba(124,108,240,0.08); }
+.learn-target .target-item.done { opacity: 0.45; text-decoration: line-through; color: #999; background: rgba(39,174,96,0.06); }
+.start-btn { display: block; margin: 20px auto 10px; background: linear-gradient(135deg, #7c6cf0, #5a4ac7); color: #fff; border: none; border-radius: 24px; padding: 12px 36px; font-size: 16pt; font-weight: 700; cursor: pointer; transition: all 0.25s; box-shadow: 0 4px 14px rgba(124,108,240,0.30); }
+.start-btn:hover { transform: scale(1.05); box-shadow: 0 6px 20px rgba(124,108,240,0.40); }
+
+/* ========== 标签页 ========== */
+.tab-bar { display: flex; gap: 0; margin-bottom: 0; border-radius: 12px 12px 0 0; overflow: hidden; }
+.tab-btn { flex: 1; padding: 14px 8px; font-size: 14pt; font-weight: 700; border: none; cursor: pointer; text-align: center; transition: all 0.25s; background: #e8e0ff; color: #5a4ac7; letter-spacing: 1px; }
+.tab-btn.active { background: linear-gradient(135deg, #7c6cf0, #5a4ac7); color: #fff; }
+.tab-btn:hover:not(.active) { background: #d5cef0; }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* ========== 闯关进度条 ========== */
+.stage-progress-wrap { background: #e8e0ff; border-radius: 10px; padding: 10px 14px; margin-bottom: 16px; }
+.stage-progress-bar-bg { background: #fff; border-radius: 6px; height: 8px; overflow: hidden; margin: 6px 0; }
+.stage-progress-bar-fill { background: linear-gradient(90deg,#7c6cf0,#5a4ac7); height: 100%; border-radius: 6px; transition: width 0.5s ease; width: 0%; }
+.stage-progress-text { display: flex; justify-content: space-between; font-size: 11pt; color: #888; }
+.stage-progress-text strong { color: var(--primary-dark); }
+.challenge-title { text-align: center; font-size: 14pt; font-weight: 700; color: var(--primary-dark); margin: 10px 0; padding: 8px; background: #f0edff; border-radius: 10px; }
+
+/* ========== 知识卡片组件 ========== */
+.timeline-bar { background: #f0edff; border-radius: 8px; padding: 8px 16px; font-size: 12pt; color: #5a4ac7; text-align: center; margin-bottom: 12px; letter-spacing: 1px; }
+.kp-card { background: var(--bg-card); border-left: 4px solid var(--primary); border-radius: 0 10px 10px 0; padding: 18px 22px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(124,108,240,0.08); }
+.kp-card h3 { color: var(--primary-dark); font-size: 16pt; margin-bottom: 10px; }
+.kp-card ul { padding-left: 22px; } .kp-card li { margin: 6px 0; font-size: 14pt; }
+.link-bar { border: 2px dashed #d5cef0; border-radius: 10px; padding: 12px 16px; margin-top: 14px; background: #faf8ff; font-size: 13pt; color: #5a4ac7; }
+.kwd { background: #ffeb3b; padding: 1px 4px; border-radius: 3px; }
+.tag-zhongkao { background: #f39c12; color: #fff; border-radius: 12px; padding: 2px 10px; font-size: 11pt; display: inline-block; margin-right: 4px; }
+.tag-value { background: #e74c3c; color: #fff; border-radius: 12px; padding: 2px 10px; font-size: 11pt; display: inline-block; margin-right: 4px; }
+.tag-soc { background: #3498db; color: #fff; border-radius: 12px; padding: 2px 10px; font-size: 11pt; display: inline-block; margin-right: 4px; }
+
+/* ========== 手风琴 + deep-card ========== */
+.acc-group { margin-bottom: 16px; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+.acc-group-hd { display: flex; justify-content: space-between; align-items: center; padding: 16px 22px; cursor: pointer; user-select: none; transition: all 0.25s; }
+.acc-group-hd.pt1 { background: linear-gradient(135deg, #3498db, #5dade2); }
+.acc-group-hd.pt2 { background: linear-gradient(135deg, #e67e22, #f0ad4e); }
+.acc-group-hd.pt3 { background: linear-gradient(135deg, #8e44ad, #a569bd); }
+.acc-group-hd h3 { color: #fff; font-size: 15pt; margin: 0; }
+.acc-group-hd .acc-arrow { color: #fff; font-size: 18pt; transition: transform 0.3s; }
+.acc-group.open .acc-arrow { transform: rotate(180deg); }
+.acc-group-bd { display: none; background: #fff; border: 1px solid #eee; border-top: none; }
+.acc-group.open .acc-group-bd { display: block; }
+.acc-mastered { display: flex; justify-content: flex-end; padding: 10px 22px; background: #faf8ff; border-top: 1px solid #eee; }
+.acc-mastered button { background: var(--green); color: #fff; border: none; border-radius: 16px; padding: 6px 16px; font-size: 12pt; cursor: pointer; transition: all 0.2s; }
+.acc-mastered button:hover { transform: scale(1.05); }
+.acc-mastered button.done { background: #ccc; pointer-events: none; }
+.deep-card { margin: 10px 18px 10px; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
+.deep-card-hd { background: linear-gradient(135deg, #e67e22, #f0ad4e); color: #fff; padding: 10px 16px; font-size: 13.5pt; font-weight: 700; cursor: pointer; user-select: none; }
+.deep-card-bd { display: none; background: #fff; padding: 14px 18px; border: 1px solid #eee; border-top: none; font-size: 13pt; }
+.deep-card-bd.show { display: block; }
+.diff-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13pt; }
+.diff-table th { background: linear-gradient(135deg, #7c6cf0, #5a4ac7); color: #fff; padding: 10px 12px; text-align: center; }
+.diff-table td { padding: 8px 12px; border: 1px solid var(--border); text-align: center; }
+.diff-table tr:nth-child(even) { background: #faf8ff; }
+
+/* ========== Page3 栏目筛选系统 ========== */
+.filter-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+.filter-chip { padding: 6px 14px; border: 2px solid var(--border); border-radius: 20px; background: #fff; font-size: 12pt; cursor: pointer; transition: all 0.2s; font-weight: 600; color: #5a4ac7; }
+.filter-chip:hover { border-color: var(--primary); background: #f0edff; }
+.filter-chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.col-box { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 18px; box-shadow: 0 2px 8px rgba(124,108,240,0.06); transition: all 0.3s; }
+.col-box.filtered-out { display: none; }
+.col-header { background: linear-gradient(135deg, #7c6cf0, #5a4ac7); color: #fff; padding: 10px 20px; font-size: 15pt; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+.col-header .col-toggle { font-size: 16pt; transition: transform 0.3s; }
+.col-box.open .col-toggle { transform: rotate(180deg); }
+.col-body { display: none; padding: 16px 20px; background: #fff; font-size: 13.5pt; }
+.col-box.open .col-body { display: block; }
+
+/* ========== Page4 课堂训练 ========== */
+.score-banner { background: linear-gradient(135deg, #f0edff, #e0daff); border-radius: 12px; padding: 14px 20px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; border: 1px solid var(--border); }
+.score-number { font-size: 22pt; font-weight: 700; color: var(--primary-dark); }
+.score-reset { background: transparent; border: 2px solid var(--primary); color: var(--primary); border-radius: 16px; padding: 4px 14px; font-size: 12pt; cursor: pointer; transition: all 0.2s; }
+.score-reset:hover { background: var(--primary); color: #fff; }
+.exercise { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px; margin-bottom: 18px; }
+.q-text { font-size: 14pt; margin: 10px 0 6px; }
+.options label { display: block; padding: 8px 14px; margin: 4px 0; border: 1px solid var(--border); border-radius: 8px; cursor: pointer; font-size: 14pt; transition: all 0.2s; background: #faf8ff; }
+.options label:hover { background: #f0edff; border-color: var(--primary); }
+.options label.disabled { pointer-events: none; }
+.options label.correct { background: #d4efdf; border-color: var(--green); color: var(--green); font-weight: 700; }
+.options label.wrong { background: #fadbd8; border-color: var(--red); color: var(--red); }
+.source-material { border-left: 4px solid var(--primary); padding: 8px 14px; margin: 8px 0; background: #faf8ff; font-size: 13pt; }
+.source-ref { text-align: right; color: #888; font-size: 10pt; margin-bottom: 8px; }
+
+/* ========== 答案区（通用） ========== */
+.a { display: none; background: #f0edff; border: 1px solid #d5cef0; border-radius: 8px; padding: 12px 16px; margin: 10px 0; font-size: 14pt; }
+.a.show { display: block; }
+.ans-btn { background: var(--primary); color: #fff; border: none; border-radius: 20px; padding: 6px 18px; font-size: 12pt; cursor: pointer; margin: 6px 0; transition: all 0.2s; }
+.ans-btn:hover { transform: scale(1.05); background: #5a4ac7; }
+
+/* ========== Page5 知识结构图 ========== */
+.kg-wrap-simple { background: #fff; border-radius: 14px; padding: 24px; max-width: 700px; margin: 0 auto; box-shadow: 0 2px 12px rgba(124,108,240,0.08); }
+.kg-title { text-align: center; font-size: 17pt; font-weight: 700; color: var(--primary-dark); margin-bottom: 20px; }
+.kg-chain { display: flex; flex-direction: column; align-items: center; }
+.kg-node { width: 90%; border-radius: 12px; padding: 16px 20px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.06); cursor: pointer; transition: all 0.3s; position: relative; }
+.kg-node:hover { transform: scale(1.03); box-shadow: 0 4px 20px rgba(124,108,240,0.25); }
+.kg-node:active { transform: scale(0.98); }
+.kg-node.left { align-self: flex-start; } .kg-node.right { align-self: flex-end; }
+.kg-node.c1 { background: #e8e0ff; border: 2px solid #7c6cf0; }
+.kg-node.c2 { background: #fff3e0; border: 2px solid #f0ad4e; }
+.kg-node.c3 { background: #e0f2e9; border: 2px solid #27ae60; }
+.kg-node.c4 { background: #fdecea; border: 2px solid #e74c3c; }
+.kg-node strong { display: block; font-size: 14pt; margin: 6px 0; }
+.kg-node p { font-size: 12pt; color: #555; margin: 4px 0; }
+.kg-icon { font-size: 22pt; }
+.kg-arrow { font-size: 20pt; color: var(--primary); margin: 4px 0; }
+@keyframes kgPulse { 0%, 100% { box-shadow: 0 2px 8px rgba(0,0,0,0.06); } 50% { box-shadow: 0 2px 20px rgba(124,108,240,0.18); } }
+.kg-node.pulse { animation: kgPulse 3s ease-in-out infinite; }
+.kg-expand-badge { position: absolute; top: -10px; right: -8px; background: var(--primary); color: #fff; font-size: 11pt; font-weight: 600; padding: 3px 10px 3px 8px; border-radius: 12px; box-shadow: 0 2px 8px rgba(124,108,240,0.35); white-space: nowrap; transition: all 0.3s; z-index: 2; }
+.kg-expand-badge .badge-arrow { display: inline-block; margin-right: 3px; transition: transform 0.3s; }
+.kg-node.expanded .kg-expand-badge { background: #27ae60; box-shadow: 0 2px 8px rgba(39,174,96,0.35); }
+.kg-node.expanded .kg-expand-badge .badge-arrow { transform: rotate(180deg); }
+.kg-detail { max-height: 0; overflow: hidden; font-size: 12pt; color: #666; margin-top: 0; padding-top: 0; border-top: none; transition: all 0.4s ease; }
+.kg-node.expanded .kg-detail { max-height: 300px; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #ddd; }
+.kg-node.expanded { animation: none; }
+.kg-hint-banner { background: linear-gradient(135deg, #e8e0ff, #f3e8ff); border: 1.5px dashed var(--primary); border-radius: 10px; padding: 10px 18px; margin-bottom: 18px; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 13pt; font-weight: 600; color: var(--primary-dark); }
+.kg-hint-banner .hint-click { display: inline-block; background: var(--primary); color: #fff; padding: 2px 10px; border-radius: 10px; font-size: 12pt; margin: 0 4px; }
+.kg-rules-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+.kg-rule { padding: 10px 14px; border-radius: 10px; font-size: 12.5pt; text-align: center; font-weight: 600; }
+.kg-rule.r1 { background: #e8e0ff; color: #5a4ac7; }
+.kg-rule.r2 { background: #fff3e0; color: #e67e22; }
+.kg-rule.r3 { background: #e0f2e9; color: #27ae60; }
+.kg-rule.r4 { background: #fdecea; color: #e74c3c; }
+
+/* ========== 五关交互组件 ========== */
+/* ① 拖拽排序 */
+.sort-pool { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; justify-content: center; }
+.sort-item { padding: 8px 16px; background: #fff; border: 2px solid var(--primary); border-radius: 10px; cursor: grab; font-weight: 700; font-size: 13pt; color: #5a4ac7; user-select: none; transition: all 0.2s; }
+.sort-item:active { cursor: grabbing; }
+.sort-item.dragging { opacity: 0.35; }
+.sort-item.placed { background: #e0daff; cursor: default; pointer-events: none; opacity: 0.6; }
+.sort-slots { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; justify-content: center; }
+.sort-slot { min-width: 90px; min-height: 46px; border: 2px dashed #dcd4f5; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 12pt; transition: all 0.2s; background: #faf8ff; position: relative; }
+.sort-slot.filled { border-style: solid; background: #f0edff; }
+.sort-slot.correct { border-color: var(--green); background: #d4efdf; }
+.sort-slot.wrong { border-color: var(--red); background: #fadbd8; }
+.sort-slot .slot-label { position: absolute; top: -20px; font-size: 10pt; color: #999; white-space: nowrap; }
+.sort-check-btn { display: block; margin: 10px auto; }
+.sort-result { display: none; text-align: center; padding: 8px; border-radius: 8px; margin-top: 8px; font-weight: 700; font-size: 13pt; }
+.sort-result.show { display: block; }
+.sort-result.pass { background: #d4efdf; color: var(--green); border: 1px solid var(--green); }
+.sort-result.fail { background: #fadbd8; color: var(--red); border: 1px solid var(--red); }
+/* ② 填空填词 */
+.fill-blank-wrap { margin: 14px 0; }
+.fill-blank-row { display: flex; align-items: center; margin: 8px 0; font-size: 13pt; flex-wrap: wrap; gap: 6px; }
+.fill-input { width: 110px; padding: 8px 12px; border: 2px solid #dcd4f5; border-radius: 8px; font-size: 13pt; text-align: center; transition: all 0.2s; background: #faf8ff; }
+.fill-input:focus { border-color: var(--primary); outline: none; box-shadow: 0 0 0 3px rgba(124,108,240,0.15); }
+.fill-input.correct { border-color: var(--green); background: #d4efdf; color: var(--green); font-weight: 700; }
+.fill-input.wrong { border-color: var(--red); background: #fadbd8; color: var(--red); }
+/* ③ 连线匹配 */
+.match-area { background: #faf8ff; border-radius: 12px; padding: 16px; margin: 12px 0; border: 1px solid var(--border); }
+.match-cols { display: flex; gap: 30px; justify-content: center; flex-wrap: wrap; }
+.match-col { display: flex; flex-direction: column; gap: 8px; min-width: 110px; }
+.match-col-label { text-align: center; font-weight: 700; font-size: 12pt; color: var(--primary-dark); margin-bottom: 4px; }
+.match-item { padding: 10px 14px; border-radius: 10px; font-size: 12pt; cursor: pointer; transition: all 0.2s; border: 2px solid #dcd4f5; background: #fff; text-align: center; }
+.match-item.selected { border-color: var(--primary); background: #f0edff; box-shadow: 0 0 0 3px rgba(124,108,240,0.2); }
+.match-item.matched { border-color: var(--green); background: #d4efdf; color: var(--green); cursor: default; opacity: 0.75; }
+/* ④ SVG 地图标注 */
+.map-zone { position: relative; width: 100%; max-width: 520px; margin: 14px auto; background: #faf8ff; border: 2px solid var(--border); border-radius: 14px; padding: 16px; text-align: center; }
+.map-instruction { font-size: 11pt; color: #888; margin-bottom: 8px; }
+.map-marker { cursor: pointer; transition: all 0.2s; }
+.map-marker:hover { filter: brightness(0.9); }
+.map-checklist { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 10px; }
+.map-check-item { font-size: 11pt; padding: 4px 10px; border-radius: 8px; background: #fff; border: 1px solid var(--border); transition: all 0.2s; }
+.map-check-item.done { background: #d4efdf; border-color: var(--green); color: var(--green); }
+/* ⑤ 翻转卡 */
+.flash-section { margin: 18px 0; }
+.flash-section-title { text-align: center; font-size: 13pt; color: var(--primary-dark); margin-bottom: 10px; font-weight: 700; }
+.flash-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; }
+.flash-card { perspective: 700px; height: 140px; cursor: pointer; }
+.flash-inner { position: relative; width: 100%; height: 100%; transition: transform 0.5s; transform-style: preserve-3d; }
+.flash-card.flipped .flash-inner { transform: rotateY(180deg); }
+.flash-front, .flash-back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 12px; display: flex; align-items: center; justify-content: center; padding: 10px; font-size: 11pt; text-align: center; }
+.flash-front { background: linear-gradient(135deg,#7c6cf0,#5a4ac7); color: #fff; font-weight: 700; }
+.flash-back { background: #fff; color: #333; transform: rotateY(180deg); border: 2px solid var(--primary); font-size: 10.5pt; line-height: 1.5; }
+/* 关卡通过动画 */
+.stage-done { display: none; background: linear-gradient(135deg,#d4efdf,#a9dfbf); border: 2px solid var(--green); border-radius: 14px; padding: 14px 18px; margin: 12px 0; text-align: center; font-size: 14pt; font-weight: 700; color: var(--green); animation: fadeInUp 0.4s ease; }
+.stage-done.show { display: block; }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ========== 结束页 ========== */
+.recap-section { margin-bottom: 24px; }
+.recap-title { text-align: center; font-size: 17pt; font-weight: 700; color: var(--primary-dark); margin-bottom: 16px; }
+.recap-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.recap-card { background: #fff; border-radius: 14px; padding: 20px 16px 14px; border: 1px solid var(--border); box-shadow: 0 3px 12px rgba(124,108,240,0.08); position: relative; text-align: left; }
+.recap-card-num { position: absolute; top: -12px; left: 16px; width: 28px; height: 28px; border-radius: 50%; background: var(--primary); color: #fff; font-size: 14pt; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.recap-card h3 { font-size: 14pt; font-weight: 700; color: var(--primary-dark); margin: 4px 0 10px; padding-bottom: 8px; border-bottom: 2px solid var(--primary-light); }
+.recap-card ul { list-style: none; padding: 0; }
+.recap-card ul li { font-size: 12.5pt; line-height: 1.7; padding: 4px 0 4px 18px; position: relative; color: #444; }
+.recap-card ul li::before { content: '▸'; position: absolute; left: 0; top: 4px; color: var(--primary); font-size: 10pt; }
+.recap-card ul li strong { color: var(--primary-dark); }
+.bottom-nav { display: flex; justify-content: space-between; align-items: center; background: #fff; padding: 14px 20px; margin: 20px 0; border-radius: 12px; box-shadow: 0 2px 10px rgba(124,108,240,0.08); font-size: 12pt; }
+.bottom-nav a { color: #5a4ac7; text-decoration: none; }
+.bottom-nav .nav-center { font-weight: 700; color: var(--primary-dark); }
+footer { text-align: center; padding: 20px 0 10px; border-top: 2px solid var(--border); margin-top: 24px; font-size: 12pt; color: #999; }
+footer p { margin: 4px 0; }
+
+/* ========== 响应式 ========== */
+@media (max-width: 680px) {
+  .recap-grid { grid-template-columns: 1fr; }
+  .flash-grid { grid-template-columns: 1fr 1fr; }
+  .learn-target .target-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+
+
+<body>
+
+<!-- ============ page0 封面 ============ -->
+<div class="page-slide active" id="page0">
+  <div class="hero-wrap">
+    <div class="hero-unit">第三单元 · 明清时期（至鸦片战争前）：统一多民族封建国家的巩固与发展</div>
+    <h1>第18课 · 清朝的边疆治理</h1>
+    <div class="hero-sub">统编版初中历史  七年级下册</div>
+  </div>
+  <div class="learn-target" id="learnTargets">
+    <h3>🎯 学习目标（点击标记已了解 → 闯关解锁知识要点）</h3>
+    <div class="target-grid">
+      <div class="target-item" onclick="toggleTarget(this)" data-id="t1">🕐 <strong>时空观念：</strong>知道1662年郑成功收复台湾、1684年设台湾府、1689年《尼布楚条约》、1727年设驻藏大臣、1762年设伊犁将军、1793年《钦定藏内善后章程》等史事的时间与空间</div>
+      <div class="target-item" onclick="toggleTarget(this)" data-id="t2">📜 <strong>史料实证：</strong>依据郑成功招降书、金瓶掣签规定、神威无敌大将军铜炮与清朝疆域图（1820年）等史料，说明清朝对边疆地区的有效管辖</div>
+      <div class="target-item" onclick="toggleTarget(this)" data-id="t3">🔍 <strong>历史解释：</strong>理解清朝在台湾、西藏、新疆、东北等地采取的管辖措施，及其对统一多民族国家巩固和发展的历史意义</div>
+      <div class="target-item" onclick="toggleTarget(this)" data-id="t4">❤️ <strong>家国情怀：</strong>感悟郑成功"台湾者，中国之土地也"的民族气节与土尔扈特部万里回归的爱国情怀，认识台湾、钓鱼岛、南海诸岛自古以来就是中国领土</div>
+    </div>
+    <div class="stage-done" id="targetsDone">✅ 学习目标已全部了解，可以开始学习！</div>
+  </div>
+  <button class="start-btn" onclick="goPage(1)">📖 开始学习 →</button>
+</div>
+
+<!-- ============ page1 知识要点 + 五关闯关 ============ -->
+<div class="page-slide" id="page1">
+  <div class="slide-header">
+    <div class="module-num">模块一</div>
+    <div class="module-title">知识要点 · 闯关解锁</div>
+  </div>
+  <div class="stage-progress-wrap">
+    <div class="stage-progress-text">
+      <span>🏆 学习进度</span><strong id="stageProgressLabel">0/5 关完成</strong>
+    </div>
+    <div class="stage-progress-bar-bg">
+      <div class="stage-progress-bar-fill" id="stageProgressBar" style="width:0%"></div>
+    </div>
+  </div>
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTabV2('tab1')">一、台湾的收复与建制</button>
+    <button class="tab-btn" onclick="switchTabV2('tab2')">二、西藏与西北边疆</button>
+    <button class="tab-btn" onclick="switchTabV2('tab3')">三、雅克萨之战与疆域</button>
+  </div>
+
+  <!-- ===== Tab1：郑成功收复台湾和清朝在台湾的建制 + ①拖拽排序 + 翻转卡 ===== -->
+  <div class="kp-card tab-panel active" id="tab1">
+    <div class="timeline-bar">明朝末期 荷兰殖民者侵占台湾　→　1661—1662 郑成功收复台湾　→　1683 清军进攻台湾　→　1684 设置台湾府，隶属福建省</div>
+    <h3>一、郑成功收复台湾和清朝在台湾的建制</h3>
+    <ul>
+      <li><span class="kwd">荷兰侵占台湾</span>：明朝末期，国势衰败，<span class="kwd">荷兰殖民者</span>趁机出兵侵占了我国宝岛台湾，在台湾实行殖民统治。在福建沿海坚持抗清的郑成功，决心从荷兰殖民者手中收复台湾。</li>
+      <li><span class="kwd">郑成功收复台湾</span>：1661年，郑成功率领<span class="kwd">25000名将士</span>，乘坐数百艘战舰从金门出发，经澎湖休整，进军台湾，登陆后受到数千名当地居民的热烈欢迎。荷兰军队分水陆两路反攻，郑成功指挥军队迎击，在海上击沉荷兰战舰，在陆路迅速占据重要渡口，把敌人包围在<span class="kwd">赤崁城和台湾城</span>两个孤立的据点中。</li>
+      <li><span class="kwd">台湾回归祖国</span>：1662年，经过8个月的封锁，郑成功发动总攻，荷兰殖民者被迫投降。至此，被荷兰侵略者占据了<span class="kwd">38年</span>的台湾，重新回到祖国的怀抱。<span class="kwd">郑成功是我国历史上的民族英雄</span>。</li>
+      <li><span class="kwd">清朝在台湾的建制</span>：郑成功死后，他的儿子继续治理台湾。1683年，清军两万人进攻台湾，郑氏军队战败，<span class="kwd">台湾归入清朝的版图</span>。1684年，清朝<span class="kwd">设置台湾府，隶属福建省</span>。台湾府的设置，加强了中央政府对台湾的管辖，巩固了祖国的东南海防，台湾的社会经济发展也步入了新的历史时期。</li>
+    </ul>
+    <div class="link-bar">📌 <strong>中考常考：</strong>1661—1662年郑成功收复台湾（民族英雄）；1683年清军进台湾、台湾归入清朝版图；1684年设台湾府、隶属福建省，加强中央管辖、巩固东南海防。注意区分"郑成功收复台湾"（驱逐荷兰殖民者）与"清朝统一台湾"（设台湾府纳入中央管辖）。<span class="tag-zhongkao">中考链接</span></div>
+
+    <!-- ① 拖拽排序 -->
+    <div class="challenge-title">🎮 挑战一：请将清朝边疆治理的大事按时间顺序拖入槽位</div>
+    <div class="sort-pool" id="sortPool1">
+      <span class="sort-item" draggable="true" data-sortkey="k1662" id="item_k1662">1662年 郑成功收复台湾</span>
+      <span class="sort-item" draggable="true" data-sortkey="k1684" id="item_k1684">1684年 清朝设置台湾府</span>
+      <span class="sort-item" draggable="true" data-sortkey="k1689" id="item_k1689">1689年 中俄签订《尼布楚条约》</span>
+      <span class="sort-item" draggable="true" data-sortkey="k1727" id="item_k1727">1727年 清朝设置驻藏大臣</span>
+      <span class="sort-item" draggable="true" data-sortkey="k1762" id="item_k1762">1762年 清朝设置伊犁将军</span>
+      <span class="sort-item" draggable="true" data-sortkey="k1793" id="item_k1793">1793年 颁布《钦定藏内善后章程》</span>
+    </div>
+    <div class="sort-slots">
+      <div class="sort-slot" data-slot="0"><span class="slot-label">第1步</span></div>
+      <div class="sort-slot" data-slot="1"><span class="slot-label">第2步</span></div>
+      <div class="sort-slot" data-slot="2"><span class="slot-label">第3步</span></div>
+      <div class="sort-slot" data-slot="3"><span class="slot-label">第4步</span></div>
+      <div class="sort-slot" data-slot="4"><span class="slot-label">第5步</span></div>
+      <div class="sort-slot" data-slot="5"><span class="slot-label">第6步</span></div>
+    </div>
+    <button class="ans-btn sort-check-btn" onclick="checkSort()">✅ 提交排序</button>
+    <div class="sort-result" id="sortResult"></div>
+    <div class="stage-done" id="stageSortDone">🎉 第①关通过！时序逻辑已掌握</div>
+
+    <!-- 翻转卡 -->
+    <div class="flash-section">
+      <div class="flash-section-title">🧠 核心概念翻转卡（点击翻面）</div>
+      <div class="flash-grid">
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">郑成功收复台湾</div><div class="flash-back">明朝末期荷兰殖民者侵占台湾。1661年郑成功率25000名将士从金门出发进军台湾，把敌人包围在赤崁城和台湾城；1662年荷兰殖民者被迫投降，被占据38年的台湾重新回到祖国怀抱。郑成功是我国历史上的民族英雄，台湾同胞尊称他为"开台圣王"。<span class="tag-zhongkao">中考链接</span></div></div></div>
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">"台湾"名称的由来</div><div class="flash-back">大陆居民在宋元时期开始移居台湾垦殖。明朝末年在荷兰人入侵之前，颜思齐等人招募福建沿海数千人赴台筑寨定居、开垦荒地，随后福建泉州、漳州及广东等地居民到台湾发展农业生产及海上贸易。因迁居的闽南人居多，闽南方言所称"大员""台员""大湾"等逐渐演化为"台湾"，明朝公文正式使用"台湾"称谓。<span class="tag-value">史料实证</span></div></div></div>
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">台湾府的设置</div><div class="flash-back">1683年清军两万人进攻台湾，郑氏军队战败，台湾归入清朝版图。1684年清朝设置台湾府，隶属福建省。台湾府的设置加强了中央政府对台湾的管辖，巩固了祖国的东南海防，台湾的社会经济发展也步入新的历史时期。<span class="tag-value">历史解释</span></div></div></div>
+      </div>
+    </div>
+    <div class="stage-done" id="stageFlipsDone">🎉 第⑤关通过！概念翻转卡已全部查看</div>
+  </div>
+
+  <!-- ===== Tab2：清廷对西藏管辖 + 巩固西北边疆 + ②填空 + 翻转卡 ===== -->
+  <div class="kp-card tab-panel" id="tab2">
+    <div class="timeline-bar">1653 册封达赖　→　1713 册封班禅　→　1727 设驻藏大臣　→　1751 设立噶厦　→　1762 设伊犁将军　→　1771 土尔扈特回归　→　1793 钦定藏内善后章程</div>
+    <h3>二、清廷对西藏地方的有效管辖</h3>
+    <ul>
+      <li><span class="kwd">册封达赖、班禅</span>：清军入关后，西藏地方藏传佛教格鲁派首领五世达赖喇嘛亲入京朝贺。顺治皇帝隆重接见，<span class="kwd">1653年赐予他金册、金印和"达赖喇嘛"的封号</span>，后来还批准重修布达拉宫。1713年，清朝册封五世班禅为"<span class="kwd">班禅额尔德尼</span>"封号。此后，历代达赖和班禅都必须经过中央政府的册封。</li>
+      <li><span class="kwd">设置驻藏大臣</span>：康熙时，清军入藏平定扰乱地方的准噶尔蒙古势力，稳定了西藏局势。<span class="kwd">1727年，清朝在西藏设置驻藏大臣，监督西藏地方政务</span>。1751年，清朝在西藏地方设立噶厦，授命达赖喇嘛和驻藏大臣管理政教事务。</li>
+      <li><span class="kwd">钦定藏内善后章程</span>：1793年，清朝颁布<span class="kwd">《钦定藏内善后章程》29条</span>，规范西藏地方行政体制和法规。章程明确驻藏大臣政治上与达赖、班禅地位平等，共同管理西藏政教事务；达赖与班禅等大活佛的转世，需通过<span class="kwd">金瓶掣签</span>，依照宗教仪轨和历史定制，最后报请朝廷批准。这些措施有效加强了对西藏的管辖。</li>
+    </ul>
+    <h3>三、巩固西北边疆</h3>
+    <ul>
+      <li><span class="kwd">平定准噶尔部</span>：康熙时，新疆天山北路蒙古族准噶尔部首领<span class="kwd">噶尔丹</span>在俄国唆使下发动叛乱，占领青海、蒙古许多地区。康熙皇帝三次率军亲征打败噶尔丹；乾隆时期清朝最终平定准噶尔部，稳定了西北部边疆地区。</li>
+      <li><span class="kwd">平定大、小和卓</span>：天山以南居住着维吾尔等族人民，清朝称这一地区为"<span class="kwd">回部</span>"。乾隆时期回部上层贵族大、小和卓发动叛乱、形成割据势力，残暴搜刮各族人民。乾隆皇帝下令调兵讨伐，宣布只擒拿大、小和卓，各族人民皆为无罪之人、不会株连。在维吾尔等族人民支持下，清军经过两年战斗平定叛乱。</li>
+      <li><span class="kwd">设置伊犁将军</span>：1762年，清朝设置<span class="kwd">伊犁将军</span>，管辖包括巴勒喀什池和葱岭在内的整个新疆地区军政事务。清军驻扎新疆各地、设置哨所，加强了对西北地区的管辖。</li>
+      <li><span class="kwd">土尔扈特回归</span>：1771年，西迁的蒙古族<span class="kwd">土尔扈特部</span>因不堪忍受俄国的控制和压迫，在首领<span class="kwd">渥巴锡</span>领导下克服重重困难返回新疆，得到清政府妥善安置，为多民族国家的巩固和发展谱写了光辉篇章。</li>
+    </ul>
+    <div class="link-bar">📌 <strong>中考常考：</strong>区分清朝对西藏的管辖措施（册封达赖、班禅；1727年设驻藏大臣；1793年《钦定藏内善后章程》、金瓶掣签）与对西北的管辖措施（平定噶尔丹、平定大大小和卓、1762年设伊犁将军、土尔扈特回归）。这些措施共同巩固了统一多民族国家。<span class="tag-zhongkao">中考链接</span></div>
+
+    <!-- ② 填空填词 -->
+    <div class="challenge-title">🎮 挑战二：填写下列关键词（西藏与西北边疆）</div>
+    <div class="fill-blank-wrap" id="fillBlanks">
+      <div class="fill-blank-row">1. 1653年，顺治皇帝赐予五世达赖金册、金印和" <input type="text" class="fill-input" data-answer="达赖喇嘛" placeholder="填封号"> "的封号。</div>
+      <div class="fill-blank-row">2. 1727年，清朝在西藏设置 <input type="text" class="fill-input" data-answer="驻藏大臣" placeholder="填官职"> ，监督西藏地方政务。</div>
+      <div class="fill-blank-row">3. 1793年，清朝颁布《 <input type="text" class="fill-input" data-answer="钦定藏内善后章程" placeholder="填章程名"> 》29条，规范西藏地方行政体制和法规。</div>
+      <div class="fill-blank-row">4. 1762年，清朝设置 <input type="text" class="fill-input" data-answer="伊犁将军" placeholder="填官职"> ，管辖整个新疆地区军政事务。</div>
+      <div class="fill-blank-row">5. 1771年， <input type="text" class="fill-input" data-answer="渥巴锡" placeholder="填人名"> 率土尔扈特部克服重重困难返回新疆。</div>
+    </div>
+    <button class="ans-btn" onclick="checkFillBlanks()" style="display:block;margin:10px auto;">✅ 提交答案</button>
+    <div class="sort-result" id="fillResult"></div>
+    <div class="stage-done" id="stageFillDone">🎉 第②关通过！关键词已掌握</div>
+
+    <!-- 翻转卡 -->
+    <div class="flash-section">
+      <div class="flash-section-title">🧠 核心概念翻转卡（点击翻面）</div>
+      <div class="flash-grid">
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">册封与金瓶掣签</div><div class="flash-back">1653年顺治皇帝册封五世达赖为"达赖喇嘛"，1713年康熙皇帝册封五世班禅为"班禅额尔德尼"，此后历代达赖和班禅都必须经中央政府册封。1793年《钦定藏内善后章程》29条规定大活佛转世需经金瓶掣签、报请朝廷批准，驻藏大臣与达赖、班禅地位平等。这些制度有效地加强了中央对西藏的管辖。<span class="tag-zhongkao">中考链接</span></div></div></div>
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">伊犁将军</div><div class="flash-back">康熙时三次亲征打败噶尔丹，乾隆时最终平定准噶尔部；乾隆时期平定回部大、小和卓叛乱。1762年清朝设置伊犁将军，管辖包括巴勒喀什池和葱岭在内的整个新疆地区军政事务，清军驻扎新疆各地、设置哨所，加强了对西北地区的管辖。<span class="tag-value">时空观念</span></div></div></div>
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">土尔扈特部回归</div><div class="flash-back">1771年，西迁的蒙古族土尔扈特部因不堪忍受俄国控制和压迫，在首领渥巴锡领导下克服重重困难返回新疆，得到清政府妥善安置。土尔扈特部回归祖国，为统一多民族国家的巩固和发展谱写了光辉篇章，体现各族人民对祖国的向心力。<span class="tag-value">家国情怀</span></div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Tab3：雅克萨之战 + 清朝的疆域 + ③连线 + ④地图 + 翻转卡 ===== -->
+  <div class="kp-card tab-panel" id="tab3">
+    <div class="timeline-bar">17世纪中期 俄军侵入黑龙江流域　→　1685、1686 雅克萨之战　→　1689 《尼布楚条约》　→　清朝全盛 奠定今天中国疆域基础</div>
+    <h3>四、雅克萨之战</h3>
+    <ul>
+      <li><span class="kwd">俄军侵入</span>：17世纪中期，俄国势力侵入我国黑龙江流域，在<span class="kwd">雅克萨和尼布楚</span>修筑城堡，作为扩大侵略的据点。清政府一再要求俄军撤出中国领土，俄军置若罔闻，并且继续增兵、扩大侵略。</li>
+      <li><span class="kwd">雅克萨之战</span>：1685年和1686年，<span class="kwd">康熙皇帝两次击败盘踞在雅克萨的俄军</span>，捣毁城堡。俄国政府被迫同意通过谈判解决中俄两国东段边界问题。</li>
+      <li><span class="kwd">尼布楚条约</span>：1689年，中俄双方代表在尼布楚进行谈判，经过平等协商，签订了<span class="kwd">第一个边界条约《尼布楚条约》</span>。这个条约从法律上明确了黑龙江和乌苏里江流域包括库页岛在内的广大地区，都是中国的领土。</li>
+    </ul>
+    <h3>五、清朝的疆域</h3>
+    <ul>
+      <li><span class="kwd">疆域四至</span>：清朝全盛时期，疆域<span class="kwd">西跨葱岭，西北至巴勒喀什池，北接西伯利亚，西南达喜马拉雅山脉，东北至黑龙江以北的外兴安岭和库页岛，东临太平洋，东南到台湾及其附属岛屿，包括钓鱼岛、赤尾屿等，南至南海诸岛</span>，成为一个幅员辽阔、人口众多、国力强大的统一多民族国家。</li>
+      <li><span class="kwd">历史意义</span>：清朝的疆域<span class="kwd">奠定了我国今天的疆域基础</span>。台湾、钓鱼岛及其附属岛屿、南海诸岛等自古以来都是中国领土不可分割的一部分。</li>
+    </ul>
+    <div class="link-bar">📌 <strong>中考常考：</strong>雅克萨之战（康熙帝两次击败俄军）与1689年中俄《尼布楚条约》（第一个边界条约，从法律上明确黑龙江、乌苏里江流域包括库页岛在内都是中国领土）；清朝疆域四至（西跨葱岭、北接西伯利亚、东临太平洋、南至南海诸岛），奠定今天中国疆域基础。<span class="tag-zhongkao">中考链接</span></div>
+
+    <!-- ③ 连线匹配 -->
+    <div class="challenge-title">🎮 挑战三：将左侧人物与右侧对应的史事配对（先点左，再点右）</div>
+    <div class="match-area">
+      <div class="match-cols">
+        <div class="match-col match-left">
+          <div class="match-col-label">人物</div>
+          <div class="match-item match-left" data-match="a" onclick="selectMatch(this)">郑成功</div>
+          <div class="match-item match-left" data-match="b" onclick="selectMatch(this)">康熙帝</div>
+          <div class="match-item match-left" data-match="c" onclick="selectMatch(this)">顺治帝</div>
+          <div class="match-item match-left" data-match="d" onclick="selectMatch(this)">乾隆帝</div>
+          <div class="match-item match-left" data-match="e" onclick="selectMatch(this)">渥巴锡</div>
+        </div>
+        <div class="match-col match-right">
+          <div class="match-col-label">史事</div>
+          <div class="match-item match-right" data-match="b" onclick="pairMatch(this)">1685、1686年两次击败雅克萨俄军</div>
+          <div class="match-item match-right" data-match="c" onclick="pairMatch(this)">1653年赐予五世达赖金册金印和封号</div>
+          <div class="match-item match-right" data-match="a" onclick="pairMatch(this)">1662年迫使荷兰殖民者投降，收复台湾</div>
+          <div class="match-item match-right" data-match="e" onclick="pairMatch(this)">1771年率土尔扈特部返回新疆</div>
+          <div class="match-item match-right" data-match="d" onclick="pairMatch(this)">平定大、小和卓叛乱，设置伊犁将军</div>
+        </div>
+      </div>
+      <div class="sort-result" id="matchResult"></div>
+    </div>
+    <div class="stage-done" id="stageMatchDone">🎉 第③关通过！人物与史事对应正确</div>
+
+    <!-- ④ 地图标注 -->
+    <div class="challenge-title">🎮 挑战四：在清朝疆域示意图上依次点击标注五处地点</div>
+    <div class="map-zone">
+      <div class="map-instruction">点击下方圆点，完成台湾、西藏（拉萨）、伊犁、雅克萨、葱岭五处地点的标注（由东南到西北、东北的疆域四至线索）</div>
+      <svg id="mapContainer" viewBox="0 0 400 300" width="100%" style="max-width:400px;">
+        <rect x="0" y="0" width="400" height="300" fill="#f0edff" rx="12"/>
+        <path d="M 60 60 Q 200 30 350 70 Q 380 140 340 230 Q 200 275 70 235 Q 35 150 60 60 Z" fill="#e6deff" stroke="#b3a8ff" stroke-width="3"/>
+        <text x="200" y="26" font-size="14" fill="#5a4ac7" text-anchor="middle">清朝疆域示意图（1820年）</text>
+        <text x="24" y="160" font-size="11" fill="#7c6cf0">葱岭（西）</text>
+        <text x="330" y="288" font-size="11" fill="#7c6cf0">太平洋（东）</text>
+        <circle class="map-marker" data-point="pt-taiwan" cx="330" cy="215" r="12" fill="#fff" stroke="#7c6cf0" stroke-width="3"/>
+        <circle class="map-marker" data-point="pt-xizang" cx="135" cy="215" r="12" fill="#fff" stroke="#7c6cf0" stroke-width="3"/>
+        <circle class="map-marker" data-point="pt-yili" cx="85" cy="105" r="12" fill="#fff" stroke="#7c6cf0" stroke-width="3"/>
+        <circle class="map-marker" data-point="pt-yakesa" cx="300" cy="70" r="12" fill="#fff" stroke="#7c6cf0" stroke-width="3"/>
+        <circle class="map-marker" data-point="pt-congling" cx="52" cy="160" r="12" fill="#fff" stroke="#7c6cf0" stroke-width="3"/>
+      </svg>
+      <div class="map-checklist" id="mapChecklist">
+        <span class="map-check-item" data-point="pt-taiwan">台湾（东南，1684年设台湾府）</span>
+        <span class="map-check-item" data-point="pt-xizang">西藏（西南，设驻藏大臣）</span>
+        <span class="map-check-item" data-point="pt-yili">伊犁（西北，设伊犁将军）</span>
+        <span class="map-check-item" data-point="pt-yakesa">雅克萨（东北，雅克萨之战）</span>
+        <span class="map-check-item" data-point="pt-congling">葱岭（西至，疆域四至）</span>
+      </div>
+    </div>
+    <div class="stage-done" id="stageMapDone">🎉 第④关通过！空间定位已掌握</div>
+
+    <!-- 翻转卡 -->
+    <div class="flash-section">
+      <div class="flash-section-title">🧠 核心概念翻转卡（点击翻面）</div>
+      <div class="flash-grid">
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">雅克萨之战</div><div class="flash-back">17世纪中期俄国势力侵入我国黑龙江流域，在雅克萨和尼布楚修筑城堡。清政府一再要求俄军撤出，俄军置若罔闻并继续增兵。1685年和1686年康熙皇帝两次击败盘踞雅克萨的俄军、捣毁城堡，俄国政府被迫同意通过谈判解决中俄东段边界问题。<span class="tag-zhongkao">中考链接</span></div></div></div>
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">《尼布楚条约》</div><div class="flash-back">1689年中俄双方代表在尼布楚进行谈判，经过平等协商签订了第一个边界条约《尼布楚条约》。条约从法律上明确了黑龙江和乌苏里江流域包括库页岛在内的广大地区都是中国的领土。这是中国与外国签订的第一个平等边界条约。<span class="tag-value">史料实证</span></div></div></div>
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">清朝的疆域</div><div class="flash-back">清朝全盛时期疆域西跨葱岭，西北至巴勒喀什池，北接西伯利亚，西南达喜马拉雅山脉，东北至黑龙江以北的外兴安岭和库页岛，东临太平洋，东南到台湾及其附属岛屿（包括钓鱼岛、赤尾屿等），南至南海诸岛，是一个幅员辽阔、人口众多、国力强大的统一多民族国家，奠定了我国今天的疆域基础。<span class="tag-value">家国情怀</span></div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ page2 重难点解析 ============ -->
+<div class="page-slide" id="page2">
+  <div class="slide-header">
+    <div class="module-num">模块二</div>
+    <div class="module-title">重难点解析</div>
+  </div>
+
+  <!-- 组1 -->
+  <div class="acc-group open" id="acc1">
+    <div class="acc-group-hd pt1" onclick="toggleAccGrp('acc1')">
+      <h3>重点一 · 郑成功收复台湾与清朝在台湾的建制</h3>
+      <span class="acc-arrow">▼</span>
+    </div>
+    <div class="acc-group-bd">
+      <div class="deep-card">
+        <div class="deep-card-hd">【基础理解】郑成功收复台湾的经过</div>
+        <div class="deep-card-bd show">明朝末期国势衰败，荷兰殖民者趁机侵占我国宝岛台湾、实行殖民统治。1661年郑成功率领25000名将士从金门出发，经澎湖休整进军台湾，受到当地居民热烈欢迎；他指挥军队迎击荷兰军队的海陆反攻，把敌人包围在赤崁城和台湾城两个孤立据点中。1662年经过8个月封锁，郑成功发动总攻，荷兰殖民者被迫投降，被占据38年的台湾重新回到祖国怀抱。郑成功是我国历史上杰出的民族英雄。</div>
+      </div>
+      <div class="deep-card">
+        <div class="deep-card-hd">【联系拓展】从"收复"到"建制"</div>
+        <div class="deep-card-bd">要注意区分两个环节：郑成功收复台湾（1661—1662）是驱逐荷兰殖民者、使台湾回归祖国；清朝统一台湾并设台湾府（1683—1684）是把台湾正式纳入中央政府的行政管辖。1684年清朝设置台湾府、隶属福建省，加强了中央政府对台湾的管辖，巩固了祖国东南海防，台湾社会经济发展步入新历史时期。由此可见，台湾自古以来就是中国领土不可分割的一部分。<span class="tag-value">历史解释</span></div>
+      </div>
+      <div class="deep-card">
+        <div class="deep-card-hd">【素养提升】中考典型例题</div>
+        <div class="deep-card-bd">
+          <p><span class="tag-zhongkao">中考链接</span><strong>例题：</strong>1684年清朝设置台湾府，隶属（　）A.广东省 B.福建省 C.浙江省 D.台湾省</p>
+          <p>🎯 <strong>答案：B。</strong>1684年清朝设置台湾府，隶属福建省，加强了中央对台湾的管辖。解题关键：牢记"郑成功—1662—收复台湾（民族英雄）"与"清朝—1684—台湾府—隶属福建省（中央管辖）"两条线索，不要混淆事件主体。</p>
+        </div>
+      </div>
+      <div class="acc-mastered"><button onclick="markMastered('acc1',this)">✅ 我已掌握</button></div>
+    </div>
+  </div>
+
+  <!-- 组2 -->
+  <div class="acc-group" id="acc2">
+    <div class="acc-group-hd pt2" onclick="toggleAccGrp('acc2')">
+      <h3>重点二 · 清朝对西藏与西北边疆的管辖</h3>
+      <span class="acc-arrow">▼</span>
+    </div>
+    <div class="acc-group-bd">
+      <div class="deep-card">
+        <div class="deep-card-hd">【基础理解】管辖西藏的制度措施</div>
+        <div class="deep-card-bd">清朝通过册封与设官相结合的方式加强对西藏的管辖：1653年顺治皇帝册封五世达赖为"达赖喇嘛"，1713年册封五世班禅为"班禅额尔德尼"，此后历代达赖和班禅都必须经中央政府册封；1727年设置驻藏大臣，监督西藏地方政务；1751年设立噶厦，由达赖喇嘛和驻藏大臣管理政教事务；1793年颁布《钦定藏内善后章程》29条，规定驻藏大臣与达赖、班禅地位平等，大活佛转世须经金瓶掣签并报请朝廷批准。这些措施有效加强了中央对西藏的管辖。</div>
+      </div>
+      <div class="deep-card">
+        <div class="deep-card-hd">【联系拓展】管辖西北与土尔扈特回归</div>
+        <div class="deep-card-bd">在西北，康熙皇帝三次亲征打败噶尔丹，乾隆时期最终平定准噶尔部；乾隆时平定回部大、小和卓叛乱，1762年设置伊犁将军，管辖包括巴勒喀什池和葱岭在内的整个新疆地区军政事务，加强了对西北地区的管辖。1771年土尔扈特部在渥巴锡领导下冲破俄国控制、返回新疆，得到清政府妥善安置，为多民族国家的巩固和发展谱写光辉篇章。这些史实体现清朝前期统一多民族国家得到进一步巩固和发展。<span class="tag-value">唯物史观</span></div>
+      </div>
+      <div class="deep-card">
+        <div class="deep-card-hd">【素养提升】中考典型例题</div>
+        <div class="deep-card-bd">
+          <p><span class="tag-zhongkao">中考链接</span><strong>例题：</strong>清朝为加强对西藏的管辖采取的措施有（　）①册封达赖、班禅 ②设置驻藏大臣 ③设置伊犁将军 ④颁布《钦定藏内善后章程》A.①②③ B.①②④ C.①③④ D.②③④</p>
+          <p>🎯 <strong>答案：B。</strong>①册封达赖、班禅，②设驻藏大臣，④颁布《钦定藏内善后章程》都是管辖西藏的措施；③伊犁将军是管辖新疆（西北）的官职，应排除。解题关键：把"西藏措施"（达赖、班禅、驻藏大臣、金瓶掣签、藏内善后章程）与"新疆措施"（平定噶尔丹、大小和卓、伊犁将军）分类记忆。</p>
+        </div>
+      </div>
+      <div class="acc-mastered"><button onclick="markMastered('acc2',this)">✅ 我已掌握</button></div>
+    </div>
+  </div>
+
+  <!-- 组3 -->
+  <div class="acc-group" id="acc3">
+    <div class="acc-group-hd pt3" onclick="toggleAccGrp('acc3')">
+      <h3>难点 · 雅克萨之战与清朝疆域的历史意义</h3>
+      <span class="acc-arrow">▼</span>
+    </div>
+    <div class="acc-group-bd">
+      <div class="deep-card">
+        <div class="deep-card-hd">【基础理解】雅克萨之战与《尼布楚条约》</div>
+        <div class="deep-card-bd">17世纪中期，俄国势力侵入我国黑龙江流域，在雅克萨和尼布楚修筑城堡作为侵略据点。清政府一再要求俄军撤出，俄军置若罔闻并继续增兵。1685年和1686年康熙皇帝两次击败盘踞雅克萨的俄军、捣毁城堡，俄国政府被迫同意通过谈判解决中俄东段边界问题。1689年中俄双方在尼布楚平等协商，签订第一个边界条约《尼布楚条约》，从法律上明确了黑龙江和乌苏里江流域包括库页岛在内的广大地区都是中国领土。</div>
+      </div>
+      <div class="deep-card">
+        <div class="deep-card-hd">【联系拓展】疆域四至与统一多民族国家</div>
+        <div class="deep-card-bd">清朝全盛时期疆域西跨葱岭、西北至巴勒喀什池、北接西伯利亚、西南达喜马拉雅山脉、东北至黑龙江以北的外兴安岭和库页岛、东临太平洋、东南到台湾及其附属岛屿（包括钓鱼岛、赤尾屿）、南至南海诸岛，成为一个幅员辽阔、人口众多、国力强大的统一多民族国家，奠定了我国今天的疆域基础。台湾、钓鱼岛及其附属岛屿、南海诸岛自古以来都是中国领土不可分割的一部分，这有充分的历史和法理依据。<span class="tag-value">家国情怀</span></div>
+      </div>
+      <div class="deep-card">
+        <div class="deep-card-hd">【素养提升】中考典型例题</div>
+        <div class="deep-card-bd">
+          <p><span class="tag-zhongkao">中考链接</span><strong>例题：</strong>从法律上明确黑龙江和乌苏里江流域包括库页岛在内的广大地区都是中国领土的条约是（　）A.《尼布楚条约》 B.《瑷珲条约》 C.《北京条约》 D.《马关条约》</p>
+          <p>🎯 <strong>答案：A。</strong>1689年中俄《尼布楚条约》是中俄第一个边界条约，从法律上明确了黑龙江、乌苏里江流域包括库页岛在内都是中国领土。《瑷珲条约》《北京条约》是近代列强侵华时签订的不平等条约，《马关条约》是甲午中日战争后签订的不平等条约。解题关键：抓住"平等协商""第一个边界条约""法律上明确"等关键词。</p>
+        </div>
+      </div>
+      <div class="acc-mastered"><button onclick="markMastered('acc3',this)">✅ 我已掌握</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ page3 教材栏目解答 ============ -->
+<div class="page-slide" id="page3">
+  <div class="slide-header">
+    <div class="module-num">模块三</div>
+    <div class="module-title">教材栏目解答</div>
+  </div>
+  <div class="filter-bar">
+    <button class="filter-chip active" onclick="filterCol('all',this)">全部</button>
+    <button class="filter-chip" onclick="filterCol('导入',this)">导入</button>
+    <button class="filter-chip" onclick="filterCol('相关史事',this)">相关史事</button>
+    <button class="filter-chip" onclick="filterCol('人物扫描',this)">人物扫描</button>
+    <button class="filter-chip" onclick="filterCol('材料研读',this)">材料研读</button>
+    <button class="filter-chip" onclick="filterCol('想一想',this)">想一想</button>
+    <button class="filter-chip" onclick="filterCol('读地图',this)">读地图</button>
+    <button class="filter-chip" onclick="filterCol('课后活动',this)">课后活动</button>
+    <button class="filter-chip" onclick="filterCol('知识拓展',this)">知识拓展</button>
+  </div>
+
+  <!-- 导入 -->
+  <div class="col-box" data-cat="导入">
+    <div class="col-header" onclick="toggleColBox(this)"><span>📖 导入：为什么各族归向清朝统治</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p>康熙年间，漠北蒙古"宗教师"哲布尊丹巴主张南下投靠清政府。康熙帝闻讯后，立即命地方政府发放救济粮和牲畜，予以妥善安置。随后又在多伦诺尔热情接待哲布尊丹巴一行，确立了对他们的管理方式。为什么这一时期很多民族都愿意归向清政府的统治？清政府又是如何对边疆地区进行有效管辖的？</p>
+      <div class="a" id="ans-p3-import" style="font-size:12pt;"><strong>📝 参考：</strong>哲布尊丹巴率众南下投靠、康熙帝妥善安置并在多伦诺尔确立管理方式，反映清朝前期国力强盛、民族政策得当，对边疆各族具有强大的吸引力和凝聚力。各族愿意归向清朝统治，是因为清朝既能维护国家统一、安定边疆，又尊重各族的习俗与宗教、给予妥善安置和救济。由此导入本课：清朝通过一系列卓有成效的措施，分别对台湾、西藏、新疆、东北等边疆地区进行管辖，使统一多民族封建国家得到巩固和发展，奠定了我国今天的疆域基础。<span class="tag-value">历史解释</span></div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-import')">📝 查看解析</button>
+    </div>
+  </div>
+
+  <!-- 相关史事1 -->
+  <div class="col-box" data-cat="相关史事">
+    <div class="col-header" onclick="toggleColBox(this)"><span>📖 相关史事："台湾"名称的由来</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p>大陆居民在宋元时期开始移居台湾垦殖。明朝末年，在荷兰人入侵台湾之前，颜思齐等人招募福建沿海地区数千人到台湾岛，筑寨定居，开垦荒地。随后，福建泉州及漳州及广东等地的居民到台湾，发展农业生产及海上贸易。由于迁居台湾的闽南人居多，闽南方言所称"大员""台员""大湾"等，逐渐演化为"台湾"。明朝公文正式使用"台湾"的称谓。</p>
+      <div class="a" id="ans-p3-story1" style="font-size:12pt;"><strong>📝 要点：</strong>这则史事从两方面说明台湾自古以来就是中国领土：①从宋元时期起大陆居民就移居台湾垦殖，明朝末年颜思齐等人招募数千人赴台筑寨定居、开荒，泉州、漳州及广东居民接踵而至，发展农业生产与海上贸易，说明两岸人民往来密切、台湾由大陆移民开发；②"台湾"这一名称源自闽南方言"大员""台员""大湾"的演化，且明朝公文已正式使用，说明台湾与祖国大陆在语言、文化、行政联系上渊源深厚。这为理解郑成功收复台湾、清朝设台湾府提供了历史依据。<span class="tag-value">史料实证</span></div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-story1')">📝 查看要点</button>
+    </div>
+  </div>
+
+  <!-- 人物扫描 -->
+  <div class="col-box" data-cat="人物扫描">
+    <div class="col-header" onclick="toggleColBox(this)"><span>👤 人物扫描：郑成功</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p>郑成功，自幼好学，15岁入学为秀才，21岁到南京当太学生。明朝灭亡，他投身反清斗争，失败后退至厦门。郑军以"大明招讨大将军"名义发布檄文，设官分县。他把军队派到各地屯垦，招徕大陆移民开垦荒地，派人向高山族人民传播先进的农业生产技术，加速了台湾地区社会经济的发展。郑成功收复和经营台湾，一直受到海峡两岸中国人的崇敬，台湾同胞尊称他为"开台圣王"。</p>
+      <div class="a" id="ans-p3-person1" style="font-size:12pt;"><strong>📝 要点：</strong>这则人物扫描介绍郑成功的经历与贡献：①自幼好学、15岁中秀才、21岁为太学生，明朝灭亡后投身反清斗争，退守厦门后以"大明招讨大将军"名义发布檄文、设官分县，显示其组织才能与抗清决心；②他派军队屯垦、招徕大陆移民开荒、向高山族人民传播先进农业生产技术，加速了台湾社会经济发展，说明他不仅收复台湾，还大力经营台湾；③他受到海峡两岸中国人崇敬、被台湾同胞尊为"开台圣王"，体现其民族英雄地位与两岸人民的共同缅怀。<span class="tag-value">家国情怀</span></div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-person1')">📝 查看要点</button>
+    </div>
+  </div>
+
+  <!-- 材料研读 -->
+  <div class="col-box" data-cat="材料研读">
+    <div class="col-header" onclick="toggleColBox(this)"><span>📖 材料研读：郑成功致荷兰总督的招降书</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p>郑成功在致荷兰总督的招降书中说：</p>
+      <p>"台湾者，中国之土地也，久为贵国所踞，今余既来索，则地当归我……"</p>
+      <p class="source-ref">——连横《台湾通史》</p>
+      <p><strong>问题：</strong>结合所学，说明台湾自古以来就是我国的固有领土。</p>
+      <div class="a" id="ans-p3-material1" style="font-size:12pt;"><strong>📝 参考答案：</strong>①历史上，三国时期吴国派卫温到达夷洲（今台湾），加强了台湾与大陆的联系；隋朝多次派人赴流求；宋元时期大陆居民开始移居台湾垦殖，元朝设置澎湖巡检司管辖澎湖和琉球，台湾正式纳入中央政府管辖。②名称与移民上，明朝末年大陆居民大规模移居台湾、开发台湾，"台湾"称谓见诸明朝公文（见"相关史事"）。③法理上，郑成功明确指出"台湾者，中国之土地也"，1662年他从荷兰殖民者手中收复台湾；1684年清朝设台湾府隶属福建省，行使有效管辖。④1889年《尼布楚条约》等史实也体现清朝维护领土主权的立场。综上，无论从历史沿革、行政管辖还是法理依据看，台湾自古以来就是我国固有领土。<span class="tag-value">史料实证</span></div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-material1')">📝 查看参考答案</button>
+    </div>
+  </div>
+
+  <!-- 相关史事2 -->
+  <div class="col-box" data-cat="相关史事">
+    <div class="col-header" onclick="toggleColBox(this)"><span>📖 相关史事：金瓶掣签</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p>为防止蒙藏贵族操纵转世灵童，根据《钦定藏内善后章程》29条规定，乾隆皇帝特别颁发两个金瓶，一个放在雍和宫，另一个送往拉萨。章程规定选定转世灵童时，要将找到的几个灵童的名字，用满文、汉文和藏文三种文字写在象牙签上，装入瓶中，由驻藏大臣掣签确定，然后报请朝廷批准，坐床后才能成为合法的继承人。</p>
+      <div class="a" id="ans-p3-story2" style="font-size:12pt;"><strong>📝 要点：</strong>金瓶掣签制度是清朝为规范大活佛转世、加强中央对西藏管辖而设立的重要制度。①目的：防止蒙藏贵族操纵转世灵童、杜绝地方势力借宗教干预政治。②做法：乾隆皇帝颁两个金瓶（雍和宫、拉萨各一），将候选灵童名字用满、汉、藏三种文字写在象牙签上装入瓶中，由驻藏大臣掣签确定，再报请朝廷批准，坐床后才具合法资格。③意义：把活佛转世这一宗教事务纳入中央政府的管理监督之下，体现中央对西藏地方行使有效管辖，有利于维护西藏稳定与国家统一。<span class="tag-value">历史解释</span></div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-story2')">📝 查看要点</button>
+    </div>
+  </div>
+
+  <!-- 想一想 -->
+  <div class="col-box" data-cat="想一想">
+    <div class="col-header" onclick="toggleColBox(this)"><span>💡 想一想：治理西藏和新疆的历史意义</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p><strong>问题：</strong>清廷治理西藏和新疆，对统一多民族国家的巩固和发展有什么历史意义？</p>
+      <div class="a" id="ans-p3-think1" style="font-size:12pt;"><strong>📝 参考答案：</strong>①政治上，通过册封达赖、班禅，设置驻藏大臣、伊犁将军，颁布《钦定藏内善后章程》等措施，清朝对西藏、新疆行使有效管辖，加强了中央集权，维护了国家统一和边疆稳定。②军事上，平定噶尔丹、大、小和卓等叛乱，挫败分裂势力，巩固了西北边防，维护了领土完整。③民族关系上，土尔扈特部回归、各族共同开发边疆，促进了民族交融，增强了各族对祖国的向心力和凝聚力。④疆域上，清朝前期疆域空前辽阔，奠定了我国今天的疆域基础，使统一多民族封建国家得到进一步巩固和发展。可见，清廷对西藏、新疆的治理，是统一多民族国家巩固和发展的重要保障。<span class="tag-value">唯物史观</span></div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-think1')">📝 查看参考答案</button>
+    </div>
+  </div>
+
+  <!-- 相关史事3 -->
+  <div class="col-box" data-cat="相关史事">
+    <div class="col-header" onclick="toggleColBox(this)"><span>📖 相关史事：神威无敌大将军铜炮</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p>这门炮铸造于康熙十五年（1676），重1000多千克，炮身长248厘米，炮口内径11厘米，炮尾直径72厘米。炮身铸有满、蒙、汉三种文字的铭文，并被康熙皇帝钦定为"神威无敌大将军"。</p>
+      <div class="a" id="ans-p3-story3" style="font-size:12pt;"><strong>📝 要点：</strong>这则史事以"神威无敌大将军铜炮"这一实物史料，印证雅克萨之战的历史。①铸造于康熙十五年（1676），正值康熙皇帝筹备反击沙俄侵略之时，体积大、重量超过1000千克，反映清朝前期雄厚的军工制造能力。②炮身铸有满、蒙、汉三种文字铭文，并由康熙皇帝钦定名称，体现清朝多民族国家特色与皇帝对边防的重视。③该炮与雅克萨之战（1685、1686年康熙两次击败俄军）及1689年《尼布楚条约》相联系，是清朝捍卫国家领土主权的实物见证，突显雅克萨之战的正义性质。<span class="tag-value">史料实证</span></div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-story3')">📝 查看要点</button>
+    </div>
+  </div>
+
+  <!-- 读地图 -->
+  <div class="col-box" data-cat="读地图">
+    <div class="col-header" onclick="toggleColBox(this)"><span>🗺️ 读地图：清朝疆域图（1820年）</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p><strong>问题：</strong>找出钓鱼岛、南海诸岛、库页岛、外兴安岭、葱岭的位置。</p>
+      <p>图例：①巴勒喀什池——今哈萨克斯坦　②伊犁——今新疆霍城　③库页岛——今俄罗斯库页岛　④打牲乌拉——今吉林市　⑤乌里雅苏台——今蒙古国</p>
+      <div class="a" id="ans-p3-map1" style="font-size:12pt;"><strong>📝 参考答案：</strong>①钓鱼岛：位于台湾岛东北部，是台湾岛的附属岛屿，在地图东南海域台湾岛附近；②南海诸岛：包括东沙、西沙、中沙、南沙四个群岛，位于地图最南端南海海域，清初划归琼州府管辖；③库页岛：位于地图东北、黑龙江入海口以东的海外大岛（今俄罗斯萨哈林岛），是《尼布楚条约》从法律上确认属于中国的地区之一；④外兴安岭：位于黑龙江以北，是清朝疆域东北边界的山脉；⑤葱岭：位于地图最西部（今帕米尔高原一带），是清朝疆域"西跨葱岭"的西至标志。读图要结合图例，把疆域四至（西跨葱岭、北接西伯利亚、东临太平洋、南至南海诸岛）与具体地点对应起来，认识清朝疆域的辽阔与今天中国疆域的关系。<span class="tag-value">时空观念</span></div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-map1')">📝 查看参考答案</button>
+    </div>
+  </div>
+
+  <!-- 相关史事4 -->
+  <div class="col-box" data-cat="相关史事">
+    <div class="col-header" onclick="toggleColBox(this)"><span>📖 相关史事：钓鱼岛与南海诸岛</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p>钓鱼岛及其附属岛屿是我国领土不可分割的一部分，位于我国台湾岛的东北部，是台湾岛的附属岛屿。中国人最早发现、命名和利用钓鱼岛、赤尾屿等岛屿的历史，最早见于明代永乐元年（1403）前的《顺风相送》。这表明早在14—15世纪我国就已经发现并命名了钓鱼岛。明朝初期，为防御东南沿海的倭寇，我国将钓鱼岛列入防区。清朝不仅沿袭了明朝的做法，还明确将钓鱼岛置于台湾地方政府的行政管辖之下。众多古今中外的地图均标注钓鱼岛属于中国。</p>
+      <p>清初沿袭明朝的制度，在海南设立地方行政管理机构琼州府，将南海的东沙、西沙、中沙、南沙四个群岛划归琼州府管辖。</p>
+      <div class="a" id="ans-p3-story4" style="font-size:12pt;"><strong>📝 要点：</strong>这则史事从历史、法理与行政管辖三方面证明钓鱼岛、南海诸岛是中国固有领土。①钓鱼岛：位于台湾岛东北部，是中国人最早发现、命名和利用的（最早见于明代永乐元年前的《顺风相送》），明朝已列入防区，清朝沿袭明制并明确置于台湾地方政府行政管辖之下，众多古今中外地图均标注钓鱼岛属于中国。②南海诸岛：清初沿袭明制，在海南设琼州府，将东沙、西沙、中沙、南沙四个群岛划归琼州府管辖。这说明清朝对台湾附属岛屿和南海诸岛行使了有效管辖，为今天我国维护领土主权提供了充分的历史和法理依据。<span class="tag-value">家国情怀</span></div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-story4')">📝 查看要点</button>
+    </div>
+  </div>
+
+  <!-- 课后活动 -->
+  <div class="col-box" data-cat="课后活动">
+    <div class="col-header" onclick="toggleColBox(this)"><span>✏️ 课后活动</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p>1. 说说清朝疆域的四至。</p>
+      <p>2. 阅读材料，回答问题。</p>
+      <p>守国之道，惟在修德安民。民心悦，则邦本得而边境自固，所谓"众志成城"者是也。</p>
+      <p class="source-ref">——《清圣祖实录》卷五一</p>
+      <p>清圣祖就是康熙皇帝。读读他所说的"守国之道"指的是什么。</p>
+      <div class="a" id="ans-p3-activity1" style="font-size:12pt;"><strong>📝 第1题参考：</strong>清朝全盛时期疆域四至：西跨葱岭，西北至巴勒喀什池，北接西伯利亚，西南达喜马拉雅山脉，东北至黑龙江以北的外兴安岭和库页岛，东临太平洋，东南到台湾及其附属岛屿（包括钓鱼岛、赤尾屿等），南至南海诸岛。这是一个幅员辽阔、人口众多、国力强大的统一多民族国家，奠定了我国今天的疆域基础。<span class="tag-value">时空观念</span></div>
+      <div class="a" id="ans-p3-activity2" style="font-size:12pt;"><strong>📝 第2题参考：</strong>康熙皇帝所说的"守国之道"就是"修德安民"——施行德政、安定民生。他认为：守住国家最根本的办法在于修养德行、安抚百姓，民心愉悦了，国家的根本（邦本）就稳固，边境自然也就安定了，这就是所谓"众志成城"。这体现"民为邦本、本固邦宁"的传统民本思想，说明国家长治久安的根本在于得民心、重民生，而不只是依靠武力与险要。这与本课清朝妥善安置各族、有效管辖边疆、巩固统一多民族国家的实践相一致。<span class="tag-value">家国情怀</span></div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-activity1')">📝 查看第1题</button>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-activity2')">📝 查看第2题</button>
+    </div>
+  </div>
+
+  <!-- 知识拓展 -->
+  <div class="col-box" data-cat="知识拓展">
+    <div class="col-header" onclick="toggleColBox(this)"><span>📚 知识拓展：承德避暑山庄</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p>承德避暑山庄是清朝皇帝夏天避暑和处理政务的场所，皇帝经常在这里接见外国使节和边疆各族首领。清朝每年指定蒙古王公轮流到避暑山庄，陪同皇帝打猎习武，并给予赏赐。维吾尔、藏、苗、高山族等首领都曾到避暑山庄觐见皇帝。避暑山庄对于加强中央与边疆各族的联系发挥了重要作用。</p>
+      <div class="a" id="ans-p3-expand1" style="font-size:12pt;"><strong>📝 要点：</strong>承德避暑山庄不仅是清朝皇帝夏季避暑和处理政务的离宫，更是清朝处理民族事务、联络边疆各族的重要政治场所。①功能：皇帝在此接见外国使节和边疆各族首领，通过接见、陪同打猎习武、给予赏赐等方式，加强与蒙古王公及维吾尔、藏、苗、高山族等各族首领的联系。②作用：避暑山庄成为中央与边疆各族沟通的纽带，有利于笼络各族上层、缓和民族矛盾、增强各族对中央的向心力，对于加强中央与边疆各族的联系、巩固统一多民族国家发挥了重要作用。它与本课清朝对边疆的有效管辖相互印证，体现清朝前期民族关系的和谐与国家统一。<span class="tag-value">家国情怀</span></div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-expand1')">📝 查看要点</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ page4 课堂训练 ============ -->
+<div class="page-slide" id="page4">
+  <div class="slide-header">
+    <div class="module-num">模块四</div>
+    <div class="module-title">课堂训练</div>
+  </div>
+  <div class="score-banner">
+    <div>
+      <div style="font-size:11pt;color:#888;">当前得分</div>
+      <div class="score-number" id="scoreVal">0</div>
+    </div>
+    <button class="score-reset" onclick="resetQuiz()">🔄 重新作答</button>
+  </div>
+
+  <!-- 选择题1 -->
+  <div class="exercise" id="q1">
+    <div class="q-text"><strong>1.</strong> 1662年，从荷兰殖民者手中收复台湾、被尊为我国历史上民族英雄的是（　）</div>
+    <div class="options">
+      <label onclick="optClick(this,'A','q1')">A. 郑成功</label>
+      <label onclick="optClick(this,'B','q1')">B. 戚继光</label>
+      <label onclick="optClick(this,'C','q1')">C. 康熙帝</label>
+      <label onclick="optClick(this,'D','q1')">D. 渥巴锡</label>
+    </div>
+    <div class="a" id="ans-p4-q1" style="font-size:14pt;"><strong>答案：A。</strong>1661—1662年郑成功率军收复台湾，迫使荷兰殖民者投降，使被占据38年的台湾回归祖国，是我国历史上的民族英雄。戚继光是明朝抗倭名将；康熙帝组织雅克萨之战；渥巴锡率土尔扈特部回归祖国。<span class="tag-zhongkao">中考链接</span></div>
+    <button class="ans-btn" onclick="toggleAnswer('ans-p4-q1')">📝 查看解析</button>
+  </div>
+
+  <!-- 选择题2 -->
+  <div class="exercise" id="q2">
+    <div class="q-text"><strong>2.</strong> 1684年，清朝设置台湾府，隶属（　）</div>
+    <div class="options">
+      <label onclick="optClick(this,'A','q2')">A. 广东省</label>
+      <label onclick="optClick(this,'B','q2')">B. 福建省</label>
+      <label onclick="optClick(this,'C','q2')">C. 浙江省</label>
+      <label onclick="optClick(this,'D','q2')">D. 台湾省</label>
+    </div>
+    <div class="a" id="ans-p4-q2" style="font-size:14pt;"><strong>答案：B。</strong>1683年清军进攻台湾，郑氏军队战败，台湾归入清朝版图；1684年清朝设置台湾府，隶属福建省，加强了中央政府对台湾的管辖，巩固了东南海防。注意：台湾建省是1885年（中法战争后），与1684年设台湾府不同。<span class="tag-value">时空观念</span></div>
+    <button class="ans-btn" onclick="toggleAnswer('ans-p4-q2')">📝 查看解析</button>
+  </div>
+
+  <!-- 选择题3 -->
+  <div class="exercise" id="q3">
+    <div class="q-text"><strong>3.</strong> 1727年，清朝在西藏设置，监督西藏地方政务的是（　）</div>
+    <div class="options">
+      <label onclick="optClick(this,'A','q3')">A. 驻藏大臣</label>
+      <label onclick="optClick(this,'B','q3')">B. 伊犁将军</label>
+      <label onclick="optClick(this,'C','q3')">C. 达赖喇嘛</label>
+      <label onclick="optClick(this,'D','q3')">D. 班禅额尔德尼</label>
+    </div>
+    <div class="a" id="ans-p4-q3" style="font-size:14pt;"><strong>答案：A。</strong>1727年清朝在西藏设置驻藏大臣，监督西藏地方政务；1793年《钦定藏内善后章程》进一步明确驻藏大臣与达赖、班禅地位平等。伊犁将军是1762年设置的管辖新疆的官职；达赖喇嘛、班禅额尔德尼是中央册封的宗教首领封号。<span class="tag-zhongkao">中考链接</span></div>
+    <button class="ans-btn" onclick="toggleAnswer('ans-p4-q3')">📝 查看解析</button>
+  </div>
+
+  <!-- 选择题4 -->
+  <div class="exercise" id="q4">
+    <div class="q-text"><strong>4.</strong> 1762年，清朝设置伊犁将军，管辖的地区是（　）</div>
+    <div class="options">
+      <label onclick="optClick(this,'A','q4')">A. 西藏地区</label>
+      <label onclick="optClick(this,'B','q4')">B. 新疆地区</label>
+      <label onclick="optClick(this,'C','q4')">C. 台湾地区</label>
+      <label onclick="optClick(this,'D','q4')">D. 黑龙江流域</label>
+    </div>
+    <div class="a" id="ans-p4-q4" style="font-size:14pt;"><strong>答案：B。</strong>1762年清朝设置伊犁将军，管辖包括巴勒喀什池和葱岭在内的整个新疆地区军政事务，加强了对西北地区的管辖。西藏由驻藏大臣等管辖；台湾设台湾府隶属福建省；黑龙江流域通过雅克萨之战与《尼布楚条约》明确管辖权。<span class="tag-value">时空观念</span></div>
+    <button class="ans-btn" onclick="toggleAnswer('ans-p4-q4')">📝 查看解析</button>
+  </div>
+
+  <!-- 选择题5 -->
+  <div class="exercise" id="q5">
+    <div class="q-text"><strong>5.</strong> 1689年，中俄双方经过平等协商签订的第一个边界条约是（　）</div>
+    <div class="options">
+      <label onclick="optClick(this,'A','q5')">A. 《尼布楚条约》</label>
+      <label onclick="optClick(this,'B','q5')">B. 《瑷珲条约》</label>
+      <label onclick="optClick(this,'C','q5')">C. 《北京条约》</label>
+      <label onclick="optClick(this,'D','q5')">D. 《马关条约》</label>
+    </div>
+    <div class="a" id="ans-p4-q5" style="font-size:14pt;"><strong>答案：A。</strong>1689年中俄双方在尼布楚平等协商，签订第一个边界条约《尼布楚条约》，从法律上明确黑龙江和乌苏里江流域包括库页岛在内的广大地区都是中国领土。《瑷珲条约》《北京条约》《马关条约》都是近代中国被迫签订的不平等条约。<span class="tag-zhongkao">中考链接</span></div>
+    <button class="ans-btn" onclick="toggleAnswer('ans-p4-q5')">📝 查看解析</button>
+  </div>
+
+  <!-- 材料题1 -->
+  <div class="exercise" id="mq1">
+    <div class="q-text"><strong>材料题1（3则材料对比）</strong> 阅读材料，回答问题：</div>
+    <div class="source-material">材料一：郑成功在致荷兰总督的招降书中说："台湾者，中国之土地也，久为贵国所踞，今余既来索，则地当归我……" ——连横《台湾通史》</div>
+    <div class="source-material">材料二：1662年，经过8个月的封锁，郑成功发动总攻，荷兰殖民者被迫投降。至此，被荷兰侵略者占据了38年的台湾，重新回到祖国的怀抱。郑成功是我国历史上的民族英雄。——据教材整理</div>
+    <div class="source-material">材料三：1683年，清军两万人进攻台湾，郑氏军队战败，台湾归入清朝的版图。1684年，清朝设置台湾府，隶属福建省。台湾府的设置，加强了中央政府对台湾的管辖，巩固了祖国的东南海防。——据教材整理</div>
+    <div class="q-text">（1）据材料一，指出郑成功收复台湾的理由。</div>
+    <div class="q-text">（2）据材料二、三，概括台湾回归与纳入清朝管辖的经过。</div>
+    <div class="q-text">（3）综合三则材料，谈谈台湾府设置的历史意义。</div>
+    <div class="a" id="ans-p4-mat1" style="font-size:14pt;">
+      <p><strong>参考答案：</strong></p>
+      <p>（1）理由：郑成功明确指出"台湾者，中国之土地也"，台湾本来就是中国的领土，只是暂时被荷兰殖民者占据，如今他前来索取，荷兰殖民者理应归还。这体现台湾是中国固有领土、收复台湾是正义之举。</p>
+      <p>（2）经过：1661年郑成功率军进军台湾，1662年经过8个月封锁发动总攻，迫使荷兰殖民者投降，被占据38年的台湾回归祖国；1683年清军进攻台湾、郑氏军队战败，台湾归入清朝版图；1684年清朝设置台湾府，隶属福建省。</p>
+      <p>（3）意义：加强了中央政府对台湾的管辖，巩固了祖国的东南海防，使台湾社会经济发展步入新的历史时期；从郑成功收复台湾到清朝设台湾府，说明台湾自古以来就是中国领土不可分割的一部分，有利于维护国家统一和领土完整。<span class="tag-value">家国情怀</span></p>
+    </div>
+    <button class="ans-btn" onclick="toggleAnswer('ans-p4-mat1');trackMatQ('mat1')">📝 查看答案</button>
+  </div>
+
+  <!-- 材料题2 -->
+  <div class="exercise" id="mq2">
+    <div class="q-text"><strong>材料题2</strong> 阅读材料，回答问题：</div>
+    <div class="source-material">材料一：1653年，清朝赐予五世达赖金册、金印和"达赖喇嘛"的封号……1713年，清朝册封五世班禅为"班禅额尔德尼"封号。此后，历代达赖和班禅都必须经过中央政府的册封。1727年，清朝在西藏设置驻藏大臣，监督西藏地方政务。——据教材整理</div>
+    <div class="source-material">材料二：1793年，清朝颁布《钦定藏内善后章程》29条……驻藏大臣政治上与达赖、班禅地位平等，共同管理西藏政教事务；大活佛的转世，需要通过金瓶掣签……最后报请朝廷批准。1762年，清朝设置伊犁将军，管辖包括巴勒喀什池和葱岭在内的整个新疆地区军政事务。——据教材整理</div>
+    <div class="source-material">材料三：1771年，西迁的蒙古族土尔扈特部，因不堪忍受俄国的控制和压迫，在首领渥巴锡的领导下，克服重重困难，返回新疆，得到清政府的妥善安置。——据教材整理</div>
+    <div class="q-text">（1）据材料一、二，概括清朝管辖西藏和新疆的措施。</div>
+    <div class="q-text">（2）材料三反映了土尔扈特部回归怎样的历史意义？</div>
+    <div class="q-text">（3）综合上述材料并结合所学，说明清朝前期边疆治理对统一多民族国家发展的作用。</div>
+    <div class="a" id="ans-p4-mat2" style="font-size:14pt;">
+      <p><strong>参考答案：</strong></p>
+      <p>（1）西藏：册封达赖、班禅并须经中央政府册封；1727年设置驻藏大臣监督西藏政务；1793年颁布《钦定藏内善后章程》29条，驻藏大臣与达赖、班禅地位平等、共管政教事务，大活佛转世实行金瓶掣签并报请朝廷批准。新疆：平定噶尔丹及大、小和卓叛乱；1762年设置伊犁将军，管辖整个新疆地区军政事务，驻军设哨。</p>
+      <p>（2）土尔扈特部冲破俄国控制、万里回归祖国并得到清政府妥善安置，体现各族对祖国的强烈认同和向心力，为多民族国家的巩固和发展谱写了光辉篇章。</p>
+      <p>（3）作用：清朝前期通过对台湾、西藏、新疆、东北等边疆地区的有效管辖，加强了中央集权，维护了国家统一和领土完整，促进了民族交融，使统一多民族封建国家得到进一步巩固和发展，奠定了我国今天的疆域基础。<span class="tag-value">唯物史观</span></p>
+    </div>
+    <button class="ans-btn" onclick="toggleAnswer('ans-p4-mat2');trackMatQ('mat2')">📝 查看答案</button>
+  </div>
+</div>
+
+<!-- ============ page5 知识结构图 ============ -->
+<div class="page-slide" id="page5">
+  <div class="slide-header">
+    <div class="module-num">模块五</div>
+    <div class="module-title">知识结构图</div>
+  </div>
+  <div class="kg-wrap-simple">
+    <div class="kg-title">📊 知识结构 · 因果链</div>
+    <div class="kg-hint-banner">
+      <span class="hint-icon">💡</span>
+      <span>知识结构图已生成。点击下方</span>
+      <span class="hint-click">各节点</span>
+      <span>查看详细解析与考点说明</span>
+    </div>
+    <div class="kg-chain">
+      <div class="kg-node left c1 pulse" onclick="toggleKgDetail(this)">
+        <span class="kg-expand-badge"><span class="badge-arrow">▶</span> 点击展开</span>
+        <span class="kg-icon">🏝️</span><strong>东南：台湾</strong>
+        <p>1662郑成功收复；1684设台湾府隶福建</p>
+        <div class="kg-detail"><p>明朝末期荷兰殖民者侵占台湾。1661年郑成功率军进军台湾，1662年迫使荷兰殖民者投降，使被占据38年的台湾回归祖国，郑成功成为民族英雄。1683年清军进攻台湾、郑氏战败，台湾归入清朝版图；1684年清朝设置台湾府、隶属福建省，加强中央对台湾的管辖，巩固东南海防。</p></div>
+      </div>
+      <div class="kg-arrow">⬇️</div>
+      <div class="kg-node right c2 pulse" onclick="toggleKgDetail(this)">
+        <span class="kg-expand-badge"><span class="badge-arrow">▶</span> 点击展开</span>
+        <span class="kg-icon">🏯</span><strong>西南：西藏</strong>
+        <p>册封达赖班禅、驻藏大臣、金瓶掣签</p>
+        <div class="kg-detail"><p>1653年顺治册封五世达赖为"达赖喇嘛"，1713年册封五世班禅为"班禅额尔德尼"，此后历代达赖、班禅须经中央册封；1727年设驻藏大臣监督西藏政务；1751年设噶厦；1793年颁布《钦定藏内善后章程》29条，驻藏大臣与达赖、班禅地位平等，大活佛转世实行金瓶掣签并报朝廷批准，有效加强了中央对西藏的管辖。</p></div>
+      </div>
+      <div class="kg-arrow">⬇️</div>
+      <div class="kg-node left c3 pulse" onclick="toggleKgDetail(this)">
+        <span class="kg-expand-badge"><span class="badge-arrow">▶</span> 点击展开</span>
+        <span class="kg-icon">⛰️</span><strong>西北：新疆</strong>
+        <p>平定叛乱、1762设伊犁将军、土尔扈特回归</p>
+        <div class="kg-detail"><p>康熙三次亲征打败噶尔丹，乾隆时最终平定准噶尔部；乾隆时平定回部大、小和卓叛乱。1762年清朝设置伊犁将军，管辖包括巴勒喀什池和葱岭在内的整个新疆地区军政事务，驻军设哨加强管辖。1771年渥巴锡率土尔扈特部冲破俄国控制返回新疆，得到妥善安置，为多民族国家巩固发展谱写光辉篇章。</p></div>
+      </div>
+      <div class="kg-arrow">⬇️</div>
+      <div class="kg-node right c4 pulse" onclick="toggleKgDetail(this)">
+        <span class="kg-expand-badge"><span class="badge-arrow">▶</span> 点击展开</span>
+        <span class="kg-icon">🗺️</span><strong>东北与疆域</strong>
+        <p>雅克萨之战、尼布楚条约、奠定今天疆域</p>
+        <div class="kg-detail"><p>17世纪中期俄军侵入黑龙江流域。1685、1686年康熙帝两次击败雅克萨俄军，1689年中俄平等协商签订第一个边界条约《尼布楚条约》，从法律上明确黑龙江、乌苏里江流域包括库页岛在内都是中国领土。清朝全盛时期疆域西跨葱岭、北接西伯利亚、东临太平洋、南至南海诸岛，幅员辽阔，奠定了我国今天的疆域基础，统一多民族封建国家得到巩固和发展。</p></div>
+      </div>
+    </div>
+    <div class="kg-rules-grid">
+      <div class="kg-rule r1">🔵 东南：台湾府，巩固东南海防</div>
+      <div class="kg-rule r2">🟠 西南：册封与驻藏大臣，金瓶掣签</div>
+      <div class="kg-rule r3">🟢 西北：平叛与伊犁将军，土部回归</div>
+      <div class="kg-rule r4">🔴 东北：雅克萨之战，尼布楚条约</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ page6 结束页 ============ -->
+<div class="page-slide" id="page6">
+  <div class="hero-wrap" style="border-radius:36px; margin:0 -20px 28px;">
+    <div class="hero-unit">第三单元 · 明清时期（至鸦片战争前）：统一多民族封建国家的巩固与发展</div>
+    <h1 style="font-size:22pt;">第18课 · 清朝的边疆治理</h1>
+    <div class="hero-sub" style="margin-top:14px;">✅ 本课学习完成</div>
+  </div>
+  <section class="recap-section">
+    <h2 class="recap-title">📋 核心要点回顾</h2>
+    <div class="recap-grid">
+      <div class="recap-card">
+        <div class="recap-card-num">一</div>
+        <h3>东南与西南</h3>
+        <ul>
+          <li>1662<strong>郑成功</strong>收复台湾</li>
+          <li>1684设<strong>台湾府</strong>隶福建</li>
+          <li>册封达赖班禅、<strong>驻藏大臣</strong></li>
+        </ul>
+      </div>
+      <div class="recap-card">
+        <div class="recap-card-num">二</div>
+        <h3>西北边疆</h3>
+        <ul>
+          <li>平定噶尔丹、<strong>大小和卓</strong></li>
+          <li>1762设<strong>伊犁将军</strong></li>
+          <li>1771<strong>土尔扈特</strong>部回归</li>
+        </ul>
+      </div>
+      <div class="recap-card">
+        <div class="recap-card-num">三</div>
+        <h3>东北与疆域</h3>
+        <ul>
+          <li>康熙两次<strong>雅克萨之战</strong></li>
+          <li>1689<strong>《尼布楚条约》</strong></li>
+          <li>奠定我国<strong>今天疆域</strong>基础</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <div class="bottom-nav">
+    <div><a href="七下-U3-第17课_明朝的灭亡和清朝的建立.html">← 上一课：第17课 明朝的灭亡和清朝的建立</a></div>
+    <div><a href="七下导航页.html">🏠 返回导航页</a></div>
+    <div><a href="七下-U3-第19课_清朝君主专制的强化.html">下一课：第19课 清朝君主专制的强化 →</a></div>
+  </div>
+  <footer>
+    <p>统编版初中历史 · 七年级下册 · 第三单元</p>
+    <p>基于教材内容整理 · 仅供教学参考使用</p>
+  </footer>
+</div>
+
+<!-- ============ 底部翻页导航 ============ -->
+<div class="pg-nav">
+  <button onclick="prevPage()" id="pgPrev">◀ 上一页</button>
+  <div class="pg-dots" id="pgDots">
+    <span class="pg-dot active" onclick="goPage(0)"></span>
+    <span class="pg-dot" onclick="goPage(1)"></span>
+    <span class="pg-dot" onclick="goPage(2)"></span>
+    <span class="pg-dot" onclick="goPage(3)"></span>
+    <span class="pg-dot" onclick="goPage(4)"></span>
+    <span class="pg-dot" onclick="goPage(5)"></span>
+    <span class="pg-dot" onclick="goPage(6)"></span>
+  </div>
+  <span class="pg-counter" id="pgCounter">1/7</span>
+  <button onclick="nextPage()" id="pgNext">下一页 ▶</button>
+</div>
+
+<script>
+/* ===== 6.1 分页导航 ===== */
+var totalPages = 7;
+var currentPage = 0;
+var pgDots = document.querySelectorAll('.pg-dot');
+var pgCounter = document.getElementById('pgCounter');
+var pgPrev = document.getElementById('pgPrev');
+var pgNext = document.getElementById('pgNext');
+
+function goPage(n) {
+  if (n < 0 || n >= totalPages) return;
+  document.getElementById('page' + currentPage).classList.remove('active');
+  pgDots[currentPage].classList.remove('active');
+  currentPage = n;
+  document.getElementById('page' + currentPage).classList.add('active');
+  pgDots[currentPage].classList.add('active');
+  pgCounter.textContent = (currentPage + 1) + '/' + totalPages;
+  pgPrev.disabled = (currentPage === 0);
+  pgNext.disabled = (currentPage === totalPages - 1);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function nextPage() { if (currentPage < totalPages - 1) goPage(currentPage + 1); }
+function prevPage() { if (currentPage > 0) goPage(currentPage - 1); }
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); nextPage(); }
+  else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); prevPage(); }
+  else if (e.key === 'Home') { e.preventDefault(); goPage(0); }
+  else if (e.key === 'End') { e.preventDefault(); goPage(totalPages - 1); }
+});
+pgPrev.disabled = true;
+
+/* ===== 6.2 闯关进度追踪 ===== */
+var stageDone = { sort:false, fill:false, match:false, map:false, flips:false };
+function updateStageProgress() {
+  var stages = ['sort','fill','match','map','flips'];
+  var done = 0;
+  stages.forEach(function(s) { if (stageDone[s]) done++; });
+  var pct = Math.round(done / 5 * 100);
+  var bar = document.getElementById('stageProgressBar');
+  var lbl = document.getElementById('stageProgressLabel');
+  if (bar) bar.style.width = pct + '%';
+  if (lbl) {
+    if (done >= 5) lbl.textContent = '🏆 全部闯关完成！';
+    else lbl.textContent = done + '/5 关完成';
+  }
+}
+
+/* ===== 6.3 学习目标标记 ===== */
+var targetsDone = 0;
+function toggleTarget(el) {
+  el.classList.toggle('done');
+  targetsDone = document.querySelectorAll('.target-item.done').length;
+  if (targetsDone >= 4) document.getElementById('targetsDone').classList.add('show');
+  else document.getElementById('targetsDone').classList.remove('show');
+}
+
+/* ===== 6.4 标签页与手风琴 ===== */
+function switchTabV2(tabId) {
+  document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
+  document.querySelectorAll('.tab-panel').forEach(function(p) { p.classList.remove('active'); });
+  document.getElementById(tabId).classList.add('active');
+  var btns = document.querySelectorAll('.tab-btn');
+  for (var i = 0; i < btns.length; i++) {
+    if (btns[i].getAttribute('onclick').indexOf(tabId) >= 0) { btns[i].classList.add('active'); break; }
+  }
+}
+function toggleAccGrp(id) { var grp = document.getElementById(id); if (grp) grp.classList.toggle('open'); }
+function markMastered(grpId, btn) { btn.classList.add('done'); btn.textContent = '✅ 已掌握'; }
+
+/* ===== 6.5 答案显隐 + 选择题计分 ===== */
+function toggleAnswer(id) {
+  var el = document.getElementById(id);
+  if (el) {
+    el.classList.toggle('show');
+    var btn = el.previousElementSibling;
+    while (btn && btn.tagName !== 'BUTTON') { btn = btn.previousElementSibling; }
+    if (btn && btn.classList.contains('ans-btn')) {
+      btn.textContent = el.classList.contains('show') ? '隐藏答案' : (btn.getAttribute('data-orig') || '显示答案');
+    }
+  }
+}
+var correctAnswers = { q1:'A', q2:'B', q3:'A', q4:'B', q5:'A' };
+var mcDone = {};
+var matDone = {};
+var score = 0;
+function updateScore() { document.getElementById('scoreVal').textContent = score; }
+function optClick(el, opt, qid) {
+  if (mcDone[qid]) return;
+  var correct = correctAnswers[qid];
+  var opts = el.parentElement.querySelectorAll('label');
+  opts.forEach(function(o) {
+    o.classList.add('disabled');
+    var oText = o.textContent.trim().charAt(0);
+    if (oText === correct) { o.classList.add('correct'); }
+    else if (o === el) { o.classList.add('wrong'); }
+  });
+  mcDone[qid] = true;
+  if (opt === correct) score++;
+  updateScore();
+}
+function trackMatQ(id) {
+  if (matDone[id]) return;
+  matDone[id] = true; score++; updateScore();
+}
+function resetQuiz() {
+  mcDone = {}; matDone = {}; score = 0; updateScore();
+  document.querySelectorAll('.exercise').forEach(function(ex) {
+    ex.querySelectorAll('label').forEach(function(l) { l.classList.remove('disabled','correct','wrong'); });
+    ex.querySelectorAll('.a').forEach(function(a) { a.classList.remove('show'); });
+  });
+}
+
+/* ===== 6.6 栏目筛选 ===== */
+function filterCol(cat, chip) {
+  document.querySelectorAll('.filter-chip').forEach(function(c) { c.classList.remove('active'); });
+  chip.classList.add('active');
+  document.querySelectorAll('.col-box').forEach(function(box) {
+    if (cat === 'all' || box.getAttribute('data-cat') === cat) { box.classList.remove('filtered-out'); }
+    else { box.classList.add('filtered-out'); }
+  });
+}
+function toggleColBox(header) { header.parentElement.classList.toggle('open'); }
+
+/* ===== 6.7 拖拽排序（IIFE） ===== */
+(function initDragSort() {
+  var items = document.querySelectorAll('#sortPool1 .sort-item');
+  var slots = document.querySelectorAll('#page1 .sort-slot');
+  items.forEach(function(item) {
+    item.addEventListener('dragstart', function(e) {
+      e.dataTransfer.setData('text/plain', item.getAttribute('data-sortkey'));
+      item.classList.add('dragging');
+    });
+    item.addEventListener('dragend', function() { item.classList.remove('dragging'); });
+  });
+  slots.forEach(function(slot) {
+    slot.addEventListener('dragover', function(e) { e.preventDefault(); slot.classList.add('drag-over'); });
+    slot.addEventListener('dragleave', function() { slot.classList.remove('drag-over'); });
+    slot.addEventListener('drop', function(e) {
+      e.preventDefault(); slot.classList.remove('drag-over');
+      var key = e.dataTransfer.getData('text/plain');
+      if (slot.querySelector('.sort-item')) {
+        var old = slot.querySelector('.sort-item');
+        old.classList.remove('placed');
+        document.getElementById('sortPool1').appendChild(old);
+      }
+      var item = document.getElementById('item_' + key);
+      if (item) { slot.appendChild(item); item.classList.add('placed'); slot.classList.add('filled'); }
+    });
+    slot.addEventListener('click', function() {
+      var item = this.querySelector('.sort-item');
+      if (item && !item.classList.contains('dragging')) {
+        item.classList.remove('placed');
+        this.classList.remove('filled');
+        document.getElementById('sortPool1').appendChild(item);
+      }
+    });
+  });
+  var pool = document.getElementById('sortPool1');
+  pool.addEventListener('dragover', function(e) { e.preventDefault(); });
+  pool.addEventListener('drop', function(e) {
+    e.preventDefault();
+    var key = e.dataTransfer.getData('text/plain');
+    var item = document.getElementById('item_' + key);
+    if (item && item.classList.contains('placed')) {
+      item.classList.remove('placed');
+      var parentSlot = item.parentElement;
+      if (parentSlot.classList.contains('sort-slot')) { parentSlot.classList.remove('filled'); }
+      pool.appendChild(item);
+    }
+  });
+})();
+function checkSort() {
+  var correctOrder = ['k1662','k1684','k1689','k1727','k1762','k1793'];
+  var slots = document.querySelectorAll('#page1 .sort-slot');
+  var result = document.getElementById('sortResult');
+  var allFilled = true;
+  var allCorrect = true;
+  slots.forEach(function(slot, i) {
+    var item = slot.querySelector('.sort-item');
+    if (!item) { allFilled = false; allCorrect = false; return; }
+    if (item.getAttribute('data-sortkey') === correctOrder[i]) {
+      slot.classList.add('correct'); slot.classList.remove('wrong');
+    } else {
+      slot.classList.add('wrong'); slot.classList.remove('correct');
+      allCorrect = false;
+    }
+  });
+  if (!allFilled) {
+    result.textContent = '❌ 请先将所有卡片拖入槽位';
+    result.className = 'sort-result show fail';
+    return;
+  }
+  if (allCorrect) {
+    result.textContent = '✅ 完全正确！';
+    result.className = 'sort-result show pass';
+    stageDone.sort = true;
+    updateStageProgress();
+    document.getElementById('stageSortDone').classList.add('show');
+  } else {
+    result.textContent = '❌ 顺序不对，请重试';
+    result.className = 'sort-result show fail';
+  }
+}
+
+/* ===== 6.8 填空填词 ===== */
+function checkFillBlanks() {
+  var inputs = document.querySelectorAll('#fillBlanks .fill-input');
+  var allCorrect = true;
+  inputs.forEach(function(inp) {
+    var answer = inp.getAttribute('data-answer');
+    var val = inp.value.trim();
+    if (val === answer) { inp.classList.add('correct'); inp.classList.remove('wrong'); }
+    else { inp.classList.add('wrong'); inp.classList.remove('correct'); allCorrect = false; }
+  });
+  var result = document.getElementById('fillResult');
+  if (allCorrect) {
+    result.textContent = '✅ 完全正确！';
+    result.className = 'sort-result show pass';
+    stageDone.fill = true;
+    updateStageProgress();
+    document.getElementById('stageFillDone').classList.add('show');
+  } else {
+    result.textContent = '❌ 有错误，请检查';
+    result.className = 'sort-result show fail';
+  }
+}
+
+/* ===== 6.9 连线匹配（左 selectMatch，右 pairMatch） ===== */
+var selectedLeft = null;
+var matchedPairs = [];
+function selectMatch(el) {
+  if (el.classList.contains('matched')) return;
+  document.querySelectorAll('.match-left.selected').forEach(function(e) { e.classList.remove('selected'); });
+  el.classList.add('selected');
+  selectedLeft = el;
+}
+function pairMatch(el) {
+  if (!selectedLeft) return;
+  if (el.classList.contains('matched')) return;
+  var leftCat = selectedLeft.getAttribute('data-match');
+  var rightCat = el.getAttribute('data-match');
+  if (leftCat === rightCat) {
+    selectedLeft.classList.add('matched');
+    selectedLeft.classList.remove('selected');
+    el.classList.add('matched');
+    matchedPairs.push(leftCat);
+    selectedLeft = null;
+    if (matchedPairs.length >= 5) {
+      document.getElementById('matchResult').textContent = '✅ 全部配对正确！';
+      document.getElementById('matchResult').className = 'sort-result show pass';
+      stageDone.match = true;
+      updateStageProgress();
+      document.getElementById('stageMatchDone').classList.add('show');
+    }
+  } else {
+    document.getElementById('matchResult').textContent = '❌ 配对不正确，请重试';
+    document.getElementById('matchResult').className = 'sort-result show fail';
+  }
+}
+
+/* ===== 6.10 地图标注（IIFE） ===== */
+(function initMapMarkers() {
+  var markers = document.querySelectorAll('#mapContainer .map-marker');
+  var found = {};
+  markers.forEach(function(m) {
+    m.addEventListener('click', function() {
+      var pt = m.getAttribute('data-point');
+      if (found[pt]) return;
+      m.setAttribute('fill', 'rgba(39,174,96,0.8)');
+      m.setAttribute('stroke', '#27ae60');
+      found[pt] = true;
+      var checkItems = document.querySelectorAll('#mapChecklist .map-check-item');
+      checkItems.forEach(function(ci) {
+        if (ci.getAttribute('data-point') === pt) ci.classList.add('done');
+      });
+      var allFound = document.querySelectorAll('#mapChecklist .map-check-item.done').length;
+      var total = document.querySelectorAll('#mapChecklist .map-check-item').length;
+      if (allFound >= total) {
+        stageDone.map = true;
+        updateStageProgress();
+        document.getElementById('stageMapDone').classList.add('show');
+      }
+    });
+    m.style.cursor = 'pointer';
+  });
+})();
+
+/* ===== 6.11 翻转卡 ===== */
+function flipCard(el) {
+  el.classList.toggle('flipped');
+  var total = document.querySelectorAll('.flash-card').length;
+  var flipped = document.querySelectorAll('.flash-card.flipped').length;
+  if (total > 0 && flipped >= total) {
+    stageDone.flips = true;
+    updateStageProgress();
+    var doneEl = document.getElementById('stageFlipsDone');
+    if (doneEl) doneEl.classList.add('show');
+  }
+}
+
+/* ===== 6.12 知识结构图展开 ===== */
+function toggleKgDetail(node) {
+  node.classList.toggle('expanded');
+  var badge = node.querySelector('.kg-expand-badge');
+  if (badge) {
+    var arrow = badge.querySelector('.badge-arrow');
+    if (node.classList.contains('expanded')) {
+      if (arrow) arrow.textContent = '▼';
+      badge.childNodes[badge.childNodes.length-1].textContent = ' 收起详情';
+    } else {
+      if (arrow) arrow.textContent = '▶';
+      badge.childNodes[badge.childNodes.length-1].textContent = ' 点击展开';
+    }
+  }
+}
+
+/* ===== 6.13 deep-card 折叠 IIFE（v2.1.1 修复版） ===== */
+(function(){
+  var cards = document.querySelectorAll('.deep-card');
+  cards.forEach(function(card){
+    var hd = card.querySelector('.deep-card-hd');
+    var bd = card.querySelector('.deep-card-bd');
+    if (hd && bd) {
+      hd.removeAttribute('onclick');
+      hd.addEventListener('click', function(e) {
+        e.stopPropagation();
+        bd.classList.toggle('show');
+        hd.classList.toggle('active');
+      });
+    }
+  });
+})();
+</script>
+</body>
+</html>

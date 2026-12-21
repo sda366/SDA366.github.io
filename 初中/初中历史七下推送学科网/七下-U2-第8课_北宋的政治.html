@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>七下 第8课 北宋的政治</title>
+<style>
+/* ========== CSS 变量（11个，v2.1.1 强制） ========== */
+:root {
+  --primary: #7c6cf0;
+  --primary-dark: #3d2b8c;
+  --primary-light: #b3a8ff;
+  --bg: #f5f3ff;
+  --bg-card: #faf8ff;
+  --border: #dcd4f5;
+  --green: #27ae60;
+  --red: #e74c3c;
+  --orange: #f39c12;
+  --blue: #3498db;
+  --purple: #8e44ad;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: "SimHei","Microsoft YaHei","PingFang SC",sans-serif;
+  font-size: 14pt;
+  background: var(--bg);
+  color: #333;
+  line-height: 1.75;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 20px 80px;
+  overflow-x: hidden;
+}
+
+/* ========== 分页幻灯片系统 ========== */
+.page-slide { display: none; min-height: calc(100vh - 80px); padding-top: 10px; animation: slideIn 0.35s ease; }
+.page-slide.active { display: block; }
+@keyframes slideIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+.slide-header { text-align: center; padding: 14px 0 10px; margin-bottom: 16px; border-bottom: 2px solid var(--border); }
+.slide-header .module-num { font-size: 12pt; color: var(--primary); font-weight: 700; letter-spacing: 2px; }
+.slide-header .module-title { font-size: 18pt; color: var(--primary-dark); font-weight: 700; margin-top: 4px; }
+
+/* ========== 底部翻页导航 ========== */
+.pg-nav {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 9999;
+  background: #fff; box-shadow: 0 -2px 16px rgba(124,108,240,0.12);
+  display: flex; align-items: center; justify-content: center; gap: 14px;
+  padding: 8px 16px; height: 52px;
+}
+.pg-nav button {
+  background: var(--primary); color: #fff; border: none; border-radius: 18px;
+  padding: 6px 16px; font-size: 13pt; cursor: pointer; transition: all 0.2s; white-space: nowrap;
+}
+.pg-nav button:hover { background: #5a4ac7; transform: scale(1.05); }
+.pg-nav button:disabled { background: #ccc; cursor: not-allowed; transform: none; }
+.pg-nav .pg-dots { display: flex; gap: 8px; align-items: center; }
+.pg-nav .pg-dot { width: 12px; height: 12px; border-radius: 50%; background: #dcd4f5; cursor: pointer; transition: all 0.25s; }
+.pg-nav .pg-dot.active { background: var(--primary); transform: scale(1.3); }
+.pg-nav .pg-dot:hover:not(.active) { background: var(--primary-light); }
+.pg-nav .pg-counter { font-size: 13pt; font-weight: 700; color: var(--primary-dark); min-width: 40px; text-align: center; }
+
+/* ========== 封面页 ========== */
+.hero-wrap { background: linear-gradient(135deg,#3d2b8c,#5a4ac7,#7c6cf0); padding: 36px 20px 30px; text-align: center; color: #fff; border-radius: 0 0 36px 36px; box-shadow: 0 6px 30px rgba(61,43,140,0.20); margin: 0 -20px 28px; }
+.hero-wrap .hero-unit { font-size: 13pt; opacity: 0.82; letter-spacing: 2px; font-weight: 300; margin-bottom: 10px; }
+.hero-wrap h1 { font-size: 26pt; margin: 10px 0 8px; font-weight: 700; letter-spacing: 3px; color: #fff; }
+.hero-wrap .hero-sub { font-size: 14pt; opacity: 0.85; letter-spacing: 2px; font-weight: 300; }
+.learn-target { background: linear-gradient(135deg, #f0edff, #e0daff); border-radius: 12px; padding: 20px 24px; margin-bottom: 24px; border: 1px solid var(--border); }
+.learn-target h3 { color: var(--primary-dark); font-size: 16pt; margin-bottom: 12px; }
+.learn-target .target-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; }
+.learn-target .target-item { font-size: 13.5pt; padding: 6px 8px; border-bottom: 1px dashed var(--border); cursor: pointer; transition: all 0.2s; border-radius: 6px; }
+.learn-target .target-item:hover { background: rgba(124,108,240,0.08); }
+.learn-target .target-item.done { opacity: 0.45; text-decoration: line-through; color: #999; background: rgba(39,174,96,0.06); }
+.start-btn { display: block; margin: 20px auto 10px; background: linear-gradient(135deg, #7c6cf0, #5a4ac7); color: #fff; border: none; border-radius: 24px; padding: 12px 36px; font-size: 16pt; font-weight: 700; cursor: pointer; transition: all 0.25s; box-shadow: 0 4px 14px rgba(124,108,240,0.30); }
+.start-btn:hover { transform: scale(1.05); box-shadow: 0 6px 20px rgba(124,108,240,0.40); }
+
+/* ========== 标签页 ========== */
+.tab-bar { display: flex; gap: 0; margin-bottom: 0; border-radius: 12px 12px 0 0; overflow: hidden; }
+.tab-btn { flex: 1; padding: 14px 8px; font-size: 14pt; font-weight: 700; border: none; cursor: pointer; text-align: center; transition: all 0.25s; background: #e8e0ff; color: #5a4ac7; letter-spacing: 1px; }
+.tab-btn.active { background: linear-gradient(135deg, #7c6cf0, #5a4ac7); color: #fff; }
+.tab-btn:hover:not(.active) { background: #d5cef0; }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* ========== 闯关进度条 ========== */
+.stage-progress-wrap { background: #e8e0ff; border-radius: 10px; padding: 10px 14px; margin-bottom: 16px; }
+.stage-progress-bar-bg { background: #fff; border-radius: 6px; height: 8px; overflow: hidden; margin: 6px 0; }
+.stage-progress-bar-fill { background: linear-gradient(90deg,#7c6cf0,#5a4ac7); height: 100%; border-radius: 6px; transition: width 0.5s ease; width: 0%; }
+.stage-progress-text { display: flex; justify-content: space-between; font-size: 11pt; color: #888; }
+.stage-progress-text strong { color: var(--primary-dark); }
+.challenge-title { text-align: center; font-size: 14pt; font-weight: 700; color: var(--primary-dark); margin: 10px 0; padding: 8px; background: #f0edff; border-radius: 10px; }
+
+/* ========== 知识卡片组件 ========== */
+.timeline-bar { background: #f0edff; border-radius: 8px; padding: 8px 16px; font-size: 12pt; color: #5a4ac7; text-align: center; margin-bottom: 12px; letter-spacing: 1px; }
+.kp-card { background: var(--bg-card); border-left: 4px solid var(--primary); border-radius: 0 10px 10px 0; padding: 18px 22px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(124,108,240,0.08); }
+.kp-card h3 { color: var(--primary-dark); font-size: 16pt; margin-bottom: 10px; }
+.kp-card ul { padding-left: 22px; } .kp-card li { margin: 6px 0; font-size: 14pt; }
+.link-bar { border: 2px dashed #d5cef0; border-radius: 10px; padding: 12px 16px; margin-top: 14px; background: #faf8ff; font-size: 13pt; color: #5a4ac7; }
+.kwd { background: #ffeb3b; padding: 1px 4px; border-radius: 3px; }
+.tag-zhongkao { background: #f39c12; color: #fff; border-radius: 12px; padding: 2px 10px; font-size: 11pt; display: inline-block; margin-right: 4px; }
+.tag-value { background: #e74c3c; color: #fff; border-radius: 12px; padding: 2px 10px; font-size: 11pt; display: inline-block; margin-right: 4px; }
+.tag-soc { background: #3498db; color: #fff; border-radius: 12px; padding: 2px 10px; font-size: 11pt; display: inline-block; margin-right: 4px; }
+
+/* ========== 手风琴 + deep-card ========== */
+.acc-group { margin-bottom: 16px; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+.acc-group-hd { display: flex; justify-content: space-between; align-items: center; padding: 16px 22px; cursor: pointer; user-select: none; transition: all 0.25s; }
+.acc-group-hd.pt1 { background: linear-gradient(135deg, #3498db, #5dade2); }
+.acc-group-hd.pt2 { background: linear-gradient(135deg, #e67e22, #f0ad4e); }
+.acc-group-hd.pt3 { background: linear-gradient(135deg, #8e44ad, #a569bd); }
+.acc-group-hd h3 { color: #fff; font-size: 15pt; margin: 0; }
+.acc-group-hd .acc-arrow { color: #fff; font-size: 18pt; transition: transform 0.3s; }
+.acc-group.open .acc-arrow { transform: rotate(180deg); }
+.acc-group-bd { display: none; background: #fff; border: 1px solid #eee; border-top: none; }
+.acc-group.open .acc-group-bd { display: block; }
+.acc-mastered { display: flex; justify-content: flex-end; padding: 10px 22px; background: #faf8ff; border-top: 1px solid #eee; }
+.acc-mastered button { background: var(--green); color: #fff; border: none; border-radius: 16px; padding: 6px 16px; font-size: 12pt; cursor: pointer; transition: all 0.2s; }
+.acc-mastered button:hover { transform: scale(1.05); }
+.acc-mastered button.done { background: #ccc; pointer-events: none; }
+.deep-card { margin: 10px 18px 10px; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
+.deep-card-hd { background: linear-gradient(135deg, #e67e22, #f0ad4e); color: #fff; padding: 10px 16px; font-size: 13.5pt; font-weight: 700; cursor: pointer; user-select: none; }
+.deep-card-bd { display: none; background: #fff; padding: 14px 18px; border: 1px solid #eee; border-top: none; font-size: 13pt; }
+.deep-card-bd.show { display: block; }
+.diff-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13pt; }
+.diff-table th { background: linear-gradient(135deg, #7c6cf0, #5a4ac7); color: #fff; padding: 10px 12px; text-align: center; }
+.diff-table td { padding: 8px 12px; border: 1px solid var(--border); text-align: center; }
+.diff-table tr:nth-child(even) { background: #faf8ff; }
+
+/* ========== Page3 栏目筛选系统 ========== */
+.filter-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+.filter-chip { padding: 6px 14px; border: 2px solid var(--border); border-radius: 20px; background: #fff; font-size: 12pt; cursor: pointer; transition: all 0.2s; font-weight: 600; color: #5a4ac7; }
+.filter-chip:hover { border-color: var(--primary); background: #f0edff; }
+.filter-chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.col-box { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 18px; box-shadow: 0 2px 8px rgba(124,108,240,0.06); transition: all 0.3s; }
+.col-box.filtered-out { display: none; }
+.col-header { background: linear-gradient(135deg, #7c6cf0, #5a4ac7); color: #fff; padding: 10px 20px; font-size: 15pt; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+.col-header .col-toggle { font-size: 16pt; transition: transform 0.3s; }
+.col-box.open .col-toggle { transform: rotate(180deg); }
+.col-body { display: none; padding: 16px 20px; background: #fff; font-size: 13.5pt; }
+.col-box.open .col-body { display: block; }
+
+/* ========== Page4 课堂训练 ========== */
+.score-banner { background: linear-gradient(135deg, #f0edff, #e0daff); border-radius: 12px; padding: 14px 20px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; border: 1px solid var(--border); }
+.score-number { font-size: 22pt; font-weight: 700; color: var(--primary-dark); }
+.score-reset { background: transparent; border: 2px solid var(--primary); color: var(--primary); border-radius: 16px; padding: 4px 14px; font-size: 12pt; cursor: pointer; transition: all 0.2s; }
+.score-reset:hover { background: var(--primary); color: #fff; }
+.exercise { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px; margin-bottom: 18px; }
+.q-text { font-size: 14pt; margin: 10px 0 6px; }
+.options label { display: block; padding: 8px 14px; margin: 4px 0; border: 1px solid var(--border); border-radius: 8px; cursor: pointer; font-size: 14pt; transition: all 0.2s; background: #faf8ff; }
+.options label:hover { background: #f0edff; border-color: var(--primary); }
+.options label.disabled { pointer-events: none; }
+.options label.correct { background: #d4efdf; border-color: var(--green); color: var(--green); font-weight: 700; }
+.options label.wrong { background: #fadbd8; border-color: var(--red); color: var(--red); }
+.source-material { border-left: 4px solid var(--primary); padding: 8px 14px; margin: 8px 0; background: #faf8ff; font-size: 13pt; }
+.source-ref { text-align: right; color: #888; font-size: 10pt; margin-bottom: 8px; }
+
+/* ========== 答案区（通用） ========== */
+.a { display: none; background: #f0edff; border: 1px solid #d5cef0; border-radius: 8px; padding: 12px 16px; margin: 10px 0; font-size: 14pt; }
+.a.show { display: block; }
+.ans-btn { background: var(--primary); color: #fff; border: none; border-radius: 20px; padding: 6px 18px; font-size: 12pt; cursor: pointer; margin: 6px 0; transition: all 0.2s; }
+.ans-btn:hover { transform: scale(1.05); background: #5a4ac7; }
+
+/* ========== Page5 知识结构图 ========== */
+.kg-wrap-simple { background: #fff; border-radius: 14px; padding: 24px; max-width: 700px; margin: 0 auto; box-shadow: 0 2px 12px rgba(124,108,240,0.08); }
+.kg-title { text-align: center; font-size: 17pt; font-weight: 700; color: var(--primary-dark); margin-bottom: 20px; }
+.kg-chain { display: flex; flex-direction: column; align-items: center; }
+.kg-node { width: 90%; border-radius: 12px; padding: 16px 20px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.06); cursor: pointer; transition: all 0.3s; position: relative; }
+.kg-node:hover { transform: scale(1.03); box-shadow: 0 4px 20px rgba(124,108,240,0.25); }
+.kg-node:active { transform: scale(0.98); }
+.kg-node.left { align-self: flex-start; } .kg-node.right { align-self: flex-end; }
+.kg-node.c1 { background: #e8e0ff; border: 2px solid #7c6cf0; }
+.kg-node.c2 { background: #fff3e0; border: 2px solid #f0ad4e; }
+.kg-node.c3 { background: #e0f2e9; border: 2px solid #27ae60; }
+.kg-node.c4 { background: #fdecea; border: 2px solid #e74c3c; }
+.kg-node strong { display: block; font-size: 14pt; margin: 6px 0; }
+.kg-node p { font-size: 12pt; color: #555; margin: 4px 0; }
+.kg-icon { font-size: 22pt; }
+.kg-arrow { font-size: 20pt; color: var(--primary); margin: 4px 0; }
+@keyframes kgPulse { 0%, 100% { box-shadow: 0 2px 8px rgba(0,0,0,0.06); } 50% { box-shadow: 0 2px 20px rgba(124,108,240,0.18); } }
+.kg-node.pulse { animation: kgPulse 3s ease-in-out infinite; }
+.kg-expand-badge { position: absolute; top: -10px; right: -8px; background: var(--primary); color: #fff; font-size: 11pt; font-weight: 600; padding: 3px 10px 3px 8px; border-radius: 12px; box-shadow: 0 2px 8px rgba(124,108,240,0.35); white-space: nowrap; transition: all 0.3s; z-index: 2; }
+.kg-expand-badge .badge-arrow { display: inline-block; margin-right: 3px; transition: transform 0.3s; }
+.kg-node.expanded .kg-expand-badge { background: #27ae60; box-shadow: 0 2px 8px rgba(39,174,96,0.35); }
+.kg-node.expanded .kg-expand-badge .badge-arrow { transform: rotate(180deg); }
+.kg-detail { max-height: 0; overflow: hidden; font-size: 12pt; color: #666; margin-top: 0; padding-top: 0; border-top: none; transition: all 0.4s ease; }
+.kg-node.expanded .kg-detail { max-height: 300px; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #ddd; }
+.kg-node.expanded { animation: none; }
+.kg-hint-banner { background: linear-gradient(135deg, #e8e0ff, #f3e8ff); border: 1.5px dashed var(--primary); border-radius: 10px; padding: 10px 18px; margin-bottom: 18px; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 13pt; font-weight: 600; color: var(--primary-dark); }
+.kg-hint-banner .hint-click { display: inline-block; background: var(--primary); color: #fff; padding: 2px 10px; border-radius: 10px; font-size: 12pt; margin: 0 4px; }
+.kg-rules-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+.kg-rule { padding: 10px 14px; border-radius: 10px; font-size: 12.5pt; text-align: center; font-weight: 600; }
+.kg-rule.r1 { background: #e8e0ff; color: #5a4ac7; }
+.kg-rule.r2 { background: #fff3e0; color: #e67e22; }
+.kg-rule.r3 { background: #e0f2e9; color: #27ae60; }
+.kg-rule.r4 { background: #fdecea; color: #e74c3c; }
+
+/* ========== 五关交互组件 ========== */
+/* ① 拖拽排序 */
+.sort-pool { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; justify-content: center; }
+.sort-item { padding: 8px 16px; background: #fff; border: 2px solid var(--primary); border-radius: 10px; cursor: grab; font-weight: 700; font-size: 13pt; color: #5a4ac7; user-select: none; transition: all 0.2s; }
+.sort-item:active { cursor: grabbing; }
+.sort-item.dragging { opacity: 0.35; }
+.sort-item.placed { background: #e0daff; cursor: default; pointer-events: none; opacity: 0.6; }
+.sort-slots { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; justify-content: center; }
+.sort-slot { min-width: 90px; min-height: 46px; border: 2px dashed #dcd4f5; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 12pt; transition: all 0.2s; background: #faf8ff; position: relative; }
+.sort-slot.filled { border-style: solid; background: #f0edff; }
+.sort-slot.correct { border-color: var(--green); background: #d4efdf; }
+.sort-slot.wrong { border-color: var(--red); background: #fadbd8; }
+.sort-slot .slot-label { position: absolute; top: -20px; font-size: 10pt; color: #999; white-space: nowrap; }
+.sort-check-btn { display: block; margin: 10px auto; }
+.sort-result { display: none; text-align: center; padding: 8px; border-radius: 8px; margin-top: 8px; font-weight: 700; font-size: 13pt; }
+.sort-result.show { display: block; }
+.sort-result.pass { background: #d4efdf; color: var(--green); border: 1px solid var(--green); }
+.sort-result.fail { background: #fadbd8; color: var(--red); border: 1px solid var(--red); }
+/* ② 填空填词 */
+.fill-blank-wrap { margin: 14px 0; }
+.fill-blank-row { display: flex; align-items: center; margin: 8px 0; font-size: 13pt; flex-wrap: wrap; gap: 6px; }
+.fill-input { width: 110px; padding: 8px 12px; border: 2px solid #dcd4f5; border-radius: 8px; font-size: 13pt; text-align: center; transition: all 0.2s; background: #faf8ff; }
+.fill-input:focus { border-color: var(--primary); outline: none; box-shadow: 0 0 0 3px rgba(124,108,240,0.15); }
+.fill-input.correct { border-color: var(--green); background: #d4efdf; color: var(--green); font-weight: 700; }
+.fill-input.wrong { border-color: var(--red); background: #fadbd8; color: var(--red); }
+/* ③ 连线匹配 */
+.match-area { background: #faf8ff; border-radius: 12px; padding: 16px; margin: 12px 0; border: 1px solid var(--border); }
+.match-cols { display: flex; gap: 30px; justify-content: center; flex-wrap: wrap; }
+.match-col { display: flex; flex-direction: column; gap: 8px; min-width: 110px; }
+.match-col-label { text-align: center; font-weight: 700; font-size: 12pt; color: var(--primary-dark); margin-bottom: 4px; }
+.match-item { padding: 10px 14px; border-radius: 10px; font-size: 12pt; cursor: pointer; transition: all 0.2s; border: 2px solid #dcd4f5; background: #fff; text-align: center; }
+.match-item.selected { border-color: var(--primary); background: #f0edff; box-shadow: 0 0 0 3px rgba(124,108,240,0.2); }
+.match-item.matched { border-color: var(--green); background: #d4efdf; color: var(--green); cursor: default; opacity: 0.75; }
+/* ④ SVG 地图标注 */
+.map-zone { position: relative; width: 100%; max-width: 520px; margin: 14px auto; background: #faf8ff; border: 2px solid var(--border); border-radius: 14px; padding: 16px; text-align: center; }
+.map-instruction { font-size: 11pt; color: #888; margin-bottom: 8px; }
+.map-marker { cursor: pointer; transition: all 0.2s; }
+.map-marker:hover { filter: brightness(0.9); }
+.map-checklist { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 10px; }
+.map-check-item { font-size: 11pt; padding: 4px 10px; border-radius: 8px; background: #fff; border: 1px solid var(--border); transition: all 0.2s; }
+.map-check-item.done { background: #d4efdf; border-color: var(--green); color: var(--green); }
+/* ⑤ 翻转卡 */
+.flash-section { margin: 18px 0; }
+.flash-section-title { text-align: center; font-size: 13pt; color: var(--primary-dark); margin-bottom: 10px; font-weight: 700; }
+.flash-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; }
+.flash-card { perspective: 700px; height: 140px; cursor: pointer; }
+.flash-inner { position: relative; width: 100%; height: 100%; transition: transform 0.5s; transform-style: preserve-3d; }
+.flash-card.flipped .flash-inner { transform: rotateY(180deg); }
+.flash-front, .flash-back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 12px; display: flex; align-items: center; justify-content: center; padding: 10px; font-size: 11pt; text-align: center; }
+.flash-front { background: linear-gradient(135deg,#7c6cf0,#5a4ac7); color: #fff; font-weight: 700; }
+.flash-back { background: #fff; color: #333; transform: rotateY(180deg); border: 2px solid var(--primary); font-size: 10.5pt; line-height: 1.5; }
+/* 关卡通过动画 */
+.stage-done { display: none; background: linear-gradient(135deg,#d4efdf,#a9dfbf); border: 2px solid var(--green); border-radius: 14px; padding: 14px 18px; margin: 12px 0; text-align: center; font-size: 14pt; font-weight: 700; color: var(--green); animation: fadeInUp 0.4s ease; }
+.stage-done.show { display: block; }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ========== 结束页 ========== */
+.recap-section { margin-bottom: 24px; }
+.recap-title { text-align: center; font-size: 17pt; font-weight: 700; color: var(--primary-dark); margin-bottom: 16px; }
+.recap-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.recap-card { background: #fff; border-radius: 14px; padding: 20px 16px 14px; border: 1px solid var(--border); box-shadow: 0 3px 12px rgba(124,108,240,0.08); position: relative; text-align: left; }
+.recap-card-num { position: absolute; top: -12px; left: 16px; width: 28px; height: 28px; border-radius: 50%; background: var(--primary); color: #fff; font-size: 14pt; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.recap-card h3 { font-size: 14pt; font-weight: 700; color: var(--primary-dark); margin: 4px 0 10px; padding-bottom: 8px; border-bottom: 2px solid var(--primary-light); }
+.recap-card ul { list-style: none; padding: 0; }
+.recap-card ul li { font-size: 12.5pt; line-height: 1.7; padding: 4px 0 4px 18px; position: relative; color: #444; }
+.recap-card ul li::before { content: '▸'; position: absolute; left: 0; top: 4px; color: var(--primary); font-size: 10pt; }
+.recap-card ul li strong { color: var(--primary-dark); }
+.bottom-nav { display: flex; justify-content: space-between; align-items: center; background: #fff; padding: 14px 20px; margin: 20px 0; border-radius: 12px; box-shadow: 0 2px 10px rgba(124,108,240,0.08); font-size: 12pt; }
+.bottom-nav a { color: #5a4ac7; text-decoration: none; }
+.bottom-nav .nav-center { font-weight: 700; color: var(--primary-dark); }
+footer { text-align: center; padding: 20px 0 10px; border-top: 2px solid var(--border); margin-top: 24px; font-size: 12pt; color: #999; }
+footer p { margin: 4px 0; }
+
+/* ========== 响应式 ========== */
+@media (max-width: 680px) {
+  .recap-grid { grid-template-columns: 1fr; }
+  .flash-grid { grid-template-columns: 1fr 1fr; }
+  .learn-target .target-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============ page0 封面 ============ -->
+<div class="page-slide active" id="page0">
+  <div class="hero-wrap">
+    <div class="hero-unit">第二单元 · 辽宋夏金元时期：民族关系发展和社会变化</div>
+    <h1>第8课 · 北宋的政治</h1>
+    <div class="hero-sub">统编版初中历史  七年级下册</div>
+  </div>
+  <div class="learn-target" id="learnTargets">
+    <h3>🎯 学习目标（点击标记已了解 → 闯关解锁知识要点）</h3>
+    <div class="target-grid">
+      <div class="target-item" onclick="toggleTarget(this)" data-id="t1">🕐 <strong>时空观念：</strong>知道陈桥兵变、北宋建立、王安石变法的时间与背景</div>
+      <div class="target-item" onclick="toggleTarget(this)" data-id="t2">📜 <strong>史料实证：</strong>依据《鹤林玉露》等材料说明北宋中央集权加强的措施</div>
+      <div class="target-item" onclick="toggleTarget(this)" data-id="t3">🔍 <strong>历史解释：</strong>理解宋太祖强化中央集权的措施、重文轻武政策及王安石变法</div>
+      <div class="target-item" onclick="toggleTarget(this)" data-id="t4">❤️ <strong>家国情怀：</strong>感受范仲淹"先天下之忧而忧"的家国担当与改革精神</div>
+    </div>
+    <div class="stage-done" id="targetsDone">✅ 学习目标已全部了解，可以开始学习！</div>
+  </div>
+  <button class="start-btn" onclick="goPage(1)">📖 开始学习 →</button>
+</div>
+
+<!-- ============ page1 知识要点 + 五关闯关 ============ -->
+<div class="page-slide" id="page1">
+  <div class="slide-header">
+    <div class="module-num">模块一</div>
+    <div class="module-title">知识要点 · 闯关解锁</div>
+  </div>
+  <div class="stage-progress-wrap">
+    <div class="stage-progress-text">
+      <span>🏆 学习进度</span><strong id="stageProgressLabel">0/5 关完成</strong>
+    </div>
+    <div class="stage-progress-bar-bg">
+      <div class="stage-progress-bar-fill" id="stageProgressBar" style="width:0%"></div>
+    </div>
+  </div>
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTabV2('tab1')">一、陈桥兵变与北宋建立</button>
+    <button class="tab-btn" onclick="switchTabV2('tab2')">二、中央集权的加强</button>
+    <button class="tab-btn" onclick="switchTabV2('tab3')">三、王安石变法</button>
+  </div>
+
+  <!-- ===== Tab1：陈桥兵变和北宋的建立 + ①拖拽排序 + 翻转卡 ===== -->
+  <div class="kp-card tab-panel active" id="tab1">
+    <div class="timeline-bar">960年 陈桥兵变、北宋建立　→　979年 灭北汉统一　→　加强中央集权</div>
+    <h3>一、陈桥兵变和北宋的建立</h3>
+    <ul>
+      <li><span class="kwd">陈桥兵变</span>：赵匡胤是后周禁军的统帅，负责守卫京师。960年，朝廷派他北上抵抗辽军。军队行至开封东北的陈桥驿时，谋士和诸将拿出预备好的黄龙袍披到赵匡胤身上，拥护他当上皇帝。这就是历史上著名的<span class="kwd">陈桥兵变</span>（"黄袍加身"）。</li>
+      <li><span class="kwd">北宋建立</span>：兵变后，赵匡胤随即回师夺取后周政权，改国号为<span class="kwd">宋</span>，以开封为东京，作为都城，史称北宋。赵匡胤就是<span class="kwd">宋太祖</span>。</li>
+      <li><span class="kwd">局部统一</span>：北宋建立后，宋太祖依照先南后北的战略方针，陆续消灭南唐等割据政权。<span class="kwd">979年</span>，宋太宗消灭最后一个割据政权北汉，结束了五代十国的分裂局面。</li>
+    </ul>
+    <div class="link-bar">📌 <strong>中考常考：</strong>960年陈桥兵变、赵匡胤（宋太祖）建立北宋，定都东京（开封）；979年宋太宗灭北汉结束五代十国分裂。注意区分"北宋建立"（960）与"局部统一完成"（979）。<span class="tag-zhongkao">中考链接</span></div>
+
+    <!-- ① 拖拽排序 -->
+    <div class="challenge-title">🎮 挑战一：请将北宋政治的重大事件按顺序拖入槽位</div>
+    <div class="sort-pool" id="sortPool1">
+      <span class="sort-item" draggable="true" data-sortkey="k960" id="item_k960">960年 陈桥兵变、北宋建立</span>
+      <span class="sort-item" draggable="true" data-sortkey="k979" id="item_k979">979年 灭北汉结束分裂</span>
+      <span class="sort-item" draggable="true" data-sortkey="kjiu" id="item_kjiu">杯酒释兵权收兵权</span>
+      <span class="sort-item" draggable="true" data-sortkey="kzhongwen" id="item_kzhongwen">实行重文轻武政策</span>
+      <span class="sort-item" draggable="true" data-sortkey="kqingli" id="item_kqingli">科举制发展、文教兴盛</span>
+      <span class="sort-item" draggable="true" data-sortkey="kwangshi" id="item_kwangshi">1069年 王安石变法</span>
+    </div>
+    <div class="sort-slots">
+      <div class="sort-slot" data-slot="0"><span class="slot-label">第1步</span></div>
+      <div class="sort-slot" data-slot="1"><span class="slot-label">第2步</span></div>
+      <div class="sort-slot" data-slot="2"><span class="slot-label">第3步</span></div>
+      <div class="sort-slot" data-slot="3"><span class="slot-label">第4步</span></div>
+      <div class="sort-slot" data-slot="4"><span class="slot-label">第5步</span></div>
+      <div class="sort-slot" data-slot="5"><span class="slot-label">第6步</span></div>
+    </div>
+    <button class="ans-btn sort-check-btn" onclick="checkSort()">✅ 提交排序</button>
+    <div class="sort-result" id="sortResult"></div>
+    <div class="stage-done" id="stageSortDone">🎉 第①关通过！时序逻辑已掌握</div>
+
+    <!-- 翻转卡 -->
+    <div class="flash-section">
+      <div class="flash-section-title">🧠 核心概念翻转卡（点击翻面）</div>
+      <div class="flash-grid">
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">陈桥兵变</div><div class="flash-back">960年赵匡胤北上抗辽，行至陈桥驿时将士把黄龙袍披到他身上拥立为帝，"黄袍加身"。随即夺取后周政权，改国号为宋，定都东京（开封）。</div></div></div>
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">宋太祖赵匡胤</div><div class="flash-back">北宋开国皇帝（927—976）。通过陈桥兵变上台，为巩固统治采取杯酒释兵权、分化相权、控制地方、重文轻武等措施，强化中央集权。</div></div></div>
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">局部统一</div><div class="flash-back">宋太祖按先南后北方针陆续消灭南方割据政权，979年宋太宗灭北汉，结束五代十国分裂局面。但北宋并未统一全国（辽、西夏等并立）。</div></div></div>
+      </div>
+    </div>
+    <div class="stage-done" id="stageFlipsDone">🎉 第⑤关通过！概念翻转卡已全部查看</div>
+  </div>
+
+  <!-- ===== Tab2：中央集权的加强 + ②填空 + 翻转卡 ===== -->
+  <div class="kp-card tab-panel" id="tab2">
+    <div class="timeline-bar">杯酒释兵权　→　分化相权、控制地方　→　重文轻武、科举兴盛</div>
+    <h3>二、中央集权的加强</h3>
+    <ul>
+      <li><span class="kwd">杯酒释兵权</span>：宋太祖采取杯酒释兵权的方法，解除禁军高级将领的兵权。他任用文臣管理军务，使禁军将领有握兵之重而无发兵之权；还经常调换军队将领、定期换防，切断将领与士兵同地方的联系，使兵不识将、将不专兵。</li>
+      <li><span class="kwd">分化相权</span>：宋太祖加强君权，采取分化事权的办法，分割宰相的权力。在宰相之下又设置相当于副宰相的若干人，与宰相共同议政。</li>
+      <li><span class="kwd">控制地方</span>：吸取五代武将控制地方的教训，派<span class="kwd">文臣</span>担任各地州县的长官，并实施三年一换制度。为防止知州权力过大，设置<span class="kwd">通判</span>以分知州的权力。取消节度使收税的权力，消除地方割据的物质基础。</li>
+      <li><span class="kwd">重文轻武</span>：宋朝注重发展文教事业，改革和发展科举制。宋初大幅度增加科举取士名额，提高进士地位。科举制的发展，为读书人进入仕途开辟了道路，使北宋政权基础进一步扩大，在全国范围营造了浓厚的读书风气，促进整个社会文化素养的提高，造就了宋朝科技发达、文化昌盛、人才辈出的文治局面。</li>
+      <li><span class="kwd">积贫积弱</span>：重文轻武政策扭转了五代十国时期尚武轻文的风气，有利于政权稳固和社会安定。但文臣掌兵、军队战斗力削弱，政府机构重叠、官员冗滥、效率低下，增加了朝廷财政支出，导致北宋统治出现危机。</li>
+    </ul>
+    <div class="link-bar">📌 <strong>历史解释：</strong>宋太祖从"兵、权、钱"三方面强化中央集权——收兵权（杯酒释兵权）、分相权、控地方（文臣知州+通判+取消节度使收税权）；重文轻武既造就文治盛世，也埋下积贫积弱隐患。<span class="tag-value">唯物史观</span><span class="tag-soc">历史解释</span></div>
+
+    <!-- ② 填空填词 -->
+    <div class="challenge-title">🎮 挑战二：填写下列关键词（中央集权）</div>
+    <div class="fill-blank-wrap" id="fillBlanks">
+      <div class="fill-blank-row">1. 宋太祖用"<input type="text" class="fill-input" data-answer="杯酒释兵权" placeholder="填史事">"的方法解除了禁军高级将领的兵权。</div>
+      <div class="fill-blank-row">2. 为防止知州权力过大，宋太祖设置 <input type="text" class="fill-input" data-answer="通判" placeholder="填官职"> 以分知州的权力。</div>
+      <div class="fill-blank-row">3. 宋朝派 <input type="text" class="fill-input" data-answer="文臣" placeholder="填身份"> 担任各地州县的长官，并实施三年一换制度。</div>
+      <div class="fill-blank-row">4. 宋初大幅度增加 <input type="text" class="fill-input" data-answer="科举" placeholder="填制度"> 取士名额，提高进士地位。</div>
+      <div class="fill-blank-row">5. 北宋 1069 年，宋神宗任用 <input type="text" class="fill-input" data-answer="王安石" placeholder="填人名"> 主持变法。</div>
+    </div>
+    <button class="ans-btn" onclick="checkFillBlanks()" style="display:block;margin:10px auto;">✅ 提交答案</button>
+    <div class="sort-result" id="fillResult"></div>
+    <div class="stage-done" id="stageFillDone">🎉 第②关通过！关键词已掌握</div>
+
+    <!-- 翻转卡 -->
+    <div class="flash-section">
+      <div class="flash-section-title">🧠 核心概念翻转卡（点击翻面）</div>
+      <div class="flash-grid">
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">杯酒释兵权</div><div class="flash-back">宋太祖用宴饮方式劝禁军高级将领交出兵权，和平解除兵权，防止武将专权，是强化中央集权的重要举措。</div></div></div>
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">通判</div><div class="flash-back">宋朝设置在州一级、用以分知州权力的官职，与知州共同处理政务、互相牵制，加强中央对地方的控制。</div></div></div>
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">重文轻武</div><div class="flash-back">宋朝抑制武将、提升文官地位的政策。扭转尚武轻文风气、造就文治盛世，但也导致军队战斗力削弱、机构冗滥、财政困难（积贫积弱）。</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Tab3：王安石变法 + ③连线 + ④地图 + 翻转卡 ===== -->
+  <div class="kp-card tab-panel" id="tab3">
+    <div class="timeline-bar">北宋中期 社会危机　→　1069年 王安石变法　→　新法最终被废</div>
+    <h3>三、王安石变法</h3>
+    <ul>
+      <li><span class="kwd">背景</span>：北宋中期，边疆战事中北宋屡次战败，政府官俸和军费开支不断膨胀，朝廷财政入不敷出；土地高度集中，赋役不均，社会矛盾激化。范仲淹等人曾进行改革（庆历新政）以挽救危机。</li>
+      <li><span class="kwd">变法</span>：<span class="kwd">1069年</span>，宋神宗任用王安石主持变法，希望摆脱统治危机、实现富国强兵。王安石变法涉及<span class="kwd">经济、军事和教育</span>等领域。</li>
+      <li><span class="kwd">经济措施</span>：<span class="kwd">青苗法</span>——每年青黄不接时官府向农民提供贷款，限制高利贷盘剥、增加政府收入；<span class="kwd">募役法</span>——征收役钱雇人服役，限制权贵特权、减轻农民负担；<span class="kwd">方田均税法</span>——重新丈量土地、按土地多少好坏收税，使官僚地主不能隐瞒土地、逃避赋税。</li>
+      <li><span class="kwd">军事措施</span>：<span class="kwd">保甲法</span>——把农村人口编制起来，有两个以上成年男子的户保一人为保丁，农闲练兵、维持治安，加强对人民的控制、稳定统治秩序。</li>
+      <li><span class="kwd">结果与影响</span>：变法收到一些成效，政府财政收入大幅度增加，各地兴修水利工程一万多处。但一些措施在执行中扩大了税收范围、损害了大地主权贵利益，引起激烈争议。宋神宗死后，新法几乎全部被废除。</li>
+    </ul>
+    <div class="link-bar">📌 <strong>中考常考：</strong>王安石变法（1069年，宋神宗任用）目的富国强兵、摆脱危机，涉及经济（青苗法、募役法、方田均税法）、军事（保甲法）等。失败原因：触犯大地主权贵利益、执行不当。<span class="tag-zhongkao">中考链接</span></div>
+
+    <!-- ③ 连线匹配 -->
+    <div class="challenge-title">🎮 挑战三：将左侧变法措施与右侧对应的目的配对（先点左，再点右）</div>
+    <div class="match-area">
+      <div class="match-cols">
+        <div class="match-col match-left">
+          <div class="match-col-label">措施</div>
+          <div class="match-item match-left" data-match="a" onclick="selectMatch(this)">青苗法</div>
+          <div class="match-item match-left" data-match="b" onclick="selectMatch(this)">募役法</div>
+          <div class="match-item match-left" data-match="c" onclick="selectMatch(this)">方田均税法</div>
+          <div class="match-item match-left" data-match="d" onclick="selectMatch(this)">保甲法</div>
+          <div class="match-item match-left" data-match="e" onclick="selectMatch(this)">杯酒释兵权</div>
+        </div>
+        <div class="match-col match-right">
+          <div class="match-col-label">目的 / 作用</div>
+          <div class="match-item match-right" data-match="c" onclick="pairMatch(this)">丈量土地、按多少好坏收税</div>
+          <div class="match-item match-right" data-match="a" onclick="pairMatch(this)">青黄不接时贷款、限制高利贷</div>
+          <div class="match-item match-right" data-match="e" onclick="pairMatch(this)">解除禁军将领兵权（宋太祖）</div>
+          <div class="match-item match-right" data-match="b" onclick="pairMatch(this)">征收役钱雇人服役、减轻农民负担</div>
+          <div class="match-item match-right" data-match="d" onclick="pairMatch(this)">编制保丁、农闲练兵维持治安</div>
+        </div>
+      </div>
+      <div class="sort-result" id="matchResult"></div>
+    </div>
+    <div class="stage-done" id="stageMatchDone">🎉 第③关通过！措施与目的对应正确</div>
+
+    <!-- ④ 地图标注 -->
+    <div class="challenge-title">🎮 挑战四：在北宋形势示意图上依次点击标注三处地点</div>
+    <div class="map-zone">
+      <div class="map-instruction">点击下方圆点，完成东京开封（北宋都城）、陈桥驿（兵变发生地）、澶州（宋辽和战之地）的标注</div>
+      <svg id="mapContainer" viewBox="0 0 400 300" width="100%" style="max-width:400px;">
+        <rect x="0" y="0" width="400" height="300" fill="#f0edff" rx="12"/>
+        <path d="M 90 100 Q 200 80 310 110" stroke="#b3a8ff" stroke-width="8" fill="none" stroke-linecap="round"/>
+        <text x="200" y="45" font-size="14" fill="#5a4ac7" text-anchor="middle">北宋形势示意思考图</text>
+        <circle class="map-marker" data-point="pt-dongjing" cx="290" cy="140" r="14" fill="#fff" stroke="#7c6cf0" stroke-width="3"/>
+        <circle class="map-marker" data-point="pt-chenqiao" cx="235" cy="120" r="14" fill="#fff" stroke="#7c6cf0" stroke-width="3"/>
+        <circle class="map-marker" data-point="pt-chanzhou" cx="140" cy="130" r="14" fill="#fff" stroke="#7c6cf0" stroke-width="3"/>
+        <text x="55" y="255" font-size="12" fill="#5a4ac7">西</text>
+        <text x="300" y="255" font-size="12" fill="#5a4ac7">东（东京开封）</text>
+      </svg>
+      <div class="map-checklist" id="mapChecklist">
+        <span class="map-check-item" data-point="pt-dongjing">东京开封（今河南开封，北宋都城）</span>
+        <span class="map-check-item" data-point="pt-chenqiao">陈桥驿（今河南封丘东，兵变地）</span>
+        <span class="map-check-item" data-point="pt-chanzhou">澶州（今河南濮阳，宋辽和战地）</span>
+      </div>
+    </div>
+    <div class="stage-done" id="stageMapDone">🎉 第④关通过！空间定位已掌握</div>
+
+    <!-- 翻转卡 -->
+    <div class="flash-section">
+      <div class="flash-section-title">🧠 核心概念翻转卡（点击翻面）</div>
+      <div class="flash-grid">
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">王安石变法</div><div class="flash-back">1069年宋神宗任用王安石主持变法，涉及经济、军事、教育领域，目的富国强兵、摆脱统治危机。取得一定成效，但因触犯权贵利益、执行不当，神宗死后几乎全部被废。</div></div></div>
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">青苗法与募役法</div><div class="flash-back">青苗法：青黄不接时官府贷款给农民，限制高利贷、增加政府收入；募役法：征收役钱雇人服役，限制权贵特权、减轻农民劳役负担。</div></div></div>
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">积贫积弱</div><div class="flash-back">北宋中期危机：军队战斗力弱（积弱）、政府财政困难（积贫）。源于重文轻武、机构冗滥、官员冗多、土地兼并。王安石变法即为此而发。</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ page2 重难点解析 ============ -->
+<div class="page-slide" id="page2">
+  <div class="slide-header">
+    <div class="module-num">模块二</div>
+    <div class="module-title">重难点解析</div>
+  </div>
+
+  <!-- 组1 -->
+  <div class="acc-group open" id="acc1">
+    <div class="acc-group-hd pt1" onclick="toggleAccGrp('acc1')">
+      <h3>重点一 · 宋太祖强化中央集权的措施</h3>
+      <span class="acc-arrow">▼</span>
+    </div>
+    <div class="acc-group-bd">
+      <div class="deep-card">
+        <div class="deep-card-hd">【基础理解】收兵权与分相权</div>
+        <div class="deep-card-bd show">军事上，宋太祖用杯酒释兵权解除禁军高级将领兵权，任用文臣管理军务，使将领有握兵之重而无发兵之权，并经常换防使兵不识将、将不专兵。政治上，采取分化事权办法分割宰相权力，在宰相之下设相当于副宰相的若干人共同议政，削弱相权、加强君权。</div>
+      </div>
+      <div class="deep-card">
+        <div class="deep-card-hd">【联系拓展】控制地方与"兵权钱"</div>
+        <div class="deep-card-bd">地方上，派文臣担任州县长官、三年一换，设通判分知州权力，取消节度使收税权，消除地方割据的物质基础。归纳为"收其兵权、夺其政权、控其财权"，从制度上杜绝唐末五代以来藩镇割据重演，加强了中央集权，但也造成机构重叠、效率低下。</div>
+      </div>
+      <div class="deep-card">
+        <div class="deep-card-hd">【素养提升】中考典型例题</div>
+        <div class="deep-card-bd">
+          <p><span class="tag-zhongkao">中考链接</span><strong>例题：</strong>宋太祖为加强中央集权，在地方上采取的措施不包括（　）A.派文臣任州县长官 B.设置通判分权 C.取消节度使收税权 D.实行科举取士</p>
+          <p>🎯 <strong>答案：D。</strong>A、B、C都是宋太祖加强对地方控制的措施。D"科举取士"属于选官制度、文教政策，不是针对地方控制的措施。解题关键：区分"加强中央集权（中央与地方）"与"强化君权/文教政策"的不同范畴。</p>
+        </div>
+      </div>
+      <div class="acc-mastered"><button onclick="markMastered('acc1',this)">✅ 我已掌握</button></div>
+    </div>
+  </div>
+
+  <!-- 组2 -->
+  <div class="acc-group" id="acc2">
+    <div class="acc-group-hd pt2" onclick="toggleAccGrp('acc2')">
+      <h3>重点二 · 重文轻武政策及其影响</h3>
+      <span class="acc-arrow">▼</span>
+    </div>
+    <div class="acc-group-bd">
+      <div class="deep-card">
+        <div class="deep-card-hd">【基础理解】政策的表现</div>
+        <div class="deep-card-bd">宋朝抑制武将、提升文官地位：宋太祖杯酒释兵权、以文臣任州县长官；宋太宗时文官地位和待遇高于武将，武将受到多方面牵制。宋朝注重发展文教事业，改革和发展科举制，宋初大幅增加科举取士名额、提高进士地位，进士成为"天子门生"。</div>
+      </div>
+      <div class="deep-card">
+        <div class="deep-card-hd">【联系拓展】双重影响</div>
+        <div class="deep-card-bd">积极影响：扭转五代十国尚武轻文风气，有利于政权稳固和社会安定；营造浓厚读书风气，促进整个社会文化素养提高，造就宋朝科技发达、文化昌盛、人才辈出的文治局面。消极影响：文臣掌兵致军队战斗力削弱，政府机构重叠、官员冗滥、效率低下，增加财政支出，形成"积贫积弱"，导致北宋统治危机。</div>
+      </div>
+      <div class="deep-card">
+        <div class="deep-card-hd">【素养提升】中考典型例题</div>
+        <div class="deep-card-bd">
+          <p><span class="tag-zhongkao">中考链接</span><strong>例题：</strong>宋朝重文轻武政策带来的积极影响是（　）A.军队战斗力大大增强 B.杜绝了所有战争 C.营造读书风气、促进文化昌盛 D.消除了财政困难</p>
+          <p>🎯 <strong>答案：C。</strong>重文轻武营造浓厚读书风气、促进文化昌盛、造就文治局面。A、B、D都是对该政策的误读——恰恰相反，它导致军队战斗力削弱、财政困难。解题关键：用辩证思维评价历史政策，既见积极影响也见消极后果。</p>
+        </div>
+      </div>
+      <div class="acc-mastered"><button onclick="markMastered('acc2',this)">✅ 我已掌握</button></div>
+    </div>
+  </div>
+
+  <!-- 组3 -->
+  <div class="acc-group" id="acc3">
+    <div class="acc-group-hd pt3" onclick="toggleAccGrp('acc3')">
+      <h3>难点 · 王安石变法的背景、措施与评价</h3>
+      <span class="acc-arrow">▼</span>
+    </div>
+    <div class="acc-group-bd">
+      <div class="deep-card">
+        <div class="deep-card-hd">【基础理解】背景与目的</div>
+        <div class="deep-card-bd">北宋中期出现统治危机：边疆战事屡败、官俸军费膨胀、财政入不敷出（积贫）；土地高度集中、赋役不均、社会矛盾激化（积弱）。1069年宋神宗任用王安石主持变法，涉及经济、军事、教育领域，目的是摆脱统治危机、实现富国强兵。此前范仲淹主持的"庆历新政"也旨在挽救危机。</div>
+      </div>
+      <div class="deep-card">
+        <div class="deep-card-hd">【联系拓展】措施与失败原因</div>
+        <div class="deep-card-bd">经济上：青苗法（贷款限制高利贷）、募役法（纳钱代役）、方田均税法（按土地多少好坏征税）；军事上：保甲法（编制保丁、农闲练兵）。变法收到成效，财政收入大增、兴修水利一万多处。但执行中扩大税收范围、损害大地主权贵利益，引起激烈争议；宋神宗死后新法几乎全部被废。失败根源是触动既得利益、用人不当与执行偏差。</div>
+      </div>
+      <div class="deep-card">
+        <div class="deep-card-hd">【素养提升】中考典型例题</div>
+        <div class="deep-card-bd">
+          <p><span class="tag-zhongkao">中考链接</span><strong>例题：</strong>王安石变法中，既能限制高利贷盘剥又能增加政府收入的措施是（　）A.募役法 B.方田均税法 C.青苗法 D.保甲法</p>
+          <p>🎯 <strong>答案：C。</strong>青苗法在青黄不接时由官府贷款给农民，限制高利贷盘剥并收取利息增加收入。募役法是纳钱代役、方田均税法是丈量土地征税、保甲法是军事编制。解题关键：准确记忆各项措施的针对性内容。</p>
+        </div>
+      </div>
+      <div class="acc-mastered"><button onclick="markMastered('acc3',this)">✅ 我已掌握</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ page3 教材栏目解答 ============ -->
+<div class="page-slide" id="page3">
+  <div class="slide-header">
+    <div class="module-num">模块三</div>
+    <div class="module-title">教材栏目解答</div>
+  </div>
+  <div class="filter-bar">
+    <button class="filter-chip active" onclick="filterCol('all',this)">全部</button>
+    <button class="filter-chip" onclick="filterCol('导入',this)">导入</button>
+    <button class="filter-chip" onclick="filterCol('相关史事',this)">相关史事</button>
+    <button class="filter-chip" onclick="filterCol('想一想',this)">想一想</button>
+    <button class="filter-chip" onclick="filterCol('材料研读',this)">材料研读</button>
+    <button class="filter-chip" onclick="filterCol('学史崇德',this)">学史崇德</button>
+    <button class="filter-chip" onclick="filterCol('人物扫描',this)">人物扫描</button>
+    <button class="filter-chip" onclick="filterCol('课后活动',this)">课后活动</button>
+    <button class="filter-chip" onclick="filterCol('知识拓展',this)">知识拓展</button>
+  </div>
+
+  <!-- 导入 -->
+  <div class="col-box" data-cat="导入">
+    <div class="col-header" onclick="toggleColBox(this)"><span>📖 导入：陈桥驿系马槐</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p>陈桥驿位于今河南新乡封丘，那里的一棵古槐有棵村，被称为"系马槐"。据说它是赵匡胤用来系战马的。史料记载这棵古槐树，写有"宋太祖黄袍加身处"。赵匡胤是后周禁军统帅，后来成为北宋的开国皇帝。赵匡胤是怎么当上北宋皇帝的？他又采取了哪些措施加强中央集权？</p>
+      <div class="a" id="ans-p3-import" style="font-size:12pt;"><strong>📝 参考：</strong>960年赵匡胤北上抗辽，行至陈桥驿时，将士把预备好的黄龙袍披到他身上，拥立他为帝（陈桥兵变、"黄袍加身"）。他回师夺取后周政权，改国号为宋，定都东京（开封），成为宋太祖。为加强中央集权，他采取杯酒释兵权、分化相权、派文臣任州县长官并设通判、取消节度使收税权、实行重文轻武等措施。<span class="tag-value">时空观念</span></div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-import')">📝 查看解析</button>
+    </div>
+  </div>
+
+  <!-- 相关史事1 -->
+  <div class="col-box" data-cat="相关史事">
+    <div class="col-header" onclick="toggleColBox(this)"><span>📖 相关史事："卧榻之侧，岂容他人鼾睡"</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p>在北宋军队的强大攻势面前，后蜀、南汉相继灭亡。接着，北宋十万大军征讨南唐。南唐后主李煜派人求和，赵匡胤厉声说道："卧榻之侧，岂容他人鼾睡乎！"宋军攻破金陵，李煜出降，南唐灭亡。几年后，宋军征讨北汉，包围太原数十天，城中粮尽援绝，北汉投降。</p>
+      <div class="a" id="ans-p3-story1" style="font-size:12pt;"><strong>📝 要点：</strong>材料反映宋太祖统一全国的决心与北宋灭后蜀、南汉、南唐、北汉的进程，印证"先南后北"战略方针；979年灭北汉结束五代十国分裂局面，但北宋未统一全国（辽、西夏并立）。<span class="tag-value">史料实证</span></div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-story1')">📝 查看要点</button>
+    </div>
+  </div>
+
+  <!-- 相关史事2 -->
+  <div class="col-box" data-cat="相关史事">
+    <div class="col-header" onclick="toggleColBox(this)"><span>📖 相关史事：杯酒释兵权</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p>宋太祖即位后的一天，与石守信等大将饮酒。酒兴正浓时，宋太祖说："我当上皇帝全靠你们，可现在我整夜都睡不安宁。"众将忙问其故，宋太祖答道："如果有一天，你们被部下黄袍加身，也会身不由己啊。"众将知道受到猜疑，便请宋太祖指明一条生路。第二天，这些大将纷纷称病辞职，交出兵权。这就是"杯酒释兵权"的故事。</p>
+      <div class="a" id="ans-p3-story2" style="font-size:12pt;"><strong>📝 要点：</strong>杯酒释兵权是宋太祖用和平方式解除禁军高级将领兵权的史事，体现"以和平手段巩固统治"的政治智慧，避免因削兵权引发流血冲突；根本上是为了防止武将专权、加强中央集权，但也为重文轻武、军队战斗力削弱埋下伏笔。</div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-story2')">📝 查看要点</button>
+    </div>
+  </div>
+
+  <!-- 想一想 -->
+  <div class="col-box" data-cat="想一想">
+    <div class="col-header" onclick="toggleColBox(this)"><span>💡 想一想：杯酒释兵权的用意</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p><strong>问题：</strong>宋太祖"杯酒释兵权"的用意是什么？</p>
+      <div class="a" id="ans-p3-think1" style="font-size:12pt;"><strong>📝 参考：</strong>用意是解除禁军高级将领的兵权，防止武将专权、重演五代十国武将夺权的局面，从根本上加强君权、巩固北宋统治。宋太祖吸取唐末五代藩镇割据、武将专权的教训，通过和平方式收回兵权，将兵权集中于中央，是其强化中央集权的重要一步。</div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-think1')">📝 查看参考答案</button>
+    </div>
+  </div>
+
+  <!-- 材料研读 -->
+  <div class="col-box" data-cat="材料研读">
+    <div class="col-header" onclick="toggleColBox(this)"><span>📖 材料研读：《鹤林玉露》论兵</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p>元戎元老，虽将兵十万，犹不能设施于其间。兵无常帅，帅无常师，兵不识将，将不专兵，号为"易将"，虽欲有为，其可得乎？——《鹤林玉露》卷上</p>
+      <p><strong>问题：</strong>这段话反映了当时社会怎样的价值取向？</p>
+      <div class="a" id="ans-p3-material1" style="font-size:12pt;"><strong>📝 参考：</strong>材料反映的是宋代"更戍法"（频繁换防）造成"兵无常帅、帅无常师、兵不识将、将不专兵"的局面，将帅无法有效统兵、军队战斗力削弱。这与宋太祖为防止武将专权而频繁调换将领、使兵将分离的做法直接相关，体现宋代"重文轻武、防范武将"的价值取向，虽加强了中央集权，却埋下积弱的隐患。<span class="tag-value">史料实证</span></div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-material1')">📝 查看参考答案</button>
+    </div>
+  </div>
+
+  <!-- 相关史事3 -->
+  <div class="col-box" data-cat="相关史事">
+    <div class="col-header" onclick="toggleColBox(this)"><span>📖 相关史事：王小波、李顺起义</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p>北宋初期，四川地区土地多被官僚、豪强霸占，百姓生活困难。朝廷在这里设置"博买务"，严禁收购、垄断茶叶、盐、布帛等商品，加重了对农民和手工业者的盘剥。宋太宗即位后，四川地区发生灾荒，民不聊生。993年，茶农王小波发动起义，宣布"吾疾贫富不均，今为汝均之"。起义军得到广大农民的拥护，很快发展到几万人。次年，王小波战死，他的妻弟李顺被推为领袖。起义军攻克成都，建立大蜀政权。最终起义军被镇压。</p>
+      <div class="a" id="ans-p3-story3" style="font-size:12pt;"><strong>📝 要点：</strong>起义提出"均贫富"口号，反映北宋土地兼并严重、贫富分化加剧的社会矛盾，是王安石变法背景（社会危机）的具体体现；说明改革势在必行。</div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-story3')">📝 查看要点</button>
+    </div>
+  </div>
+
+  <!-- 学史崇德 -->
+  <div class="col-box" data-cat="学史崇德">
+    <div class="col-header" onclick="toggleColBox(this)"><span>💚 学史崇德：范仲淹"先天下之忧而忧"</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p>范仲淹为官兴利除弊，颇有政绩。他在泰州西溪任职时，带领民众修筑海堤，人称"范公堤"。出任庆州知州时，恰逢西夏元昊反叛，他亲自披甲上阵，抵御西夏。面对北宋社会危机，他依靠范仲淹、富弼等人推行新政。"不以物喜，不以己悲""先天下之忧而忧，后天下之乐而乐"等脍炙人口的名言佳句，表达了他忧国忧民、胸怀天下的高尚情怀，影响深远。</p>
+      <div class="a" id="ans-p3-virtue1" style="font-size:12pt;"><strong>📝 要点：</strong>范仲淹"先天下之忧而忧，后天下之乐而乐"体现以天下为己任、忧国忧民的家国情怀与担当精神；他修范公堤、抵御西夏、推行庆历新政，把个人命运与国家社稷相连，是士大夫责任担当的典范。<span class="tag-value">家国情怀</span></div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-virtue1')">📝 查看要点</button>
+    </div>
+  </div>
+
+  <!-- 人物扫描 -->
+  <div class="col-box" data-cat="人物扫描">
+    <div class="col-header" onclick="toggleColBox(this)"><span>👤 人物扫描：王安石</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p>王安石，江西临川人，出身于官僚地主家庭，宋仁宗朝中进士，后历任知县、知州等官职，政绩显著。面对北宋尖锐的社会矛盾，王安石力主改革政治，曾上万言书。在变法推行过程中，王安石遭到种种非议，他说："如今要作事，何能免人纷纭？"新法推行五六年以后，王安石被罢相，后辞官隐居，病卒。王安石的文学成就也很高，名列"唐宋八大家"。</p>
+      <div class="a" id="ans-p3-person1" style="font-size:12pt;"><strong>📝 要点：</strong>王安石面对社会矛盾力主改革、上万言书，"如今要作事，何能免人纷纭"体现其坚定的改革信念与不畏非议的担当；虽遭罢相仍坚持理想，是改革家的典范；文学上名列"唐宋八大家"，体现其全面才华。<span class="tag-value">家国情怀</span></div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-person1')">📝 查看要点</button>
+    </div>
+  </div>
+
+  <!-- 课后活动 -->
+  <div class="col-box" data-cat="课后活动">
+    <div class="col-header" onclick="toggleColBox(this)"><span>✏️ 课后活动</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p>1. 赵匡胤当皇帝的第二年，大臣赵普针对"方镇太重，君弱臣强"的状况，提出："稍夺其权，制其钱谷，收其精兵，则天下自安矣。"赵普所说的"权""钱谷""兵"，指的是什么？宋太祖对此采取了哪些措施？</p>
+      <p>2. 查找资料，了解王安石变法在教育领域采取的措施，谈谈你的认识。</p>
+      <div class="a" id="ans-p3-activity1" style="font-size:12pt;"><strong>📝 第1题参考：</strong>"权"指行政权——派文臣任州县长官、三年一换、设通判分权；"钱谷"指财权——取消节度使收税权、设转运使把地方财赋收归中央；"兵"指兵权——杯酒释兵权、控制军队。宋太祖通过这些措施把地方的行政、财政、军事权力收归中央，加强中央集权，解决"方镇太重、君弱臣强"问题。</div>
+      <div class="a" id="ans-p3-activity2" style="font-size:12pt;"><strong>📝 第2题参考：</strong>王安石变法在教育领域：改革科举制度（废除明经诸科、专考经义和时务策，设明法科）、整顿太学（重新编纂教科书《三经新义》、设置武学/医学/律学等专门学校）、唯才用人。认识：改革教育旨在培养实用人才、服务变法需要，体现"经世致用"思想；但改革触动既得利益、执行有偏差，最终失败，说明改革需兼顾各方利益、循序渐进。</div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-activity1')">📝 查看第1题</button>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-activity2')">📝 查看第2题</button>
+    </div>
+  </div>
+
+  <!-- 知识拓展 -->
+  <div class="col-box" data-cat="知识拓展">
+    <div class="col-header" onclick="toggleColBox(this)"><span>📚 知识拓展：《百家姓》的由来</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p>北宋初年成书的《百家姓》，据说是当时还未灭亡的吴越政权的一个书生编撰的。他将常见的姓氏进行排列，编成四字一句的韵文，朗朗上口。《百家姓》原收集姓氏440个，后增补到504个。据南宋学者考证，《百家姓》前四个姓氏"赵钱孙李"的排列颇有讲究：因吴越尊奉宋朝，赵是宋朝皇帝的姓，放在首位；其次是钱姓，钱是吴越君主的姓；孙为当时吴越君主正妃的姓；李是南唐君主的姓。后来《百家姓》成为我国古代幼童的启蒙教材，影响深远。</p>
+      <div class="a" id="ans-p3-expand1" style="font-size:12pt;"><strong>📝 要点：</strong>《百家姓》"赵钱孙李"的排序折射五代十国到北宋初年的政治格局——赵（宋朝皇姓）居首、钱（吴越王姓）、孙（吴越王妃姓）、李（南唐君姓），体现当时政权并立与吴越尊奉宋朝的政治关系，是"历史作用于文化"的典型例证。<span class="tag-value">唯物史观</span></div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-expand1')">📝 查看要点</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ page4 课堂训练 ============ -->
+<div class="page-slide" id="page4">
+  <div class="slide-header">
+    <div class="module-num">模块四</div>
+    <div class="module-title">课堂训练</div>
+  </div>
+  <div class="score-banner">
+    <div>
+      <div style="font-size:11pt;color:#888;">当前得分</div>
+      <div class="score-number" id="scoreVal">0</div>
+    </div>
+    <button class="score-reset" onclick="resetQuiz()">🔄 重新作答</button>
+  </div>
+
+  <!-- 选择题1 -->
+  <div class="exercise" id="q1">
+    <div class="q-text"><strong>1.</strong> 960年发动陈桥兵变、建立北宋的是（　）</div>
+    <div class="options">
+      <label onclick="optClick(this,'A','q1')">A. 宋太宗</label>
+      <label onclick="optClick(this,'B','q1')">B. 赵匡胤（宋太祖）</label>
+      <label onclick="optClick(this,'C','q1')">C. 王安石</label>
+      <label onclick="optClick(this,'D','q1')">D. 赵普</label>
+    </div>
+    <div class="a" id="ans-p4-q1" style="font-size:14pt;"><strong>答案：B。</strong>960年赵匡胤发动陈桥兵变、"黄袍加身"，夺取后周政权建立北宋，定都东京（开封），是为宋太宗。宋太宗是其弟赵光义（979年灭北汉）；王安石是改革家；赵普是宋太祖、太宗时的大臣。<span class="tag-zhongkao">中考链接</span></div>
+    <button class="ans-btn" onclick="toggleAnswer('ans-p4-q1')">📝 查看解析</button>
+  </div>
+
+  <!-- 选择题2 -->
+  <div class="exercise" id="q2">
+    <div class="q-text"><strong>2.</strong> 宋太祖为防止知州权力过大，采取的措施是（　）</div>
+    <div class="options">
+      <label onclick="optClick(this,'A','q2')">A. 设置通判分权</label>
+      <label onclick="optClick(this,'B','q2')">B. 杯酒释兵权</label>
+      <label onclick="optClick(this,'C','q2')">C. 增加科举名额</label>
+      <label onclick="optClick(this,'D','q2')">D. 实行保甲法</label>
+    </div>
+    <div class="a" id="ans-p4-q2" style="font-size:14pt;"><strong>答案：A。</strong>宋太祖派文臣任州县长官、三年一换，并设置通判分知州权力，还取消节度使收税权，加强对地方控制。杯酒释兵权是解除兵权；增加科举名额属文教政策；保甲法是王安石变法的军事措施。</div>
+    <button class="ans-btn" onclick="toggleAnswer('ans-p4-q2')">📝 查看解析</button>
+  </div>
+
+  <!-- 选择题3 -->
+  <div class="exercise" id="q3">
+    <div class="q-text"><strong>3.</strong> 北宋实行重文轻武政策带来的积极影响是（　）</div>
+    <div class="options">
+      <label onclick="optClick(this,'A','q3')">A. 军队战斗力大大增强</label>
+      <label onclick="optClick(this,'B','q3')">B. 消除了财政困难</label>
+      <label onclick="optClick(this,'C','q3')">C. 营造读书风气、促进文化昌盛</label>
+      <label onclick="optClick(this,'D','q3')">D. 彻底杜绝了战争</label>
+    </div>
+    <div class="a" id="ans-p4-q3" style="font-size:14pt;"><strong>答案：C。</strong>重文轻武扭转尚武轻文风气，营造浓厚读书风气、促进文化昌盛、造就文治局面。它反而导致军队战斗力削弱（A错）、财政困难（B错），也不可能杜绝战争（D错）。要用辩证思维评价历史政策。</div>
+    <button class="ans-btn" onclick="toggleAnswer('ans-p4-q3')">📝 查看解析</button>
+  </div>
+
+  <!-- 选择题4 -->
+  <div class="exercise" id="q4">
+    <div class="q-text"><strong>4.</strong> 1069年，任用王安石主持变法的皇帝是（　）</div>
+    <div class="options">
+      <label onclick="optClick(this,'A','q4')">A. 宋太祖</label>
+      <label onclick="optClick(this,'B','q4')">B. 宋太宗</label>
+      <label onclick="optClick(this,'C','q4')">C. 宋神宗</label>
+      <label onclick="optClick(this,'D','q4')">D. 宋仁宗</label>
+    </div>
+    <div class="a" id="ans-p4-q4" style="font-size:14pt;"><strong>答案：C。</strong>1069年宋神宗任用王安石主持变法，希望摆脱统治危机、实现富国强兵。宋太祖（开国）、宋太宗（灭北汉）、宋仁宗（范仲淹庆历新政）均非王安石变法的支持者。</div>
+    <button class="ans-btn" onclick="toggleAnswer('ans-p4-q4')">📝 查看解析</button>
+  </div>
+
+  <!-- 选择题5 -->
+  <div class="exercise" id="q5">
+    <div class="q-text"><strong>5.</strong> 王安石变法中，既能限制高利贷盘剥又能增加政府收入的措施是（　）</div>
+    <div class="options">
+      <label onclick="optClick(this,'A','q5')">A. 青苗法</label>
+      <label onclick="optClick(this,'B','q5')">B. 募役法</label>
+      <label onclick="optClick(this,'C','q5')">C. 方田均税法</label>
+      <label onclick="optClick(this,'D','q5')">D. 保甲法</label>
+    </div>
+    <div class="a" id="ans-p4-q5" style="font-size:14pt;"><strong>答案：A。</strong>青苗法在青黄不接时由官府贷款给农民，限制高利贷盘剥并收取利息增加政府收入。募役法是纳钱代役、方田均税法是丈量土地按多少好坏征税、保甲法是军事编制。<span class="tag-value">唯物史观</span></div>
+    <button class="ans-btn" onclick="toggleAnswer('ans-p4-q5')">📝 查看解析</button>
+  </div>
+
+  <!-- 材料题1 -->
+  <div class="exercise" id="mq1">
+    <div class="q-text"><strong>材料题1（3则材料对比）</strong> 阅读材料，回答问题：</div>
+    <div class="source-material">材料一：宋太祖采取杯酒释兵权的方法，解除禁军高级将领的兵权。他任用文臣管理军务，使禁军将领有握兵之重而无发兵之权。他还经常调换军队将领，定期换防，切断将领与士兵同地方的联系。——据教材整理</div>
+    <div class="source-material">材料二：宋朝注重发展文教事业，改革和发展科举制。宋初大幅度增加科举取士名额，提高进士地位……在全国范围营造了浓厚的读书风气，促进了整个社会文化素养的提高。——据教材整理</div>
+    <div class="source-material">材料三：元戎元老，虽将兵十万，犹不能设施于其间。兵无常帅，帅无常师，兵不识将，将不专兵……——《鹤林玉露》卷上</div>
+    <div class="q-text">（1）据材料一概括宋太祖控制军队的措施。</div>
+    <div class="q-text">（2）据材料二指出宋朝文教政策的影响。</div>
+    <div class="q-text">（3）材料三反映了怎样的弊端？综合三则材料，谈谈你对重文轻武政策的看法。</div>
+    <div class="a" id="ans-p4-mat1" style="font-size:14pt;">
+      <p><strong>参考答案：</strong></p>
+      <p>（1）杯酒释兵权解除禁军高级将领兵权；任用文臣管理军务，使将领有握兵之重而无发兵之权；经常调换将领、定期换防，使兵不识将、将不专兵。</p>
+      <p>（2）增加科举取士名额、提高进士地位，营造浓厚读书风气，促进社会文化素养提高，造就科技发达、文化昌盛、人才辈出的文治局面。</p>
+      <p>（3）弊端：兵将分离、将不专兵，军队指挥不灵、战斗力削弱。看法：重文轻武政策扭转尚武轻文风气、有利于政权稳固和文化繁荣，但导致军队战斗力下降、机构冗滥、财政困难（积贫积弱）。应辩证看待，既要肯定其文治成就，也要认识其军事隐患。</p>
+    </div>
+    <button class="ans-btn" onclick="toggleAnswer('ans-p4-mat1');trackMatQ('mat1')">📝 查看答案</button>
+  </div>
+
+  <!-- 材料题2 -->
+  <div class="exercise" id="mq2">
+    <div class="q-text"><strong>材料题2</strong> 阅读材料，回答问题：</div>
+    <div class="source-material">材料一：北宋中期，边疆战事中北宋屡次战败，政府官俸和军费开支不断膨胀，朝廷财政入不敷出。土地高度集中，赋役不均，社会矛盾激化。——据教材整理</div>
+    <div class="source-material">材料二：青苗法：每年青黄不接时，官府向农民提供贷款，收获时农民付利息。募役法：征收役钱，用来雇人到官府服役，原先不服役的官僚等也要交纳役钱。方田均税法：核实土地，按土地的多少、好坏平均征税。——据教材"王安石变法措施表"整理</div>
+    <div class="q-text">（1）据材料一概括王安石变法的背景。</div>
+    <div class="q-text">（2）据材料二归纳变法经济措施的共同作用。</div>
+    <div class="q-text">（3）变法虽收到成效却最终失败，结合所学分析原因。</div>
+    <div class="a" id="ans-p4-mat2" style="font-size:14pt;">
+      <p><strong>参考答案：</strong></p>
+      <p>（1）背景：北宋中期出现统治危机——军事上屡次战败（积弱），财政上官俸军费膨胀、入不敷出（积贫），社会上土地兼并严重、赋役不均、矛盾激化。</p>
+      <p>（2）共同作用：限制高利贷盘剥和权贵特权，减轻农民负担，增加政府财政收入，一定程度上抑制土地兼并、缓和矛盾，实现富国强兵。</p>
+      <p>（3）失败原因：新法执行中扩大税收范围、损害大地主和权贵利益，遭到激烈反对；用人不当、执行有偏差，加重了百姓负担；宋神宗死后失去最高统治者支持，新法几乎全部被废。说明改革触动既得利益必然遭遇阻力，需讲究策略、循序渐进。</p>
+    </div>
+    <button class="ans-btn" onclick="toggleAnswer('ans-p4-mat2');trackMatQ('mat2')">📝 查看答案</button>
+  </div>
+</div>
+
+<!-- ============ page5 知识结构图 ============ -->
+<div class="page-slide" id="page5">
+  <div class="slide-header">
+    <div class="module-num">模块五</div>
+    <div class="module-title">知识结构图</div>
+  </div>
+  <div class="kg-wrap-simple">
+    <div class="kg-title">📊 知识结构 · 因果链</div>
+    <div class="kg-hint-banner">
+      <span class="hint-icon">💡</span>
+      <span>知识结构图已生成。点击下方</span>
+      <span class="hint-click">各节点</span>
+      <span>查看详细解析与考点说明</span>
+    </div>
+    <div class="kg-chain">
+      <div class="kg-node left c1 pulse" onclick="toggleKgDetail(this)">
+        <span class="kg-expand-badge"><span class="badge-arrow">▶</span> 点击展开</span>
+        <span class="kg-icon">🏛️</span><strong>建立：陈桥兵变</strong>
+        <p>960年赵匡胤建宋，979年局部统一</p>
+        <div class="kg-detail"><p>960年赵匡胤陈桥兵变、"黄袍加身"，夺取后周政权建立北宋，定都东京（开封），是为宋太祖。按先南后北方针陆续消灭割据政权，979年宋太宗灭北汉，结束五代十国分裂局面（但未统一全国）。</p></div>
+      </div>
+      <div class="kg-arrow">⬇️</div>
+      <div class="kg-node right c2 pulse" onclick="toggleKgDetail(this)">
+        <span class="kg-expand-badge"><span class="badge-arrow">▶</span> 点击展开</span>
+        <span class="kg-icon">⚔️</span><strong>集权：收兵权政权财权</strong>
+        <p>杯酒释兵权、分化相权、控地方</p>
+        <div class="kg-detail"><p>军事：杯酒释兵权、文臣掌军、定期换防；政治：分化相权、设副宰相；地方：文臣知州、三年一换、设通判、取消节度使收税权。从兵、权、钱三方面强化中央集权，杜绝藩镇割据。</p></div>
+      </div>
+      <div class="kg-arrow">⬇️</div>
+      <div class="kg-node left c3 pulse" onclick="toggleKgDetail(this)">
+        <span class="kg-expand-badge"><span class="badge-arrow">▶</span> 点击展开</span>
+        <span class="kg-icon">📚</span><strong>文治：重文轻武</strong>
+        <p>科举兴盛，文治盛世与积贫积弱</p>
+        <div class="kg-detail"><p>抑制武将、提升文官地位，大力发展科举、增加取士名额、提高进士地位。营造读书风气、文化昌盛、人才辈出；但军队战斗力削弱、机构冗滥、财政困难，形成"积贫积弱"，导致统治危机。</p></div>
+      </div>
+      <div class="kg-arrow">⬇️</div>
+      <div class="kg-node right c4 pulse" onclick="toggleKgDetail(this)">
+        <span class="kg-expand-badge"><span class="badge-arrow">▶</span> 点击展开</span>
+        <span class="kg-icon">🔧</span><strong>改革：王安石变法</strong>
+        <p>1069年富国强兵，最终失败</p>
+        <div class="kg-detail"><p>1069年宋神宗任用王安石变法，涉及经济（青苗法、募役法、方田均税法）、军事（保甲法）、教育。收到成效、收入增加，但损害权贵利益、执行有偏差，神宗死后几乎全部被废。改革需兼顾各方、讲究策略。</p></div>
+      </div>
+    </div>
+    <div class="kg-rules-grid">
+      <div class="kg-rule r1">🔵 建立：960年陈桥兵变建宋</div>
+      <div class="kg-rule r2">🟠 集权：收兵权、分相权、控地方</div>
+      <div class="kg-rule r3">🟢 文治：重文轻武与文化昌盛</div>
+      <div class="kg-rule r4">🔴 改革：王安石变法富国强兵</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ page6 结束页 ============ -->
+<div class="page-slide" id="page6">
+  <div class="hero-wrap" style="border-radius:36px; margin:0 -20px 28px;">
+    <div class="hero-unit">第二单元 · 辽宋夏金元时期：民族关系发展和社会变化</div>
+    <h1 style="font-size:22pt;">第8课 · 北宋的政治</h1>
+    <div class="hero-sub" style="margin-top:14px;">✅ 本课学习完成</div>
+  </div>
+  <section class="recap-section">
+    <h2 class="recap-title">📋 核心要点回顾</h2>
+    <div class="recap-grid">
+      <div class="recap-card">
+        <div class="recap-card-num">一</div>
+        <h3>北宋建立</h3>
+        <ul>
+          <li><strong>960年</strong>陈桥兵变，赵匡胤建宋</li>
+          <li>定都东京（开封）</li>
+          <li>979年灭北汉，结束分裂</li>
+        </ul>
+      </div>
+      <div class="recap-card">
+        <div class="recap-card-num">二</div>
+        <h3>中央集权</h3>
+        <ul>
+          <li><strong>杯酒释兵权</strong>收兵权</li>
+          <li>分化相权、设通判控地方</li>
+          <li><strong>重文轻武</strong>、科举兴盛</li>
+        </ul>
+      </div>
+      <div class="recap-card">
+        <div class="recap-card-num">三</div>
+        <h3>王安石变法</h3>
+        <ul>
+          <li>1069年宋神宗任用</li>
+          <li>青苗法、募役法、方田均税法、保甲法</li>
+          <li>富国强兵，最终失败</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <div class="bottom-nav">
+    <div><a href="七下-U1-第7课_隋唐时期的科技与文化.html">← 上一课：第7课 隋唐时期的科技与文化</a></div>
+    <div><a href="七下导航页.html">🏠 返回导航页</a></div>
+    <div><a href="七下-U2-第9课_辽西夏与北宋并立.html">下一课：第9课 辽西夏与北宋并立 →</a></div>
+  </div>
+  <footer>
+    <p>统编版初中历史 · 七年级下册 · 第二单元</p>
+    <p>基于教材内容整理 · 仅供教学参考使用</p>
+  </footer>
+</div>
+
+<!-- ============ 底部翻页导航 ============ -->
+<div class="pg-nav">
+  <button onclick="prevPage()" id="pgPrev">◀ 上一页</button>
+  <div class="pg-dots" id="pgDots">
+    <span class="pg-dot active" onclick="goPage(0)"></span>
+    <span class="pg-dot" onclick="goPage(1)"></span>
+    <span class="pg-dot" onclick="goPage(2)"></span>
+    <span class="pg-dot" onclick="goPage(3)"></span>
+    <span class="pg-dot" onclick="goPage(4)"></span>
+    <span class="pg-dot" onclick="goPage(5)"></span>
+    <span class="pg-dot" onclick="goPage(6)"></span>
+  </div>
+  <span class="pg-counter" id="pgCounter">1/7</span>
+  <button onclick="nextPage()" id="pgNext">下一页 ▶</button>
+</div>
+
+<script>
+/* ===== 6.1 分页导航 ===== */
+var totalPages = 7;
+var currentPage = 0;
+var pgDots = document.querySelectorAll('.pg-dot');
+var pgCounter = document.getElementById('pgCounter');
+var pgPrev = document.getElementById('pgPrev');
+var pgNext = document.getElementById('pgNext');
+
+function goPage(n) {
+  if (n < 0 || n >= totalPages) return;
+  document.getElementById('page' + currentPage).classList.remove('active');
+  pgDots[currentPage].classList.remove('active');
+  currentPage = n;
+  document.getElementById('page' + currentPage).classList.add('active');
+  pgDots[currentPage].classList.add('active');
+  pgCounter.textContent = (currentPage + 1) + '/' + totalPages;
+  pgPrev.disabled = (currentPage === 0);
+  pgNext.disabled = (currentPage === totalPages - 1);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function nextPage() { if (currentPage < totalPages - 1) goPage(currentPage + 1); }
+function prevPage() { if (currentPage > 0) goPage(currentPage - 1); }
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); nextPage(); }
+  else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); prevPage(); }
+  else if (e.key === 'Home') { e.preventDefault(); goPage(0); }
+  else if (e.key === 'End') { e.preventDefault(); goPage(totalPages - 1); }
+});
+pgPrev.disabled = true;
+
+/* ===== 6.2 闯关进度追踪 ===== */
+var stageDone = { sort:false, fill:false, match:false, map:false, flips:false };
+function updateStageProgress() {
+  var stages = ['sort','fill','match','map','flips'];
+  var done = 0;
+  stages.forEach(function(s) { if (stageDone[s]) done++; });
+  var pct = Math.round(done / 5 * 100);
+  var bar = document.getElementById('stageProgressBar');
+  var lbl = document.getElementById('stageProgressLabel');
+  if (bar) bar.style.width = pct + '%';
+  if (lbl) {
+    if (done >= 5) lbl.textContent = '🏆 全部闯关完成！';
+    else lbl.textContent = done + '/5 关完成';
+  }
+}
+
+/* ===== 6.3 学习目标标记 ===== */
+var targetsDone = 0;
+function toggleTarget(el) {
+  el.classList.toggle('done');
+  targetsDone = document.querySelectorAll('.target-item.done').length;
+  if (targetsDone >= 4) document.getElementById('targetsDone').classList.add('show');
+  else document.getElementById('targetsDone').classList.remove('show');
+}
+
+/* ===== 6.4 标签页与手风琴 ===== */
+function switchTabV2(tabId) {
+  document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
+  document.querySelectorAll('.tab-panel').forEach(function(p) { p.classList.remove('active'); });
+  document.getElementById(tabId).classList.add('active');
+  var btns = document.querySelectorAll('.tab-btn');
+  for (var i = 0; i < btns.length; i++) {
+    if (btns[i].getAttribute('onclick').indexOf(tabId) >= 0) { btns[i].classList.add('active'); break; }
+  }
+}
+function toggleAccGrp(id) { var grp = document.getElementById(id); if (grp) grp.classList.toggle('open'); }
+function markMastered(grpId, btn) { btn.classList.add('done'); btn.textContent = '✅ 已掌握'; }
+
+/* ===== 6.5 答案显隐 + 选择题计分 ===== */
+function toggleAnswer(id) {
+  var el = document.getElementById(id);
+  if (el) {
+    el.classList.toggle('show');
+    var btn = el.previousElementSibling;
+    while (btn && btn.tagName !== 'BUTTON') { btn = btn.previousElementSibling; }
+    if (btn && btn.classList.contains('ans-btn')) {
+      btn.textContent = el.classList.contains('show') ? '隐藏答案' : (btn.getAttribute('data-orig') || '显示答案');
+    }
+  }
+}
+var correctAnswers = { q1:'B', q2:'A', q3:'B', q4:'C', q5:'A' };
+var mcDone = {};
+var matDone = {};
+var score = 0;
+function updateScore() { document.getElementById('scoreVal').textContent = score; }
+function optClick(el, opt, qid) {
+  if (mcDone[qid]) return;
+  var correct = correctAnswers[qid];
+  var opts = el.parentElement.querySelectorAll('label');
+  opts.forEach(function(o) {
+    o.classList.add('disabled');
+    var oText = o.textContent.trim().charAt(0);
+    if (oText === correct) { o.classList.add('correct'); }
+    else if (o === el) { o.classList.add('wrong'); }
+  });
+  mcDone[qid] = true;
+  if (opt === correct) score++;
+  updateScore();
+}
+function trackMatQ(id) {
+  if (matDone[id]) return;
+  matDone[id] = true; score++; updateScore();
+}
+function resetQuiz() {
+  mcDone = {}; matDone = {}; score = 0; updateScore();
+  document.querySelectorAll('.exercise').forEach(function(ex) {
+    ex.querySelectorAll('label').forEach(function(l) { l.classList.remove('disabled','correct','wrong'); });
+    ex.querySelectorAll('.a').forEach(function(a) { a.classList.remove('show'); });
+  });
+}
+
+/* ===== 6.6 栏目筛选 ===== */
+function filterCol(cat, chip) {
+  document.querySelectorAll('.filter-chip').forEach(function(c) { c.classList.remove('active'); });
+  chip.classList.add('active');
+  document.querySelectorAll('.col-box').forEach(function(box) {
+    if (cat === 'all' || box.getAttribute('data-cat') === cat) { box.classList.remove('filtered-out'); }
+    else { box.classList.add('filtered-out'); }
+  });
+}
+function toggleColBox(header) { header.parentElement.classList.toggle('open'); }
+
+/* ===== 6.7 拖拽排序（IIFE） ===== */
+(function initDragSort() {
+  var items = document.querySelectorAll('#sortPool1 .sort-item');
+  var slots = document.querySelectorAll('#page1 .sort-slot');
+  items.forEach(function(item) {
+    item.addEventListener('dragstart', function(e) {
+      e.dataTransfer.setData('text/plain', item.getAttribute('data-sortkey'));
+      item.classList.add('dragging');
+    });
+    item.addEventListener('dragend', function() { item.classList.remove('dragging'); });
+  });
+  slots.forEach(function(slot) {
+    slot.addEventListener('dragover', function(e) { e.preventDefault(); slot.classList.add('drag-over'); });
+    slot.addEventListener('dragleave', function() { slot.classList.remove('drag-over'); });
+    slot.addEventListener('drop', function(e) {
+      e.preventDefault(); slot.classList.remove('drag-over');
+      var key = e.dataTransfer.getData('text/plain');
+      if (slot.querySelector('.sort-item')) {
+        var old = slot.querySelector('.sort-item');
+        old.classList.remove('placed');
+        document.getElementById('sortPool1').appendChild(old);
+      }
+      var item = document.getElementById('item_' + key);
+      if (item) { slot.appendChild(item); item.classList.add('placed'); slot.classList.add('filled'); }
+    });
+    slot.addEventListener('click', function() {
+      var item = this.querySelector('.sort-item');
+      if (item && !item.classList.contains('dragging')) {
+        item.classList.remove('placed');
+        this.classList.remove('filled');
+        document.getElementById('sortPool1').appendChild(item);
+      }
+    });
+  });
+  var pool = document.getElementById('sortPool1');
+  pool.addEventListener('dragover', function(e) { e.preventDefault(); });
+  pool.addEventListener('drop', function(e) {
+    e.preventDefault();
+    var key = e.dataTransfer.getData('text/plain');
+    var item = document.getElementById('item_' + key);
+    if (item && item.classList.contains('placed')) {
+      item.classList.remove('placed');
+      var parentSlot = item.parentElement;
+      if (parentSlot.classList.contains('sort-slot')) { parentSlot.classList.remove('filled'); }
+      pool.appendChild(item);
+    }
+  });
+})();
+function checkSort() {
+  var correctOrder = ['k960','k979','kjiu','kzhongwen','kqingli','kwangshi'];
+  var slots = document.querySelectorAll('#page1 .sort-slot');
+  var result = document.getElementById('sortResult');
+  var allFilled = true;
+  var allCorrect = true;
+  slots.forEach(function(slot, i) {
+    var item = slot.querySelector('.sort-item');
+    if (!item) { allFilled = false; allCorrect = false; return; }
+    if (item.getAttribute('data-sortkey') === correctOrder[i]) {
+      slot.classList.add('correct'); slot.classList.remove('wrong');
+    } else {
+      slot.classList.add('wrong'); slot.classList.remove('correct');
+      allCorrect = false;
+    }
+  });
+  if (!allFilled) {
+    result.textContent = '❌ 请先将所有卡片拖入槽位';
+    result.className = 'sort-result show fail';
+    return;
+  }
+  if (allCorrect) {
+    result.textContent = '✅ 完全正确！';
+    result.className = 'sort-result show pass';
+    stageDone.sort = true;
+    updateStageProgress();
+    document.getElementById('stageSortDone').classList.add('show');
+  } else {
+    result.textContent = '❌ 顺序不对，请重试';
+    result.className = 'sort-result show fail';
+  }
+}
+
+/* ===== 6.8 填空填词 ===== */
+function checkFillBlanks() {
+  var inputs = document.querySelectorAll('#fillBlanks .fill-input');
+  var allCorrect = true;
+  inputs.forEach(function(inp) {
+    var answer = inp.getAttribute('data-answer');
+    var val = inp.value.trim();
+    if (val === answer) { inp.classList.add('correct'); inp.classList.remove('wrong'); }
+    else { inp.classList.add('wrong'); inp.classList.remove('correct'); allCorrect = false; }
+  });
+  var result = document.getElementById('fillResult');
+  if (allCorrect) {
+    result.textContent = '✅ 完全正确！';
+    result.className = 'sort-result show pass';
+    stageDone.fill = true;
+    updateStageProgress();
+    document.getElementById('stageFillDone').classList.add('show');
+  } else {
+    result.textContent = '❌ 有错误，请检查';
+    result.className = 'sort-result show fail';
+  }
+}
+
+/* ===== 6.9 连线匹配（左 selectMatch，右 pairMatch） ===== */
+var selectedLeft = null;
+var matchedPairs = [];
+function selectMatch(el) {
+  if (el.classList.contains('matched')) return;
+  document.querySelectorAll('.match-left.selected').forEach(function(e) { e.classList.remove('selected'); });
+  el.classList.add('selected');
+  selectedLeft = el;
+}
+function pairMatch(el) {
+  if (!selectedLeft) return;
+  if (el.classList.contains('matched')) return;
+  var leftCat = selectedLeft.getAttribute('data-match');
+  var rightCat = el.getAttribute('data-match');
+  if (leftCat === rightCat) {
+    selectedLeft.classList.add('matched');
+    selectedLeft.classList.remove('selected');
+    el.classList.add('matched');
+    matchedPairs.push(leftCat);
+    selectedLeft = null;
+    if (matchedPairs.length >= 5) {
+      document.getElementById('matchResult').textContent = '✅ 全部配对正确！';
+      document.getElementById('matchResult').className = 'sort-result show pass';
+      stageDone.match = true;
+      updateStageProgress();
+      document.getElementById('stageMatchDone').classList.add('show');
+    }
+  } else {
+    document.getElementById('matchResult').textContent = '❌ 配对不正确，请重试';
+    document.getElementById('matchResult').className = 'sort-result show fail';
+  }
+}
+
+/* ===== 6.10 地图标注（IIFE） ===== */
+(function initMapMarkers() {
+  var markers = document.querySelectorAll('#mapContainer .map-marker');
+  var found = {};
+  markers.forEach(function(m) {
+    m.addEventListener('click', function() {
+      var pt = m.getAttribute('data-point');
+      if (found[pt]) return;
+      m.setAttribute('fill', 'rgba(39,174,96,0.8)');
+      m.setAttribute('stroke', '#27ae60');
+      found[pt] = true;
+      var checkItems = document.querySelectorAll('#mapChecklist .map-check-item');
+      checkItems.forEach(function(ci) {
+        if (ci.getAttribute('data-point') === pt) ci.classList.add('done');
+      });
+      var allFound = document.querySelectorAll('#mapChecklist .map-check-item.done').length;
+      var total = document.querySelectorAll('#mapChecklist .map-check-item').length;
+      if (allFound >= total) {
+        stageDone.map = true;
+        updateStageProgress();
+        document.getElementById('stageMapDone').classList.add('show');
+      }
+    });
+    m.style.cursor = 'pointer';
+  });
+})();
+
+/* ===== 6.11 翻转卡 ===== */
+function flipCard(el) {
+  el.classList.toggle('flipped');
+  var total = document.querySelectorAll('.flash-card').length;
+  var flipped = document.querySelectorAll('.flash-card.flipped').length;
+  if (total > 0 && flipped >= total) {
+    stageDone.flips = true;
+    updateStageProgress();
+    var doneEl = document.getElementById('stageFlipsDone');
+    if (doneEl) doneEl.classList.add('show');
+  }
+}
+
+/* ===== 6.12 知识结构图展开 ===== */
+function toggleKgDetail(node) {
+  node.classList.toggle('expanded');
+  var badge = node.querySelector('.kg-expand-badge');
+  if (badge) {
+    var arrow = badge.querySelector('.badge-arrow');
+    if (node.classList.contains('expanded')) {
+      if (arrow) arrow.textContent = '▼';
+      badge.childNodes[badge.childNodes.length-1].textContent = ' 收起详情';
+    } else {
+      if (arrow) arrow.textContent = '▶';
+      badge.childNodes[badge.childNodes.length-1].textContent = ' 点击展开';
+    }
+  }
+}
+
+/* ===== 6.13 deep-card 折叠 IIFE（v2.1.1 修复版） ===== */
+(function(){
+  var cards = document.querySelectorAll('.deep-card');
+  cards.forEach(function(card){
+    var hd = card.querySelector('.deep-card-hd');
+    var bd = card.querySelector('.deep-card-bd');
+    if (hd && bd) {
+      hd.removeAttribute('onclick');
+      hd.addEventListener('click', function(e) {
+        e.stopPropagation();
+        bd.classList.toggle('show');
+        hd.classList.toggle('active');
+      });
+    }
+  });
+})();
+</script>
+</body>
+</html>

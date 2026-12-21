@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>七下 第16课 明朝的对外关系</title>
+<style>
+/* ========== CSS 变量（11个，v2.1.1 强制） ========== */
+:root {
+  --primary: #7c6cf0;
+  --primary-dark: #3d2b8c;
+  --primary-light: #b3a8ff;
+  --bg: #f5f3ff;
+  --bg-card: #faf8ff;
+  --border: #dcd4f5;
+  --green: #27ae60;
+  --red: #e74c3c;
+  --orange: #f39c12;
+  --blue: #3498db;
+  --purple: #8e44ad;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: "SimHei","Microsoft YaHei","PingFang SC",sans-serif;
+  font-size: 14pt;
+  background: var(--bg);
+  color: #333;
+  line-height: 1.75;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 20px 80px;
+  overflow-x: hidden;
+}
+
+/* ========== 分页幻灯片系统 ========== */
+.page-slide { display: none; min-height: calc(100vh - 80px); padding-top: 10px; animation: slideIn 0.35s ease; }
+.page-slide.active { display: block; }
+@keyframes slideIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+.slide-header { text-align: center; padding: 14px 0 10px; margin-bottom: 16px; border-bottom: 2px solid var(--border); }
+.slide-header .module-num { font-size: 12pt; color: var(--primary); font-weight: 700; letter-spacing: 2px; }
+.slide-header .module-title { font-size: 18pt; color: var(--primary-dark); font-weight: 700; margin-top: 4px; }
+
+/* ========== 底部翻页导航 ========== */
+.pg-nav {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 9999;
+  background: #fff; box-shadow: 0 -2px 16px rgba(124,108,240,0.12);
+  display: flex; align-items: center; justify-content: center; gap: 14px;
+  padding: 8px 16px; height: 52px;
+}
+.pg-nav button {
+  background: var(--primary); color: #fff; border: none; border-radius: 18px;
+  padding: 6px 16px; font-size: 13pt; cursor: pointer; transition: all 0.2s; white-space: nowrap;
+}
+.pg-nav button:hover { background: #5a4ac7; transform: scale(1.05); }
+.pg-nav button:disabled { background: #ccc; cursor: not-allowed; transform: none; }
+.pg-nav .pg-dots { display: flex; gap: 8px; align-items: center; }
+.pg-nav .pg-dot { width: 12px; height: 12px; border-radius: 50%; background: #dcd4f5; cursor: pointer; transition: all 0.25s; }
+.pg-nav .pg-dot.active { background: var(--primary); transform: scale(1.3); }
+.pg-nav .pg-dot:hover:not(.active) { background: var(--primary-light); }
+.pg-nav .pg-counter { font-size: 13pt; font-weight: 700; color: var(--primary-dark); min-width: 40px; text-align: center; }
+
+/* ========== 封面页 ========== */
+.hero-wrap { background: linear-gradient(135deg,#3d2b8c,#5a4ac7,#7c6cf0); padding: 36px 20px 30px; text-align: center; color: #fff; border-radius: 0 0 36px 36px; box-shadow: 0 6px 30px rgba(61,43,140,0.20); margin: 0 -20px 28px; }
+.hero-wrap .hero-unit { font-size: 13pt; opacity: 0.82; letter-spacing: 2px; font-weight: 300; margin-bottom: 10px; }
+.hero-wrap h1 { font-size: 26pt; margin: 10px 0 8px; font-weight: 700; letter-spacing: 3px; color: #fff; }
+.hero-wrap .hero-sub { font-size: 14pt; opacity: 0.85; letter-spacing: 2px; font-weight: 300; }
+.learn-target { background: linear-gradient(135deg, #f0edff, #e0daff); border-radius: 12px; padding: 20px 24px; margin-bottom: 24px; border: 1px solid var(--border); }
+.learn-target h3 { color: var(--primary-dark); font-size: 16pt; margin-bottom: 12px; }
+.learn-target .target-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; }
+.learn-target .target-item { font-size: 13.5pt; padding: 6px 8px; border-bottom: 1px dashed var(--border); cursor: pointer; transition: all 0.2s; border-radius: 6px; }
+.learn-target .target-item:hover { background: rgba(124,108,240,0.08); }
+.learn-target .target-item.done { opacity: 0.45; text-decoration: line-through; color: #999; background: rgba(39,174,96,0.06); }
+.start-btn { display: block; margin: 20px auto 10px; background: linear-gradient(135deg, #7c6cf0, #5a4ac7); color: #fff; border: none; border-radius: 24px; padding: 12px 36px; font-size: 16pt; font-weight: 700; cursor: pointer; transition: all 0.25s; box-shadow: 0 4px 14px rgba(124,108,240,0.30); }
+.start-btn:hover { transform: scale(1.05); box-shadow: 0 6px 20px rgba(124,108,240,0.40); }
+
+/* ========== 标签页 ========== */
+.tab-bar { display: flex; gap: 0; margin-bottom: 0; border-radius: 12px 12px 0 0; overflow: hidden; }
+.tab-btn { flex: 1; padding: 14px 8px; font-size: 14pt; font-weight: 700; border: none; cursor: pointer; text-align: center; transition: all 0.25s; background: #e8e0ff; color: #5a4ac7; letter-spacing: 1px; }
+.tab-btn.active { background: linear-gradient(135deg, #7c6cf0, #5a4ac7); color: #fff; }
+.tab-btn:hover:not(.active) { background: #d5cef0; }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* ========== 闯关进度条 ========== */
+.stage-progress-wrap { background: #e8e0ff; border-radius: 10px; padding: 10px 14px; margin-bottom: 16px; }
+.stage-progress-bar-bg { background: #fff; border-radius: 6px; height: 8px; overflow: hidden; margin: 6px 0; }
+.stage-progress-bar-fill { background: linear-gradient(90deg,#7c6cf0,#5a4ac7); height: 100%; border-radius: 6px; transition: width 0.5s ease; width: 0%; }
+.stage-progress-text { display: flex; justify-content: space-between; font-size: 11pt; color: #888; }
+.stage-progress-text strong { color: var(--primary-dark); }
+.challenge-title { text-align: center; font-size: 14pt; font-weight: 700; color: var(--primary-dark); margin: 10px 0; padding: 8px; background: #f0edff; border-radius: 10px; }
+
+/* ========== 知识卡片组件 ========== */
+.timeline-bar { background: #f0edff; border-radius: 8px; padding: 8px 16px; font-size: 12pt; color: #5a4ac7; text-align: center; margin-bottom: 12px; letter-spacing: 1px; }
+.kp-card { background: var(--bg-card); border-left: 4px solid var(--primary); border-radius: 0 10px 10px 0; padding: 18px 22px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(124,108,240,0.08); }
+.kp-card h3 { color: var(--primary-dark); font-size: 16pt; margin-bottom: 10px; }
+.kp-card ul { padding-left: 22px; } .kp-card li { margin: 6px 0; font-size: 14pt; }
+.link-bar { border: 2px dashed #d5cef0; border-radius: 10px; padding: 12px 16px; margin-top: 14px; background: #faf8ff; font-size: 13pt; color: #5a4ac7; }
+.kwd { background: #ffeb3b; padding: 1px 4px; border-radius: 3px; }
+.tag-zhongkao { background: #f39c12; color: #fff; border-radius: 12px; padding: 2px 10px; font-size: 11pt; display: inline-block; margin-right: 4px; }
+.tag-value { background: #e74c3c; color: #fff; border-radius: 12px; padding: 2px 10px; font-size: 11pt; display: inline-block; margin-right: 4px; }
+.tag-soc { background: #3498db; color: #fff; border-radius: 12px; padding: 2px 10px; font-size: 11pt; display: inline-block; margin-right: 4px; }
+
+/* ========== 手风琴 + deep-card ========== */
+.acc-group { margin-bottom: 16px; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+.acc-group-hd { display: flex; justify-content: space-between; align-items: center; padding: 16px 22px; cursor: pointer; user-select: none; transition: all 0.25s; }
+.acc-group-hd.pt1 { background: linear-gradient(135deg, #3498db, #5dade2); }
+.acc-group-hd.pt2 { background: linear-gradient(135deg, #e67e22, #f0ad4e); }
+.acc-group-hd.pt3 { background: linear-gradient(135deg, #8e44ad, #a569bd); }
+.acc-group-hd h3 { color: #fff; font-size: 15pt; margin: 0; }
+.acc-group-hd .acc-arrow { color: #fff; font-size: 18pt; transition: transform 0.3s; }
+.acc-group.open .acc-arrow { transform: rotate(180deg); }
+.acc-group-bd { display: none; background: #fff; border: 1px solid #eee; border-top: none; }
+.acc-group.open .acc-group-bd { display: block; }
+.acc-mastered { display: flex; justify-content: flex-end; padding: 10px 22px; background: #faf8ff; border-top: 1px solid #eee; }
+.acc-mastered button { background: var(--green); color: #fff; border: none; border-radius: 16px; padding: 6px 16px; font-size: 12pt; cursor: pointer; transition: all 0.2s; }
+.acc-mastered button:hover { transform: scale(1.05); }
+.acc-mastered button.done { background: #ccc; pointer-events: none; }
+.deep-card { margin: 10px 18px 10px; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
+.deep-card-hd { background: linear-gradient(135deg, #e67e22, #f0ad4e); color: #fff; padding: 10px 16px; font-size: 13.5pt; font-weight: 700; cursor: pointer; user-select: none; }
+.deep-card-bd { display: none; background: #fff; padding: 14px 18px; border: 1px solid #eee; border-top: none; font-size: 13pt; }
+.deep-card-bd.show { display: block; }
+.diff-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13pt; }
+.diff-table th { background: linear-gradient(135deg, #7c6cf0, #5a4ac7); color: #fff; padding: 10px 12px; text-align: center; }
+.diff-table td { padding: 8px 12px; border: 1px solid var(--border); text-align: center; }
+.diff-table tr:nth-child(even) { background: #faf8ff; }
+
+/* ========== Page3 栏目筛选系统 ========== */
+.filter-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+.filter-chip { padding: 6px 14px; border: 2px solid var(--border); border-radius: 20px; background: #fff; font-size: 12pt; cursor: pointer; transition: all 0.2s; font-weight: 600; color: #5a4ac7; }
+.filter-chip:hover { border-color: var(--primary); background: #f0edff; }
+.filter-chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.col-box { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 18px; box-shadow: 0 2px 8px rgba(124,108,240,0.06); transition: all 0.3s; }
+.col-box.filtered-out { display: none; }
+.col-header { background: linear-gradient(135deg, #7c6cf0, #5a4ac7); color: #fff; padding: 10px 20px; font-size: 15pt; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+.col-header .col-toggle { font-size: 16pt; transition: transform 0.3s; }
+.col-box.open .col-toggle { transform: rotate(180deg); }
+.col-body { display: none; padding: 16px 20px; background: #fff; font-size: 13.5pt; }
+.col-box.open .col-body { display: block; }
+
+/* ========== Page4 课堂训练 ========== */
+.score-banner { background: linear-gradient(135deg, #f0edff, #e0daff); border-radius: 12px; padding: 14px 20px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; border: 1px solid var(--border); }
+.score-number { font-size: 22pt; font-weight: 700; color: var(--primary-dark); }
+.score-reset { background: transparent; border: 2px solid var(--primary); color: var(--primary); border-radius: 16px; padding: 4px 14px; font-size: 12pt; cursor: pointer; transition: all 0.2s; }
+.score-reset:hover { background: var(--primary); color: #fff; }
+.exercise { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px; margin-bottom: 18px; }
+.q-text { font-size: 14pt; margin: 10px 0 6px; }
+.options label { display: block; padding: 8px 14px; margin: 4px 0; border: 1px solid var(--border); border-radius: 8px; cursor: pointer; font-size: 14pt; transition: all 0.2s; background: #faf8ff; }
+.options label:hover { background: #f0edff; border-color: var(--primary); }
+.options label.disabled { pointer-events: none; }
+.options label.correct { background: #d4efdf; border-color: var(--green); color: var(--green); font-weight: 700; }
+.options label.wrong { background: #fadbd8; border-color: var(--red); color: var(--red); }
+.source-material { border-left: 4px solid var(--primary); padding: 8px 14px; margin: 8px 0; background: #faf8ff; font-size: 13pt; }
+.source-ref { text-align: right; color: #888; font-size: 10pt; margin-bottom: 8px; }
+
+/* ========== 答案区（通用） ========== */
+.a { display: none; background: #f0edff; border: 1px solid #d5cef0; border-radius: 8px; padding: 12px 16px; margin: 10px 0; font-size: 14pt; }
+.a.show { display: block; }
+.ans-btn { background: var(--primary); color: #fff; border: none; border-radius: 20px; padding: 6px 18px; font-size: 12pt; cursor: pointer; margin: 6px 0; transition: all 0.2s; }
+.ans-btn:hover { transform: scale(1.05); background: #5a4ac7; }
+
+/* ========== Page5 知识结构图 ========== */
+.kg-wrap-simple { background: #fff; border-radius: 14px; padding: 24px; max-width: 700px; margin: 0 auto; box-shadow: 0 2px 12px rgba(124,108,240,0.08); }
+.kg-title { text-align: center; font-size: 17pt; font-weight: 700; color: var(--primary-dark); margin-bottom: 20px; }
+.kg-chain { display: flex; flex-direction: column; align-items: center; }
+.kg-node { width: 90%; border-radius: 12px; padding: 16px 20px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.06); cursor: pointer; transition: all 0.3s; position: relative; }
+.kg-node:hover { transform: scale(1.03); box-shadow: 0 4px 20px rgba(124,108,240,0.25); }
+.kg-node:active { transform: scale(0.98); }
+.kg-node.left { align-self: flex-start; } .kg-node.right { align-self: flex-end; }
+.kg-node.c1 { background: #e8e0ff; border: 2px solid #7c6cf0; }
+.kg-node.c2 { background: #fff3e0; border: 2px solid #f0ad4e; }
+.kg-node.c3 { background: #e0f2e9; border: 2px solid #27ae60; }
+.kg-node.c4 { background: #fdecea; border: 2px solid #e74c3c; }
+.kg-node strong { display: block; font-size: 14pt; margin: 6px 0; }
+.kg-node p { font-size: 12pt; color: #555; margin: 4px 0; }
+.kg-icon { font-size: 22pt; }
+.kg-arrow { font-size: 20pt; color: var(--primary); margin: 4px 0; }
+@keyframes kgPulse { 0%, 100% { box-shadow: 0 2px 8px rgba(0,0,0,0.06); } 50% { box-shadow: 0 2px 20px rgba(124,108,240,0.18); } }
+.kg-node.pulse { animation: kgPulse 3s ease-in-out infinite; }
+.kg-expand-badge { position: absolute; top: -10px; right: -8px; background: var(--primary); color: #fff; font-size: 11pt; font-weight: 600; padding: 3px 10px 3px 8px; border-radius: 12px; box-shadow: 0 2px 8px rgba(124,108,240,0.35); white-space: nowrap; transition: all 0.3s; z-index: 2; }
+.kg-expand-badge .badge-arrow { display: inline-block; margin-right: 3px; transition: transform 0.3s; }
+.kg-node.expanded .kg-expand-badge { background: #27ae60; box-shadow: 0 2px 8px rgba(39,174,96,0.35); }
+.kg-node.expanded .kg-expand-badge .badge-arrow { transform: rotate(180deg); }
+.kg-detail { max-height: 0; overflow: hidden; font-size: 12pt; color: #666; margin-top: 0; padding-top: 0; border-top: none; transition: all 0.4s ease; }
+.kg-node.expanded .kg-detail { max-height: 300px; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #ddd; }
+.kg-node.expanded { animation: none; }
+.kg-hint-banner { background: linear-gradient(135deg, #e8e0ff, #f3e8ff); border: 1.5px dashed var(--primary); border-radius: 10px; padding: 10px 18px; margin-bottom: 18px; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 13pt; font-weight: 600; color: var(--primary-dark); }
+.kg-hint-banner .hint-click { display: inline-block; background: var(--primary); color: #fff; padding: 2px 10px; border-radius: 10px; font-size: 12pt; margin: 0 4px; }
+.kg-rules-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+.kg-rule { padding: 10px 14px; border-radius: 10px; font-size: 12.5pt; text-align: center; font-weight: 600; }
+.kg-rule.r1 { background: #e8e0ff; color: #5a4ac7; }
+.kg-rule.r2 { background: #fff3e0; color: #e67e22; }
+.kg-rule.r3 { background: #e0f2e9; color: #27ae60; }
+.kg-rule.r4 { background: #fdecea; color: #e74c3c; }
+
+/* ========== 五关交互组件 ========== */
+/* ① 拖拽排序 */
+.sort-pool { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; justify-content: center; }
+.sort-item { padding: 8px 16px; background: #fff; border: 2px solid var(--primary); border-radius: 10px; cursor: grab; font-weight: 700; font-size: 13pt; color: #5a4ac7; user-select: none; transition: all 0.2s; }
+.sort-item:active { cursor: grabbing; }
+.sort-item.dragging { opacity: 0.35; }
+.sort-item.placed { background: #e0daff; cursor: default; pointer-events: none; opacity: 0.6; }
+.sort-slots { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; justify-content: center; }
+.sort-slot { min-width: 90px; min-height: 46px; border: 2px dashed #dcd4f5; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 12pt; transition: all 0.2s; background: #faf8ff; position: relative; }
+.sort-slot.filled { border-style: solid; background: #f0edff; }
+.sort-slot.correct { border-color: var(--green); background: #d4efdf; }
+.sort-slot.wrong { border-color: var(--red); background: #fadbd8; }
+.sort-slot .slot-label { position: absolute; top: -20px; font-size: 10pt; color: #999; white-space: nowrap; }
+.sort-check-btn { display: block; margin: 10px auto; }
+.sort-result { display: none; text-align: center; padding: 8px; border-radius: 8px; margin-top: 8px; font-weight: 700; font-size: 13pt; }
+.sort-result.show { display: block; }
+.sort-result.pass { background: #d4efdf; color: var(--green); border: 1px solid var(--green); }
+.sort-result.fail { background: #fadbd8; color: var(--red); border: 1px solid var(--red); }
+/* ② 填空填词 */
+.fill-blank-wrap { margin: 14px 0; }
+.fill-blank-row { display: flex; align-items: center; margin: 8px 0; font-size: 13pt; flex-wrap: wrap; gap: 6px; }
+.fill-input { width: 110px; padding: 8px 12px; border: 2px solid #dcd4f5; border-radius: 8px; font-size: 13pt; text-align: center; transition: all 0.2s; background: #faf8ff; }
+.fill-input:focus { border-color: var(--primary); outline: none; box-shadow: 0 0 0 3px rgba(124,108,240,0.15); }
+.fill-input.correct { border-color: var(--green); background: #d4efdf; color: var(--green); font-weight: 700; }
+.fill-input.wrong { border-color: var(--red); background: #fadbd8; color: var(--red); }
+/* ③ 连线匹配 */
+.match-area { background: #faf8ff; border-radius: 12px; padding: 16px; margin: 12px 0; border: 1px solid var(--border); }
+.match-cols { display: flex; gap: 30px; justify-content: center; flex-wrap: wrap; }
+.match-col { display: flex; flex-direction: column; gap: 8px; min-width: 110px; }
+.match-col-label { text-align: center; font-weight: 700; font-size: 12pt; color: var(--primary-dark); margin-bottom: 4px; }
+.match-item { padding: 10px 14px; border-radius: 10px; font-size: 12pt; cursor: pointer; transition: all 0.2s; border: 2px solid #dcd4f5; background: #fff; text-align: center; }
+.match-item.selected { border-color: var(--primary); background: #f0edff; box-shadow: 0 0 0 3px rgba(124,108,240,0.2); }
+.match-item.matched { border-color: var(--green); background: #d4efdf; color: var(--green); cursor: default; opacity: 0.75; }
+/* ④ SVG 地图标注 */
+.map-zone { position: relative; width: 100%; max-width: 520px; margin: 14px auto; background: #faf8ff; border: 2px solid var(--border); border-radius: 14px; padding: 16px; text-align: center; }
+.map-instruction { font-size: 11pt; color: #888; margin-bottom: 8px; }
+.map-marker { cursor: pointer; transition: all 0.2s; }
+.map-marker:hover { filter: brightness(0.9); }
+.map-checklist { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 10px; }
+.map-check-item { font-size: 11pt; padding: 4px 10px; border-radius: 8px; background: #fff; border: 1px solid var(--border); transition: all 0.2s; }
+.map-check-item.done { background: #d4efdf; border-color: var(--green); color: var(--green); }
+/* ⑤ 翻转卡 */
+.flash-section { margin: 18px 0; }
+.flash-section-title { text-align: center; font-size: 13pt; color: var(--primary-dark); margin-bottom: 10px; font-weight: 700; }
+.flash-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; }
+.flash-card { perspective: 700px; height: 140px; cursor: pointer; }
+.flash-inner { position: relative; width: 100%; height: 100%; transition: transform 0.5s; transform-style: preserve-3d; }
+.flash-card.flipped .flash-inner { transform: rotateY(180deg); }
+.flash-front, .flash-back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 12px; display: flex; align-items: center; justify-content: center; padding: 10px; font-size: 11pt; text-align: center; }
+.flash-front { background: linear-gradient(135deg,#7c6cf0,#5a4ac7); color: #fff; font-weight: 700; }
+.flash-back { background: #fff; color: #333; transform: rotateY(180deg); border: 2px solid var(--primary); font-size: 10.5pt; line-height: 1.5; }
+/* 关卡通过动画 */
+.stage-done { display: none; background: linear-gradient(135deg,#d4efdf,#a9dfbf); border: 2px solid var(--green); border-radius: 14px; padding: 14px 18px; margin: 12px 0; text-align: center; font-size: 14pt; font-weight: 700; color: var(--green); animation: fadeInUp 0.4s ease; }
+.stage-done.show { display: block; }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ========== 结束页 ========== */
+.recap-section { margin-bottom: 24px; }
+.recap-title { text-align: center; font-size: 17pt; font-weight: 700; color: var(--primary-dark); margin-bottom: 16px; }
+.recap-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.recap-card { background: #fff; border-radius: 14px; padding: 20px 16px 14px; border: 1px solid var(--border); box-shadow: 0 3px 12px rgba(124,108,240,0.08); position: relative; text-align: left; }
+.recap-card-num { position: absolute; top: -12px; left: 16px; width: 28px; height: 28px; border-radius: 50%; background: var(--primary); color: #fff; font-size: 14pt; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.recap-card h3 { font-size: 14pt; font-weight: 700; color: var(--primary-dark); margin: 4px 0 10px; padding-bottom: 8px; border-bottom: 2px solid var(--primary-light); }
+.recap-card ul { list-style: none; padding: 0; }
+.recap-card ul li { font-size: 12.5pt; line-height: 1.7; padding: 4px 0 4px 18px; position: relative; color: #444; }
+.recap-card ul li::before { content: '▸'; position: absolute; left: 0; top: 4px; color: var(--primary); font-size: 10pt; }
+.recap-card ul li strong { color: var(--primary-dark); }
+.bottom-nav { display: flex; justify-content: space-between; align-items: center; background: #fff; padding: 14px 20px; margin: 20px 0; border-radius: 12px; box-shadow: 0 2px 10px rgba(124,108,240,0.08); font-size: 12pt; }
+.bottom-nav a { color: #5a4ac7; text-decoration: none; }
+.bottom-nav .nav-center { font-weight: 700; color: var(--primary-dark); }
+footer { text-align: center; padding: 20px 0 10px; border-top: 2px solid var(--border); margin-top: 24px; font-size: 12pt; color: #999; }
+footer p { margin: 4px 0; }
+
+/* ========== 响应式 ========== */
+@media (max-width: 680px) {
+  .recap-grid { grid-template-columns: 1fr; }
+  .flash-grid { grid-template-columns: 1fr 1fr; }
+  .learn-target .target-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ============ page0 封面 ============ -->
+<div class="page-slide active" id="page0">
+  <div class="hero-wrap">
+    <div class="hero-unit">第三单元 · 明清时期（至鸦片战争前）：统一多民族封建国家的巩固与发展</div>
+    <h1>第16课 · 明朝的对外关系</h1>
+    <div class="hero-sub">统编版初中历史  七年级下册</div>
+  </div>
+  <div class="learn-target" id="learnTargets">
+    <h3>🎯 学习目标（点击标记已了解 → 闯关解锁知识要点）</h3>
+    <div class="target-grid">
+      <div class="target-item" onclick="toggleTarget(this)" data-id="t1">🕐 <strong>时空观念：</strong>知道郑和下西洋（1405—1433）、戚继光抗倭（1561台州九战九捷）、葡萄牙攫取澳门居住权（1553）等史事的时间与空间</div>
+      <div class="target-item" onclick="toggleTarget(this)" data-id="t2">📜 <strong>史料实证：</strong>依据《天妃灵应之记碑文》《郑和航海图》与三宝庙地名，说明郑和远航的条件与影响</div>
+      <div class="target-item" onclick="toggleTarget(this)" data-id="t3">🔍 <strong>历史解释：</strong>理解郑和下西洋是和平交往，戚继光抗倭是反侵略战争，认识明朝对外关系的两面性</div>
+      <div class="target-item" onclick="toggleTarget(this)" data-id="t4">❤️ <strong>家国情怀：</strong>感悟郑和开放包容、戚继光保家卫国的精神，认识援朝抗倭的国际担当与澳门主权问题</div>
+    </div>
+    <div class="stage-done" id="targetsDone">✅ 学习目标已全部了解，可以开始学习！</div>
+  </div>
+  <button class="start-btn" onclick="goPage(1)">📖 开始学习 →</button>
+</div>
+
+<!-- ============ page1 知识要点 + 五关闯关 ============ -->
+<div class="page-slide" id="page1">
+  <div class="slide-header">
+    <div class="module-num">模块一</div>
+    <div class="module-title">知识要点 · 闯关解锁</div>
+  </div>
+  <div class="stage-progress-wrap">
+    <div class="stage-progress-text">
+      <span>🏆 学习进度</span><strong id="stageProgressLabel">0/5 关完成</strong>
+    </div>
+    <div class="stage-progress-bar-bg">
+      <div class="stage-progress-bar-fill" id="stageProgressBar" style="width:0%"></div>
+    </div>
+  </div>
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTabV2('tab1')">一、郑和下西洋</button>
+    <button class="tab-btn" onclick="switchTabV2('tab2')">二、戚继光抗倭</button>
+    <button class="tab-btn" onclick="switchTabV2('tab3')">三、援朝抗倭与澳门问题</button>
+  </div>
+
+  <!-- ===== Tab1：郑和下西洋 + ①拖拽排序 + 翻转卡 ===== -->
+  <div class="kp-card tab-panel active" id="tab1">
+    <div class="timeline-bar">15世纪初 国力强盛　→　1405 郑和首次下西洋　→　1433 七次下西洋结束　→　最远抵非洲东海岸与红海沿岸</div>
+    <h3>一、郑和下西洋</h3>
+    <ul>
+      <li><span class="kwd">目的与条件</span>：15世纪初，明朝经济逐步繁荣，国力雄厚，成为世界上的强国。<span class="kwd">明成祖</span>时，派郑和率领船队出使西洋<sup>①</sup>，提高了明朝在国际上的地位和威望，同时推动了中外贸易发展。</li>
+      <li><span class="kwd">经过</span>：<span class="kwd">1405—1433年，郑和率船队七次下西洋</span>。郑和的船队先后到达亚洲和非洲的30多个国家和地区，<span class="kwd">最远到达非洲东海岸和红海沿岸</span>。今天的越南、印度尼西亚、泰国、柬埔寨、马来西亚、斯里兰卡、印度、伊朗、沙特阿拉伯、索马里、肯尼亚、坦桑尼亚等国家，郑和的船队都曾访问过。</li>
+      <li><span class="kwd">交往方式</span>：所到之处，郑和及随行人员都要访问当地的首领，赠送礼品，表达通好的意愿，同时与当地居民进行商品交易——这是一次<span class="kwd">和平友好</span>的远航。</li>
+      <li><span class="kwd">注释① 西洋</span>：地理概念，在不同时期含义有所不同。明初，人们通常把当时东海及其以外的海域称为"东洋"，把今文莱以西的东南亚和印度洋一带海域及沿岸地区称为"西洋"。</li>
+    </ul>
+    <div class="link-bar">📌 <strong>中考常考：</strong>郑和下西洋的条件（明朝国力强盛）、时间（1405—1433年）、次数（七次）、最远到达（非洲东海岸和红海沿岸）、性质（和平友好交往）、意义（世界航海史空前壮举，发展海上丝绸之路）。注意区分"西洋"的古今含义。<span class="tag-zhongkao">中考链接</span></div>
+
+    <!-- ① 拖拽排序 -->
+    <div class="challenge-title">🎮 挑战一：请将明朝对外关系大事按时间顺序拖入槽位</div>
+    <div class="sort-pool" id="sortPool1">
+      <span class="sort-item" draggable="true" data-sortkey="k1405" id="item_k1405">1405年 郑和率领船队首次下西洋</span>
+      <span class="sort-item" draggable="true" data-sortkey="k1433" id="item_k1433">1433年 郑和第七次下西洋结束</span>
+      <span class="sort-item" draggable="true" data-sortkey="k1553" id="item_k1553">1553年 葡萄牙殖民者攫取澳门居住权</span>
+      <span class="sort-item" draggable="true" data-sortkey="k1561" id="item_k1561">1561年 戚继光台州九战九捷</span>
+      <span class="sort-item" draggable="true" data-sortkey="k1573" id="item_k1573">1573年 葡萄牙殖民者将白银改交明朝地方政府</span>
+      <span class="sort-item" draggable="true" data-sortkey="kWanli" id="item_kWanli">明朝万历年间 两次出兵援朝抗倭</span>
+    </div>
+    <div class="sort-slots">
+      <div class="sort-slot" data-slot="0"><span class="slot-label">第1步</span></div>
+      <div class="sort-slot" data-slot="1"><span class="slot-label">第2步</span></div>
+      <div class="sort-slot" data-slot="2"><span class="slot-label">第3步</span></div>
+      <div class="sort-slot" data-slot="3"><span class="slot-label">第4步</span></div>
+      <div class="sort-slot" data-slot="4"><span class="slot-label">第5步</span></div>
+      <div class="sort-slot" data-slot="5"><span class="slot-label">第6步</span></div>
+    </div>
+    <button class="ans-btn sort-check-btn" onclick="checkSort()">✅ 提交排序</button>
+    <div class="sort-result" id="sortResult"></div>
+    <div class="stage-done" id="stageSortDone">🎉 第①关通过！时序逻辑已掌握</div>
+
+    <!-- 翻转卡 -->
+    <div class="flash-section">
+      <div class="flash-section-title">🧠 核心概念翻转卡（点击翻面）</div>
+      <div class="flash-grid">
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">郑和下西洋</div><div class="flash-back">1405—1433年，明成祖派郑和率船队七次下西洋，先后到达亚洲和非洲30多个国家和地区，最远到达非洲东海岸和红海沿岸。访问首领、赠送礼品、表达通好意愿、与居民商品交易，是和平友好交往。堪称世界航海史上空前壮举，发展了海上丝绸之路，增进了中国与亚非国家地区的相互了解和友好往来。<span class="tag-zhongkao">中考链接</span></div></div></div>
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">远航的条件</div><div class="flash-back">15世纪初明朝经济逐步繁荣、国力雄厚，成为世界强国（根本原因）；明成祖大力支持；造船与航海技术先进（最大海船可乘千人，能准确测定航区、航线和船位，有效利用季风、海流）；郑和本人吃苦耐劳、英勇无畏，船队组织严密、分工明确。<span class="tag-value">历史解释</span></div></div></div>
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">"三宝"命名现象</div><div class="flash-back">泰国有三宝公庙、马来西亚有三宝山、印度尼西亚有三宝庙、三宝井、三宝洞。"三宝"是郑和的小名，这些东南亚国家和地区用郑和的名字命名地名和庙宇，反映郑和下西洋在东南亚影响深远、深受当地人民感念与尊崇，是中外友好交往的历史见证。<span class="tag-value">史料实证</span></div></div></div>
+      </div>
+    </div>
+    <div class="stage-done" id="stageFlipsDone">🎉 第⑤关通过！概念翻转卡已全部查看</div>
+  </div>
+
+  <!-- ===== Tab2：戚继光抗倭 + ②填空 + 翻转卡 ===== -->
+  <div class="kp-card tab-panel" id="tab2">
+    <div class="timeline-bar">元末明初 倭寇出现　→　明朝中期 倭患严重　→　1561 台州九战九捷　→　东南沿海倭患基本解除</div>
+    <h3>二、戚继光抗倭</h3>
+    <ul>
+      <li><span class="kwd">倭寇与倭患</span>：我国古代称日本为倭国。元末明初，日本的一些武士<sup>①</sup>和奸商，组成海盗武装集团，到我国东南沿海地区进行走私贸易和抢劫，被称为"<span class="kwd">倭寇</span>"。明朝中期，随着日本国内社会动荡加剧，特别是由于<span class="kwd">明朝政治腐败，海防松懈</span>，倭寇与我国海盗、奸商等相互勾结，对我国沿海的武装抢劫日益猖獗，造成严重的倭患。</li>
+      <li><span class="kwd">戚家军</span>：在东南倭寇最猖獗的时候，明王朝年轻将领<span class="kwd">戚继光</span>到东南沿海抗倭。戚继光南下浙江，多次击退倭寇的侵犯。为提高军队战斗力，他大力整顿军队，招募农民和矿工，进行严格训练，操练新阵法（鸳鸯阵）。他统领的军队训练有素、纪律严明、能征善战，被誉为"<span class="kwd">戚家军</span>"。</li>
+      <li><span class="kwd">台州大捷</span>：<span class="kwd">1561年，倭寇大举侵犯浙江。戚继光率军英勇作战，在台州九战九捷</span>，先后歼灭倭寇数千人，烧毁倭船无数，平定了浙东地区的倭患。此后，戚继光又率军进入福建，与广东地区的抗倭将领带领广大军民，消灭当地的倭寇，使东南沿海的倭患基本解除。</li>
+      <li><span class="kwd">性质与评价</span>：<span class="kwd">戚继光领导的抗倭战争是一场反侵略的战争，他是我国历史上的民族英雄</span>。</li>
+      <li><span class="kwd">注释① 日本武士</span>：日本武士是大封建主的卫队。很多失去军职的武士成为倭寇。</li>
+    </ul>
+    <div class="link-bar">📌 <strong>中考常考：</strong>"倭寇"的含义；戚家军纪律严明、鸳鸯阵；1561年台州九战九捷；抗倭战争的性质是"反侵略战争"；戚继光是"民族英雄"。注意：戚继光抗倭与郑和下西洋性质不同——前者反侵略，后者和平交往。<span class="tag-zhongkao">中考链接</span></div>
+
+    <!-- ② 填空填词 -->
+    <div class="challenge-title">🎮 挑战二：填写下列关键词（戚继光抗倭）</div>
+    <div class="fill-blank-wrap" id="fillBlanks">
+      <div class="fill-blank-row">1. 元末明初，日本的一些武士和奸商组成海盗武装集团，到我国东南沿海走私贸易和抢劫，被称为 <input type="text" class="fill-input" data-answer="倭寇" placeholder="填名称"> 。</div>
+      <div class="fill-blank-row">2. 戚继光招募农民和矿工严格训练、操练新阵法，他统领的军队被誉为" <input type="text" class="fill-input" data-answer="戚家军" placeholder="填军队名"> "。</div>
+      <div class="fill-blank-row">3. 1561年，戚继光率军在 <input type="text" class="fill-input" data-answer="台州" placeholder="填地名"> 九战九捷，平定了浙东地区的倭患。</div>
+      <div class="fill-blank-row">4. 戚继光领导的抗倭战争是一场 <input type="text" class="fill-input" data-answer="反侵略" placeholder="填性质"> 战争，他是我国历史上的民族英雄。</div>
+      <div class="fill-blank-row">5. 明朝中期，由于明朝政治腐败、 <input type="text" class="fill-input" data-answer="海防" placeholder="填两字词"> 松懈，倭寇与我国海盗、奸商相互勾结，武装抢劫日益猖獗。</div>
+    </div>
+    <button class="ans-btn" onclick="checkFillBlanks()" style="display:block;margin:10px auto;">✅ 提交答案</button>
+    <div class="sort-result" id="fillResult"></div>
+    <div class="stage-done" id="stageFillDone">🎉 第②关通过！关键词已掌握</div>
+
+    <!-- 翻转卡 -->
+    <div class="flash-section">
+      <div class="flash-section-title">🧠 核心概念翻转卡（点击翻面）</div>
+      <div class="flash-grid">
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">倭寇与倭患</div><div class="flash-back">倭寇是元末明初日本武士、奸商组成的海盗武装集团，到我国东南沿海走私贸易、抢劫。明朝中期因政治腐败、海防松懈，倭寇与我国海盗奸商勾结，杀居民、劫财货、无恶不作，沿海各地遭重大破坏，形成严重倭患。<span class="tag-value">历史解释</span></div></div></div>
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">戚家军</div><div class="flash-back">戚继光为彻底打败倭寇，大力整顿军队，招募农民和矿工，严格训练、操练新阵法（鸳鸯阵）。他统领的军队训练有素、纪律严明、能征善战，被誉为"戚家军"，在台州九战九捷中歼敌数千、烧毁倭船无数，平定浙东倭患。<span class="tag-zhongkao">中考链接</span></div></div></div>
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">民族英雄戚继光</div><div class="flash-back">戚继光率军平定浙东倭患后进入福建，与广东抗倭将领和广大军民消灭当地倭寇，使东南沿海倭患基本解除。戚继光领导的抗倭战争是一场反侵略的战争，他保卫了人民生命财产安全，是我国历史上的民族英雄。<span class="tag-value">家国情怀</span></div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Tab3：援朝抗倭 + 澳门问题 + ③连线 + ④地图 + 翻转卡 ===== -->
+  <div class="kp-card tab-panel" id="tab3">
+    <div class="timeline-bar">周边国家称臣纳贡、册封贸易　→　万历年间援朝抗倭　→　1553 葡萄牙攫取澳门居住权　→　1573 设守澳官加强管理</div>
+    <h3>三、援朝抗倭战争</h3>
+    <ul>
+      <li><span class="kwd">宗藩与贸易</span>：明朝继承了中国历代王朝处理周边国家关系的方式。朝鲜、琉球、缅甸、泰国、越南、柬埔寨、老挝、印度尼西亚等周边国家向中国称臣纳贡，并和中国进行贸易，中国对这些周边国家的国王进行册封。</li>
+      <li><span class="kwd">援朝抗倭</span>：明朝万历年间，日本权臣<span class="kwd">丰臣秀吉</span>发动侵略朝鲜的战争。明朝应朝鲜请求，<span class="kwd">两次出兵援助，都取得了胜利</span>。援朝抗倭战争沉重打击了日本的政治军事势力，明朝的国力也因此受到削弱。</li>
+    </ul>
+    <h3>四、葡萄牙人攫取在澳门的居住权</h3>
+    <ul>
+      <li><span class="kwd">殖民东来</span>：从16世纪开始，一些欧洲殖民者相继来到我国沿海地区，进行侵略活动。葡萄牙殖民者几次侵入广东、福建、浙江地区，都被我国军民赶走。</li>
+      <li><span class="kwd">攫取居住权</span>：<span class="kwd">1553年，葡萄牙殖民者借口遇到风浪，请求暂时借地晾晒货物</span>。他们许诺每年缴纳白银500两，买通了广东地方官员，得以在澳门上岸，搭篷建屋，进行贸易。</li>
+      <li><span class="kwd">加强管理</span>：1573年，葡萄牙殖民者将500两白银改交明朝地方政府。后来，明政府在澳门设置<span class="kwd">守澳官</span>，驻扎军队，加强对澳门的管理。澳门问题的历史由此而来。</li>
+    </ul>
+    <div class="link-bar">📌 <strong>中考常考：</strong>援朝抗倭战争体现明朝的国际担当（应朝鲜请求两次出兵援助并获胜）；葡萄牙殖民者1553年攫取在澳门的居住权、1573年改交白银、明政府设守澳官驻军管理——注意区分"攫取居住权"与"割占"（澳门主权问题的由来）。<span class="tag-zhongkao">中考链接</span></div>
+
+    <!-- ③ 连线匹配 -->
+    <div class="challenge-title">🎮 挑战三：将左侧人物/国家与右侧对应的史事配对（先点左，再点右）</div>
+    <div class="match-area">
+      <div class="match-cols">
+        <div class="match-col match-left">
+          <div class="match-col-label">人物/国家</div>
+          <div class="match-item match-left" data-match="a" onclick="selectMatch(this)">郑和</div>
+          <div class="match-item match-left" data-match="b" onclick="selectMatch(this)">戚继光</div>
+          <div class="match-item match-left" data-match="c" onclick="selectMatch(this)">丰臣秀吉</div>
+          <div class="match-item match-left" data-match="d" onclick="selectMatch(this)">葡萄牙殖民者</div>
+          <div class="match-item match-left" data-match="e" onclick="selectMatch(this)">陈诚</div>
+        </div>
+        <div class="match-col match-right">
+          <div class="match-col-label">史事</div>
+          <div class="match-item match-right" data-match="d" onclick="pairMatch(this)">1553年借口借地晾晒货物，攫取在澳门的居住权</div>
+          <div class="match-item match-right" data-match="a" onclick="pairMatch(this)">1405—1433年七次下西洋，最远到达非洲东海岸和红海沿岸</div>
+          <div class="match-item match-right" data-match="e" onclick="pairMatch(this)">1414年携带图书和丝绸、布匹等礼品出使中亚各国</div>
+          <div class="match-item match-right" data-match="b" onclick="pairMatch(this)">1561年台州九战九捷，平定浙东倭患，被誉为民族英雄</div>
+          <div class="match-item match-right" data-match="c" onclick="pairMatch(this)">明朝万历年间发动侵略朝鲜的战争，明朝两次出兵援助</div>
+        </div>
+      </div>
+      <div class="sort-result" id="matchResult"></div>
+    </div>
+    <div class="stage-done" id="stageMatchDone">🎉 第③关通过！人物/国家与史事对应正确</div>
+
+    <!-- ④ 地图标注 -->
+    <div class="challenge-title">🎮 挑战四：在郑和下西洋路线示意地图上依次点击标注五处地点</div>
+    <div class="map-zone">
+      <div class="map-instruction">点击下方圆点，完成刘家港、占城、满剌加、古里、木骨都束五处地点的标注（由近及远的航线）</div>
+      <svg id="mapContainer" viewBox="0 0 400 300" width="100%" style="max-width:400px;">
+        <rect x="0" y="0" width="400" height="300" fill="#f0edff" rx="12"/>
+        <path d="M 60 95 Q 200 60 340 105" stroke="#b3a8ff" stroke-width="8" fill="none" stroke-linecap="round"/>
+        <text x="200" y="42" font-size="14" fill="#5a4ac7" text-anchor="middle">郑和下西洋路线示意地图</text>
+        <circle class="map-marker" data-point="pt-liujia" cx="340" cy="110" r="12" fill="#fff" stroke="#7c6cf0" stroke-width="3"/>
+        <circle class="map-marker" data-point="pt-zhancheng" cx="300" cy="150" r="12" fill="#fff" stroke="#7c6cf0" stroke-width="3"/>
+        <circle class="map-marker" data-point="pt-manlajia" cx="245" cy="185" r="12" fill="#fff" stroke="#7c6cf0" stroke-width="3"/>
+        <circle class="map-marker" data-point="pt-guli" cx="155" cy="160" r="12" fill="#fff" stroke="#7c6cf0" stroke-width="3"/>
+        <circle class="map-marker" data-point="pt-mugudushu" cx="70" cy="130" r="12" fill="#fff" stroke="#7c6cf0" stroke-width="3"/>
+        <text x="50" y="265" font-size="12" fill="#5a4ac7">西（非洲）</text>
+        <text x="300" y="265" font-size="12" fill="#5a4ac7">东（中国）</text>
+      </svg>
+      <div class="map-checklist" id="mapChecklist">
+        <span class="map-check-item" data-point="pt-liujia">刘家港（今江苏太仓浏河镇）</span>
+        <span class="map-check-item" data-point="pt-zhancheng">占城（今越南中南部）</span>
+        <span class="map-check-item" data-point="pt-manlajia">满剌加（今马来西亚马六甲一带）</span>
+        <span class="map-check-item" data-point="pt-guli">古里（今印度科泽科德一带）</span>
+        <span class="map-check-item" data-point="pt-mugudushu">木骨都束（今索马里摩加迪沙一带）</span>
+      </div>
+    </div>
+    <div class="stage-done" id="stageMapDone">🎉 第④关通过！空间定位已掌握</div>
+
+    <!-- 翻转卡 -->
+    <div class="flash-section">
+      <div class="flash-section-title">🧠 核心概念翻转卡（点击翻面）</div>
+      <div class="flash-grid">
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">援朝抗倭战争</div><div class="flash-back">明朝继承历代王朝处理周边国家关系的方式，周边国家向中国称臣纳贡、进行贸易，中国对周边国家国王册封。明朝万历年间，日本权臣丰臣秀吉发动侵略朝鲜的战争，明朝应朝鲜请求两次出兵援助、都取得胜利，沉重打击日本政治军事势力，明朝国力也因此受到削弱。<span class="tag-value">家国情怀</span></div></div></div>
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">葡萄牙攫取澳门居住权</div><div class="flash-back">16世纪起欧洲殖民者相继来到我国沿海。1553年葡萄牙殖民者借口遇到风浪、请求暂时借地晾晒货物，许诺每年缴纳白银500两，买通广东地方官员得以在澳门上岸、搭篷建屋、进行贸易；1573年改将白银交明朝地方政府。后来明政府在澳门设守澳官、驻扎军队、加强管理。<span class="tag-zhongkao">中考链接</span></div></div></div>
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">明初的对外交往</div><div class="flash-back">明太祖积极与周边国家和地区发展友好关系，"命使出疆，周于四维，历邦国，足履其境者三十六"。明成祖时除派郑和下西洋外，还向各国派遣使臣50多次；1414年派陈诚携带图书、丝绸、布匹等礼品出使中亚各国；浡泥国、苏禄国国王来华访问时因病去世，安葬在中国。<span class="tag-value">史料实证</span></div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ page2 重难点解析 ============ -->
+<div class="page-slide" id="page2">
+  <div class="slide-header">
+    <div class="module-num">模块二</div>
+    <div class="module-title">重难点解析</div>
+  </div>
+
+  <!-- 组1 -->
+  <div class="acc-group open" id="acc1">
+    <div class="acc-group-hd pt1" onclick="toggleAccGrp('acc1')">
+      <h3>重点一 · 郑和下西洋的条件、经过与意义</h3>
+      <span class="acc-arrow">▼</span>
+    </div>
+    <div class="acc-group-bd">
+      <div class="deep-card">
+        <div class="deep-card-hd">【基础理解】远航的条件与经过</div>
+        <div class="deep-card-bd show">条件：15世纪初明朝经济逐步繁荣、国力雄厚，成为世界强国（根本原因）；明成祖的支持；造船技术与航海技术先进，最大海船可乘千人，能准确测定航区、航线和船位，有效利用季风、海流航行；船队分工明确、编组严密。经过：1405—1433年郑和率船队七次下西洋，先后到达亚洲和非洲30多个国家和地区，最远到达非洲东海岸和红海沿岸。方式：访问当地首领、赠送礼品、表达通好意愿、与居民进行商品交易。</div>
+      </div>
+      <div class="deep-card">
+        <div class="deep-card-hd">【联系拓展】性质、地位与意义</div>
+        <div class="deep-card-bd">性质：和平友好的对外交往，与西方殖民者的掠夺远航形成鲜明对比。地位：时间之长、规模之大，堪称世界航海史上的空前壮举，比欧洲航海家的远航早半个多世纪。意义：发展了海上丝绸之路，增进了中国与亚非国家和地区的相互了解和友好往来，为人类的航海事业作出了伟大贡献；第六次远航返回时有16个国家和地区的使团共1200余人随船队来华，说明其国际影响深远。东南亚"三宝"地名与庙宇正是这一影响的见证。<span class="tag-value">历史解释</span></div>
+      </div>
+      <div class="deep-card">
+        <div class="deep-card-hd">【素养提升】中考典型例题</div>
+        <div class="deep-card-bd">
+          <p><span class="tag-zhongkao">中考链接</span><strong>例题：</strong>郑和下西洋最远到达（　）A.欧洲西海岸 B.非洲东海岸和红海沿岸 C.美洲东海岸 D.日本</p>
+          <p>🎯 <strong>答案：B。</strong>1405—1433年郑和率船队七次下西洋，先后到达亚洲和非洲30多个国家和地区，最远到达非洲东海岸和红海沿岸。解题关键：把"郑和下西洋（和平交往）"与"新航路开辟（殖民掠夺）"的目的与性质区分开，同时牢记"最远到达"这一高频考点。</p>
+        </div>
+      </div>
+      <div class="acc-mastered"><button onclick="markMastered('acc1',this)">✅ 我已掌握</button></div>
+    </div>
+  </div>
+
+  <!-- 组2 -->
+  <div class="acc-group" id="acc2">
+    <div class="acc-group-hd pt2" onclick="toggleAccGrp('acc2')">
+      <h3>重点二 · 戚继光抗倭与民族英雄</h3>
+      <span class="acc-arrow">▼</span>
+    </div>
+    <div class="acc-group-bd">
+      <div class="deep-card">
+        <div class="deep-card-hd">【基础理解】倭患的由来与戚家军</div>
+        <div class="deep-card-bd">倭患由来：我国古代称日本为倭国，元末明初日本的一些武士和奸商组成海盗武装集团，到我国东南沿海进行走私贸易和抢劫，被称为"倭寇"；明朝中期日本国内社会动荡加剧，加上明朝政治腐败、海防松懈，倭寇与我国海盗、奸商勾结，武装抢劫日益猖獗，造成严重倭患。戚家军：戚继光到东南沿海抗倭，大力整顿军队，招募农民和矿工，严格训练、操练新阵法（鸳鸯阵），军队训练有素、纪律严明、能征善战，被誉为"戚家军"。</div>
+      </div>
+      <div class="deep-card">
+        <div class="deep-card-hd">【联系拓展】台州大捷与性质判定</div>
+        <div class="deep-card-bd">1561年倭寇大举侵犯浙江，戚继光率军在台州九战九捷，歼灭倭寇数千人、烧毁倭船无数，平定浙东倭患；此后进入福建，与广东抗倭将领和广大军民消灭当地倭寇，使东南沿海倭患基本解除。性质判定：戚继光领导的抗倭战争反抗的是日本倭寇的侵扰与抢劫，是一场反侵略的战争，戚继光保卫了人民生命财产安全，因而是我国历史上的民族英雄。这与郑和下西洋的和平交往性质截然不同，是本课易混点。<span class="tag-value">家国情怀</span></div>
+      </div>
+      <div class="deep-card">
+        <div class="deep-card-hd">【素养提升】中考典型例题</div>
+        <div class="deep-card-bd">
+          <p><span class="tag-zhongkao">中考链接</span><strong>例题：</strong>1561年，戚继光率军九战九捷、平定浙东倭患的地点是（　）A.台州 B.福州 C.广州 D.南京</p>
+          <p>🎯 <strong>答案：A。</strong>1561年戚继光在台州九战九捷，平定浙东倭患。戚继光抗倭是一场反侵略战争，他是民族英雄。解题关键：牢记"1561—台州—九战九捷—戚家军—反侵略—民族英雄"这一核心知识链，注意与郑成功收复台湾（明末清初）区分。</p>
+        </div>
+      </div>
+      <div class="acc-mastered"><button onclick="markMastered('acc2',this)">✅ 我已掌握</button></div>
+    </div>
+  </div>
+
+  <!-- 组3 -->
+  <div class="acc-group" id="acc3">
+    <div class="acc-group-hd pt3" onclick="toggleAccGrp('acc3')">
+      <h3>难点 · 明朝对外关系的两面性与澳门问题</h3>
+      <span class="acc-arrow">▼</span>
+    </div>
+    <div class="acc-group-bd">
+      <div class="deep-card">
+        <div class="deep-card-hd">【基础理解】援朝抗倭与澳门居住权</div>
+        <div class="deep-card-bd">援朝抗倭：明朝万历年间，日本权臣丰臣秀吉发动侵略朝鲜的战争，明朝应朝鲜请求两次出兵援助、都取得胜利，沉重打击了日本政治军事势力，明朝国力也因此受到削弱。澳门问题：从16世纪开始欧洲殖民者相继来到我国沿海地区；1553年葡萄牙殖民者借口遇到风浪、请求暂时借地晾晒货物，许诺每年缴纳白银500两，买通广东地方官员得以在澳门上岸、搭篷建屋、进行贸易；1573年改将500两白银交明朝地方政府，后来明政府在澳门设置守澳官、驻扎军队、加强对澳门的管理。</div>
+      </div>
+      <div class="deep-card">
+        <div class="deep-card-hd">【联系拓展】和平交往、反侵略与殖民渗透并存</div>
+        <div class="deep-card-bd">本课呈现明朝对外关系的三个面相：①和平交往——郑和下西洋、明初派使臣出使各国（陈诚1414年出使中亚）、周边国家朝贡贸易与册封，浡泥国、苏禄国国王来华并安葬中国；②反侵略——戚继光抗倭、援朝抗倭，维护国家安全与邻国安宁；③殖民渗透——葡萄牙殖民者攫取澳门居住权，是西方殖民东来的开端。三者并存说明明朝前期开放自信、国力强盛，中期以后海防松懈、国力削弱。澳门问题至今仍是理解国家主权的重要历史课题。<span class="tag-value">唯物史观</span></div>
+      </div>
+      <div class="deep-card">
+        <div class="deep-card-hd">【素养提升】中考典型例题</div>
+        <div class="deep-card-bd">
+          <p><span class="tag-zhongkao">中考链接</span><strong>例题：</strong>1553年攫取在我国澳门居住权的殖民者是（　）A.英国 B.法国 C.葡萄牙 D.西班牙</p>
+          <p>🎯 <strong>答案：C。</strong>1553年葡萄牙殖民者借口遇到风浪、请求暂时借地晾晒货物，买通广东地方官员攫取澳门居住权；1573年改将白银交明朝地方政府，明政府设守澳官、驻军管理。解题关键：区分"1553年攫取居住权"与"1999年澳门回归"，注意澳门问题的历史由来。<span class="tag-value">时空观念</span></p>
+        </div>
+      </div>
+      <div class="acc-mastered"><button onclick="markMastered('acc3',this)">✅ 我已掌握</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ page3 教材栏目解答 ============ -->
+<div class="page-slide" id="page3">
+  <div class="slide-header">
+    <div class="module-num">模块三</div>
+    <div class="module-title">教材栏目解答</div>
+  </div>
+  <div class="filter-bar">
+    <button class="filter-chip active" onclick="filterCol('all',this)">全部</button>
+    <button class="filter-chip" onclick="filterCol('导入',this)">导入</button>
+    <button class="filter-chip" onclick="filterCol('相关史事',this)">相关史事</button>
+    <button class="filter-chip" onclick="filterCol('材料研读',this)">材料研读</button>
+    <button class="filter-chip" onclick="filterCol('读地图',this)">读地图</button>
+    <button class="filter-chip" onclick="filterCol('想一想',this)">想一想</button>
+    <button class="filter-chip" onclick="filterCol('课后活动',this)">课后活动</button>
+    <button class="filter-chip" onclick="filterCol('知识拓展',this)">知识拓展</button>
+  </div>
+
+  <!-- 导入 -->
+  <div class="col-box" data-cat="导入">
+    <div class="col-header" onclick="toggleColBox(this)"><span>📖 导入：三宝命名之谜</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p>在当今东南亚一些国家和地区，有一些地名、庙宇是以"三宝"命名的，如泰国有三宝公庙，马来西亚有三宝山，印度尼西亚有三宝庙、三宝井、三宝洞。"三宝"是明朝航海家郑和的小名，这些东南亚国家和地区为什么用郑和的名字来命名地名和庙宇呢？</p>
+      <div class="a" id="ans-p3-import" style="font-size:12pt;"><strong>📝 参考：</strong>因为郑和七次下西洋（1405—1433年），其船队多次到访东南亚，访问当地首领、赠送礼品、表达通好意愿并与居民进行商品交易，是和平友好的交往，深受当地人民感念与尊崇。"三宝"是郑和的小名，东南亚用他的名字命名地名和庙宇，正是郑和下西洋在东南亚影响深远、中外友好交往的历史见证。由此导入本课：明朝的对外关系既有和平交往，也有反侵略斗争与殖民渗透。<span class="tag-value">史料实证</span></div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-import')">📝 查看解析</button>
+    </div>
+  </div>
+
+  <!-- 相关史事1 -->
+  <div class="col-box" data-cat="相关史事">
+    <div class="col-header" onclick="toggleColBox(this)"><span>📖 相关史事：郑和船队的规模与技术</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p>郑和远航，船队最多时有200多艘，最少的一次也有60余艘。其中最大的海船可乘千人，是当时世界上最大最先进的海船。郑和的船队有严整的编队，船只分工明确，分别承担载人、载货、运粮、装淡水等任务，还有战船护航。仅首次下西洋时，就有27 000多人，其中有使臣、官兵、航海技术人员、宗教人士、翻译、医生、厨师、工匠等。郑和的船队采用了当时世界上最先进的远洋航海技术，能够准确地测定航区、航线和船位，有效地利用季风、海流进行航行。</p>
+      <div class="a" id="ans-p3-story1" style="font-size:12pt;"><strong>📝 要点：</strong>这段史事从船队规模（最多200多艘、最少60余艘）、海船技术（最大可乘千人、世界最大最先进）、组织管理（编队严整、分工明确、战船护航）、人员构成（首次27000多人，含使臣、官兵、航海技术人员、宗教人士、翻译、医生、厨师、工匠）与航海技术（准确测定航区航线船位、有效利用季风海流）五方面，具体说明郑和下西洋具备了当时世界上最先进的远洋航海能力，从而印证"堪称世界航海史上空前壮举"的结论，也是理解"涉彼狂澜，若履通衢"历史条件的关键材料。<span class="tag-value">史料实证</span></div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-story1')">📝 查看要点</button>
+    </div>
+  </div>
+
+  <!-- 材料研读 -->
+  <div class="col-box" data-cat="材料研读">
+    <div class="col-header" onclick="toggleColBox(this)"><span>📖 材料研读：天妃灵应之记碑文</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p>观夫海洋洪涛接天，巨浪如山……而我之云帆高涨，昼夜星驰，涉彼狂澜，若履通衢者。——天妃灵应之记碑文</p>
+      <p><strong>问题：</strong>阅读材料，结合所学，说说支持郑和船队"涉彼狂澜，若履通衢"的历史条件有哪些。</p>
+      <div class="a" id="ans-p3-material1" style="font-size:12pt;"><strong>📝 参考答案：</strong>①物质基础：15世纪初明朝经济逐步繁荣、国力雄厚，成为世界强国，能支撑大规模远航；②技术支持：造船技术先进（最大海船可乘千人、为当时世界最大最先进的海船），航海技术领先（能准确测定航区、航线和船位，有效利用季风、海流航行）；③组织保障：船队编队严整、分工明确，首次下西洋就有27000多人，各司其职、战船护航；④人员素质：使臣、官兵、航海技术人员、翻译、医生、工匠等配合，郑和本人具有吃苦耐劳、英勇无畏的精神；⑤政策支持：明成祖的派遣与大力支持。碑文"云帆高涨，昼夜星驰""涉彼狂澜，若履通衢"正是对明朝远洋能力的生动描述。<span class="tag-value">史料实证</span></div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-material1')">📝 查看参考答案</button>
+    </div>
+  </div>
+
+  <!-- 相关史事2 -->
+  <div class="col-box" data-cat="相关史事">
+    <div class="col-header" onclick="toggleColBox(this)"><span>📖 相关史事：郑和与亚非国家的友好往来</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p>郑和下西洋时曾到访占城、暹罗，双方建立了友好关系。永乐时，暹罗国的国王派遣使者前来中国访问……（配图：《榜葛剌进麒麟图》局部）</p>
+      <div class="a" id="ans-p3-story2" style="font-size:12pt;"><strong>📝 要点：</strong>郑和下西洋时访问占城、暹罗等国，双方建立友好关系，各国使节纷纷来华；《榜葛剌进麒麟图》反映亚非国家以长颈鹿（被视为瑞兽麒麟）等珍异之物进献，是中外友好往来的形象见证。结合正文"第六次远航返回时就有16个国家和地区的使团共1200余人随船队来到中国"可知，郑和下西洋增进了中国与亚非国家和地区的相互了解和友好往来，发展了海上丝绸之路。<span class="tag-value">历史解释</span></div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-story2')">📝 查看要点</button>
+    </div>
+  </div>
+
+  <!-- 读地图 -->
+  <div class="col-box" data-cat="读地图">
+    <div class="col-header" onclick="toggleColBox(this)"><span>🗺️ 读地图：郑和下西洋路线图</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p><strong>问题：</strong>1. 观察郑和航线的路线和方向。2. 找出郑和航海到达的国家和地区。</p>
+      <p>图例：郑和航海路线；郑和航海到达的国家和地区；重要地点。地名对照：刘家港……今江苏太仓浏河镇；占城……今越南中南部；浡泥……今文莱达鲁萨兰国；古里……今印度科泽科德一带；三宝垄……今印度尼西亚三宝垄一带；满剌加……今马来西亚马六甲一带；爪哇……今印度尼西亚爪哇岛；阿丹……今也门亚丁一带；天方……今沙特阿拉伯麦加；木骨都束……今索马里摩加迪沙一带；麻林地……今肯尼亚马林迪一带。</p>
+      <div class="a" id="ans-p3-map1" style="font-size:12pt;"><strong>📝 参考答案：</strong>①路线与方向：郑和船队从刘家港（今江苏太仓浏河镇）出发，沿东南沿海南下，经占城（今越南中南部）、爪哇、三宝垄、满剌加（今马来西亚马六甲一带）进入印度洋，再经古里（今印度科泽科德一带）等地，一支抵达天方（今沙特阿拉伯麦加）、阿丹（今也门亚丁），另一支远达非洲东海岸的木骨都束（今索马里摩加迪沙一带）、麻林地（今肯尼亚马林迪一带）。整体方向由东向西、由近及远，最远到达非洲东海岸和红海沿岸。②到达的国家和地区：今天的越南、印度尼西亚、泰国、柬埔寨、马来西亚、斯里兰卡、印度、伊朗、沙特阿拉伯、索马里、肯尼亚、坦桑尼亚等30多个国家和地区。读图把"航线—地点—今天地名"对应起来，可直观理解郑和下西洋范围之广。<span class="tag-value">时空观念</span></div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-map1')">📝 查看参考答案</button>
+    </div>
+  </div>
+
+  <!-- 想一想 -->
+  <div class="col-box" data-cat="想一想">
+    <div class="col-header" onclick="toggleColBox(this)"><span>💡 想一想：为什么说戚继光是民族英雄</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p><strong>问题：</strong>为什么说戚继光是民族英雄？</p>
+      <div class="a" id="ans-p3-think1" style="font-size:12pt;"><strong>📝 参考答案：</strong>①从斗争对象看：倭寇是日本武士、奸商组成的海盗武装集团，在我国东南沿海杀居民、劫财货、无恶不作，戚继光抗倭反抗的是外来侵扰，具有反侵略性质；②从斗争结果与贡献看：戚继光组建训练有素、纪律严明的"戚家军"，1561年在台州九战九捷平定浙东倭患，又进入福建、与广东军民共同消灭倭寇，使东南沿海倭患基本解除，保卫了人民生命财产安全和国家安全；③从精神品质看：他爱护百姓、英勇善战、勇于担当。因此，戚继光领导的抗倭战争是一场反侵略的战争，他是我国历史上的民族英雄。<span class="tag-value">家国情怀</span></div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-think1')">📝 查看参考答案</button>
+    </div>
+  </div>
+
+  <!-- 课后活动 -->
+  <div class="col-box" data-cat="课后活动">
+    <div class="col-header" onclick="toggleColBox(this)"><span>✏️ 课后活动</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p>1. 结合本课所学，完成表格。（明朝对外关系主要人物表：人物 / 活动区域 / 主要事迹 / 主要作用）</p>
+      <p>2. 查阅相关资料，说说澳门的历史沿革。</p>
+      <div class="a" id="ans-p3-activity1" style="font-size:12pt;"><strong>📝 第1题参考：</strong>①郑和——活动区域：亚洲和非洲30多个国家和地区，最远到达非洲东海岸和红海沿岸；主要事迹：1405—1433年七次下西洋，访问首领、赠送礼品、通好贸易；主要作用：是世界航海史空前壮举，发展海上丝绸之路，增进中国与亚非国家相互了解和友好往来。②戚继光——活动区域：东南沿海（浙江、福建、广东）；主要事迹：组建戚家军，1561年台州九战九捷，平定浙东倭患，后进入福建、广东抗倭；主要作用：使东南沿海倭患基本解除，反侵略战争的民族英雄。</div>
+      <div class="a" id="ans-p3-activity2" style="font-size:12pt;"><strong>📝 第2题参考：</strong>①16世纪起欧洲殖民者相继来到我国沿海进行侵略活动，葡萄牙殖民者几次侵入广东、福建、浙江被我国军民赶走；②1553年葡萄牙殖民者借口遇到风浪、请求暂时借地晾晒货物，许诺每年缴纳白银500两，买通广东地方官员得以在澳门上岸、搭篷建屋、进行贸易，攫取在澳门的居住权；③1573年葡萄牙殖民者将500两白银改交明朝地方政府，明政府在澳门设置守澳官、驻扎军队、加强管理；④此后葡萄牙人逐步抢占澳门、实行殖民统治，直至1999年12月20日中国对澳门恢复行使主权，设立澳门特别行政区，实行"一国两制"。可见澳门自古以来就是中国领土，其问题是西方殖民扩张的历史产物。<span class="tag-value">家国情怀</span></div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-activity1')">📝 查看第1题</button>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-activity2')">📝 查看第2题</button>
+    </div>
+  </div>
+
+  <!-- 知识拓展 -->
+  <div class="col-box" data-cat="知识拓展">
+    <div class="col-header" onclick="toggleColBox(this)"><span>📚 知识拓展：明初的对外交往</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p>明太祖时，积极与周边国家和地区发展友好关系，"命使出疆，周于四维，历邦国，足履其境者三十六"。明成祖时，除了派郑和下西洋，还向各国派遣使臣50多次，加强了与周边国家和地区的往来。其中，1414年，他派陈诚携带图书和丝绸、布匹等礼品出使中亚各国。一些国家也纷纷遣使来中国，还有几个国家的国王到中国访问。其中，浡泥国、苏禄国的国王来中国访问时因病去世，就安葬在中国。</p>
+      <div class="a" id="ans-p3-expand1" style="font-size:12pt;"><strong>📝 要点：</strong>明初对外交往活跃：明太祖积极与周边国家和地区发展友好关系（"命使出疆，周于四维，历邦国，足履其境者三十六"）；明成祖除派郑和下西洋外还向各国派遣使臣50多次，1414年派陈诚携带图书、丝绸、布匹等礼品出使中亚各国；一些国家纷纷遣使来华，浡泥国、苏禄国国王来中国访问时因病去世、安葬在中国（今江苏南京浡泥王墓、山东德州苏禄王墓）。这说明郑和下西洋并非孤立事件，而是明初开放外交的延续与高峰，反映明朝前期国力强盛、对外关系自信开放，与中后期海防松懈、殖民渗透形成对比。<span class="tag-value">历史解释</span></div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-expand1')">📝 查看要点</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ page4 课堂训练 ============ -->
+<div class="page-slide" id="page4">
+  <div class="slide-header">
+    <div class="module-num">模块四</div>
+    <div class="module-title">课堂训练</div>
+  </div>
+  <div class="score-banner">
+    <div>
+      <div style="font-size:11pt;color:#888;">当前得分</div>
+      <div class="score-number" id="scoreVal">0</div>
+    </div>
+    <button class="score-reset" onclick="resetQuiz()">🔄 重新作答</button>
+  </div>
+
+  <!-- 选择题1 -->
+  <div class="exercise" id="q1">
+    <div class="q-text"><strong>1.</strong> 1405—1433年，率领船队七次下西洋的明朝航海家是（　）</div>
+    <div class="options">
+      <label onclick="optClick(this,'A','q1')">A. 郑和</label>
+      <label onclick="optClick(this,'B','q1')">B. 戚继光</label>
+      <label onclick="optClick(this,'C','q1')">C. 陈诚</label>
+      <label onclick="optClick(this,'D','q1')">D. 朱棣</label>
+    </div>
+    <div class="a" id="ans-p4-q1" style="font-size:14pt;"><strong>答案：A。</strong>1405—1433年，明成祖派郑和率船队七次下西洋，先后到达亚洲和非洲30多个国家和地区。戚继光是明朝抗倭名将；陈诚是1414年出使中亚各国的使臣；朱棣即明成祖，是派遣郑和下西洋的皇帝。<span class="tag-zhongkao">中考链接</span></div>
+    <button class="ans-btn" onclick="toggleAnswer('ans-p4-q1')">📝 查看解析</button>
+  </div>
+
+  <!-- 选择题2 -->
+  <div class="exercise" id="q2">
+    <div class="q-text"><strong>2.</strong> 郑和船队先后到达亚洲和非洲30多个国家和地区，最远到达（　）</div>
+    <div class="options">
+      <label onclick="optClick(this,'A','q2')">A. 欧洲西海岸</label>
+      <label onclick="optClick(this,'B','q2')">B. 非洲东海岸和红海沿岸</label>
+      <label onclick="optClick(this,'C','q2')">C. 美洲东海岸</label>
+      <label onclick="optClick(this,'D','q2')">D. 日本</label>
+    </div>
+    <div class="a" id="ans-p4-q2" style="font-size:14pt;"><strong>答案：B。</strong>郑和船队最远到达非洲东海岸和红海沿岸（今索马里摩加迪沙、肯尼亚马林迪一带及沙特阿拉伯麦加附近）。欧洲、美洲不在郑和航线范围内；日本虽与明朝有往来（倭寇、册封贸易），但不是郑和下西洋的最远到达地。<span class="tag-value">时空观念</span></div>
+    <button class="ans-btn" onclick="toggleAnswer('ans-p4-q2')">📝 查看解析</button>
+  </div>
+
+  <!-- 选择题3 -->
+  <div class="exercise" id="q3">
+    <div class="q-text"><strong>3.</strong> 1561年，戚继光率军九战九捷、平定浙东倭患的地点是（　）</div>
+    <div class="options">
+      <label onclick="optClick(this,'A','q3')">A. 台州</label>
+      <label onclick="optClick(this,'B','q3')">B. 福州</label>
+      <label onclick="optClick(this,'C','q3')">C. 广州</label>
+      <label onclick="optClick(this,'D','q3')">D. 南京</label>
+    </div>
+    <div class="a" id="ans-p4-q3" style="font-size:14pt;"><strong>答案：A。</strong>1561年倭寇大举侵犯浙江，戚继光率军在台州九战九捷，歼灭倭寇数千人、烧毁倭船无数，平定浙东倭患。此后戚继光又进入福建，与广东抗倭将领共同消灭倭寇。牢记"1561—台州—九战九捷—戚家军"。<span class="tag-zhongkao">中考链接</span></div>
+    <button class="ans-btn" onclick="toggleAnswer('ans-p4-q3')">📝 查看解析</button>
+  </div>
+
+  <!-- 选择题4 -->
+  <div class="exercise" id="q4">
+    <div class="q-text"><strong>4.</strong> 戚继光领导的抗倭战争，其性质是（　）</div>
+    <div class="options">
+      <label onclick="optClick(this,'A','q4')">A. 农民起义</label>
+      <label onclick="optClick(this,'B','q4')">B. 反侵略战争</label>
+      <label onclick="optClick(this,'C','q4')">C. 统治阶级内战</label>
+      <label onclick="optClick(this,'D','q4')">D. 民族融合</label>
+    </div>
+    <div class="a" id="ans-p4-q4" style="font-size:14pt;"><strong>答案：B。</strong>倭寇是日本武士、奸商组成的海盗武装集团，在我国东南沿海进行走私贸易和抢劫，戚继光抗倭反抗的是外来侵扰，因此是一场反侵略的战争，戚继光是我国历史上的民族英雄。这与郑和下西洋的和平交往性质截然不同，是本课易混点。<span class="tag-value">家国情怀</span></div>
+    <button class="ans-btn" onclick="toggleAnswer('ans-p4-q4')">📝 查看解析</button>
+  </div>
+
+  <!-- 选择题5 -->
+  <div class="exercise" id="q5">
+    <div class="q-text"><strong>5.</strong> 1553年，攫取在我国澳门居住权的殖民者是（　）</div>
+    <div class="options">
+      <label onclick="optClick(this,'A','q5')">A. 英国殖民者</label>
+      <label onclick="optClick(this,'B','q5')">B. 法国殖民者</label>
+      <label onclick="optClick(this,'C','q5')">C. 葡萄牙殖民者</label>
+      <label onclick="optClick(this,'D','q5')">D. 西班牙殖民者</label>
+    </div>
+    <div class="a" id="ans-p4-q5" style="font-size:14pt;"><strong>答案：C。</strong>1553年葡萄牙殖民者借口遇到风浪、请求暂时借地晾晒货物，许诺每年缴纳白银500两，买通广东地方官员得以在澳门上岸、搭篷建屋、进行贸易，攫取在澳门的居住权；1573年改将白银交明朝地方政府，明政府设守澳官、驻军管理。澳门问题由此而来。<span class="tag-value">时空观念</span></div>
+    <button class="ans-btn" onclick="toggleAnswer('ans-p4-q5')">📝 查看解析</button>
+  </div>
+
+  <!-- 材料题1 -->
+  <div class="exercise" id="mq1">
+    <div class="q-text"><strong>材料题1（3则材料对比）</strong> 阅读材料，回答问题：</div>
+    <div class="source-material">材料一：观夫海洋洪涛接天，巨浪如山……而我之云帆高涨，昼夜星驰，涉彼狂澜，若履通衢者。——天妃灵应之记碑文</div>
+    <div class="source-material">材料二：郑和远航，船队最多时有200多艘……其中最大的海船可乘千人，是当时世界上最大最先进的海船……仅首次下西洋时，就有27 000多人……郑和的船队采用了当时世界上最先进的远洋航海技术，能够准确地测定航区、航线和船位，有效地利用季风、海流进行航行。——据教材整理</div>
+    <div class="source-material">材料三：郑和的远航，时间之长，规模之大，堪称世界航海史上的空前壮举，发展了海上丝绸之路，增进了中国与亚非国家和地区的相互了解和友好往来，为人类的航海事业作出了伟大贡献。——据教材整理</div>
+    <div class="q-text">（1）据材料一、二，概括支持郑和船队"涉彼狂澜，若履通衢"的历史条件。</div>
+    <div class="q-text">（2）据材料三并结合所学，指出郑和下西洋的性质与历史意义。</div>
+    <div class="q-text">（3）综合三则材料，谈谈郑和下西洋体现了明朝怎样的精神气象。</div>
+    <div class="a" id="ans-p4-mat1" style="font-size:14pt;">
+      <p><strong>参考答案：</strong></p>
+      <p>（1）条件：①明朝经济繁荣、国力雄厚，为远航提供物质基础；②造船技术先进（最大海船可乘千人，世界最大最先进）；③航海技术领先（准确测定航区、航线和船位，有效利用季风、海流）；④船队编队严整、分工明确、人员众多（首次27000多人，含航海技术人员、翻译、医生、工匠等）；⑤明成祖的支持与郑和本人的组织才能、英勇无畏精神。</p>
+      <p>（2）性质：和平友好的对外交往（访问首领、赠送礼品、通好意愿、商品交易），与西方殖民掠夺远航根本不同。意义：是世界航海史上的空前壮举；发展了海上丝绸之路；增进了中国与亚非国家和地区的相互了解和友好往来；为人类航海事业作出伟大贡献。</p>
+      <p>（3）精神气象：体现明朝前期国力强盛、科技领先、开放自信、爱好和平的精神气象，展现了中华民族勇于探索海洋、追求友好交往的胸怀；东南亚"三宝"地名庙宇至今留存，说明这一开放交往影响深远，对今天共建"一带一路"、发展海洋文明仍有启示。</p>
+    </div>
+    <button class="ans-btn" onclick="toggleAnswer('ans-p4-mat1');trackMatQ('mat1')">📝 查看答案</button>
+  </div>
+
+  <!-- 材料题2 -->
+  <div class="exercise" id="mq2">
+    <div class="q-text"><strong>材料题2</strong> 阅读材料，回答问题：</div>
+    <div class="source-material">材料一：我国元末明初，日本的一些武士和奸商，组成海盗武装集团，到我国东南沿海地区进行走私贸易和抢劫，被称为"倭寇"……戚继光大力整顿军队，并招募农民和矿工，进行严格训练，操练新阵法。他统领的军队，训练有素，纪律严明，能征善战，被人们誉为"戚家军"。1561年……在台州九战九捷。——据教材整理</div>
+    <div class="source-material">材料二：明朝万历年间，日本权臣丰臣秀吉发动侵略朝鲜的战争。明朝应朝鲜请求，两次出兵援助，都取得了胜利。援朝抗倭战争沉重打击了日本的政治军事势力，明朝的国力也因此受到削弱。——据教材整理</div>
+    <div class="source-material">材料三：1553年，葡萄牙殖民者借口遇到风浪，请求暂时借地晾晒货物。他们许诺每年缴纳白银500两，买通了广东地方官员，得以在澳门上岸，搭篷建屋，进行贸易。……后来，明政府在澳门设置守澳官，驻扎军队，加强对澳门的管理。——据教材整理</div>
+    <div class="q-text">（1）据材料一，指出戚继光抗倭的性质，并概括戚家军能取得胜利的原因。</div>
+    <div class="q-text">（2）据材料二，概括援朝抗倭战争的结果与影响。</div>
+    <div class="q-text">（3）综合三则材料，归纳明朝对外关系呈现的特点，并谈谈你的认识。</div>
+    <div class="a" id="ans-p4-mat2" style="font-size:14pt;">
+      <p><strong>参考答案：</strong></p>
+      <p>（1）性质：反侵略战争（反抗日本倭寇的侵扰抢劫）。胜利原因：戚继光大力整顿军队、严格训练、操练新阵法（鸳鸯阵），军队训练有素、纪律严明、能征善战（戚家军）；招募农民和矿工，得到人民群众支持；戚继光英勇善战、保家卫国的决心。</p>
+      <p>（2）结果：明朝应朝鲜请求两次出兵援助，都取得了胜利。影响：沉重打击了日本的政治军事势力，维护了朝鲜与明朝边境安宁，体现明朝的国际担当；但明朝的国力也因此受到削弱。</p>
+      <p>（3）特点：和平交往（郑和下西洋、朝贡贸易）与反侵略斗争（戚继光抗倭、援朝抗倭）并存，同时出现西方殖民渗透（葡萄牙攫取澳门居住权）。认识：明朝前期国力强盛、开放自信，以和平方式发展对外关系；中后期政治腐败、海防松懈，既坚决反抗外来侵略、维护国家安全，也需警惕殖民扩张、坚决捍卫国家主权；澳门自古以来是中国领土，其问题是西方殖民扩张的历史产物，我们要铭记历史、维护国家统一与主权。<span class="tag-value">家国情怀</span></p>
+    </div>
+    <button class="ans-btn" onclick="toggleAnswer('ans-p4-mat2');trackMatQ('mat2')">📝 查看答案</button>
+  </div>
+</div>
+
+<!-- ============ page5 知识结构图 ============ -->
+<div class="page-slide" id="page5">
+  <div class="slide-header">
+    <div class="module-num">模块五</div>
+    <div class="module-title">知识结构图</div>
+  </div>
+  <div class="kg-wrap-simple">
+    <div class="kg-title">📊 知识结构 · 因果链</div>
+    <div class="kg-hint-banner">
+      <span class="hint-icon">💡</span>
+      <span>知识结构图已生成。点击下方</span>
+      <span class="hint-click">各节点</span>
+      <span>查看详细解析与考点说明</span>
+    </div>
+    <div class="kg-chain">
+      <div class="kg-node left c1 pulse" onclick="toggleKgDetail(this)">
+        <span class="kg-expand-badge"><span class="badge-arrow">▶</span> 点击展开</span>
+        <span class="kg-icon">🏯</span><strong>前提：国力强盛</strong>
+        <p>15世纪初经济繁荣、国力雄厚</p>
+        <div class="kg-detail"><p>15世纪初，明朝经济逐步繁荣，国力雄厚，成为世界上的强国；造船与航海技术世界领先（最大海船可乘千人，能准确测定航区航线船位、利用季风海流）。明太祖积极与周边国家和地区发展友好关系，明成祖派遣使臣50多次、1414年派陈诚出使中亚各国。国力强盛与技术领先是明朝开展大规模对外交往的根本前提。</p></div>
+      </div>
+      <div class="kg-arrow">⬇️</div>
+      <div class="kg-node right c2 pulse" onclick="toggleKgDetail(this)">
+        <span class="kg-expand-badge"><span class="badge-arrow">▶</span> 点击展开</span>
+        <span class="kg-icon">⛵</span><strong>和平交往：郑和下西洋</strong>
+        <p>1405—1433 七下西洋，最远抵非洲东海岸和红海沿岸</p>
+        <div class="kg-detail"><p>1405—1433年郑和率船队七次下西洋，到达亚洲和非洲30多个国家和地区，最远到达非洲东海岸和红海沿岸。访问当地首领、赠送礼品、表达通好意愿、与居民商品交易，是和平友好交往。是世界航海史空前壮举，发展海上丝绸之路，增进中国与亚非国家相互了解和友好往来。东南亚"三宝"地名庙宇与浡泥王墓、苏禄王墓是友好交往的历史见证。</p></div>
+      </div>
+      <div class="kg-arrow">⬇️</div>
+      <div class="kg-node left c3 pulse" onclick="toggleKgDetail(this)">
+        <span class="kg-expand-badge"><span class="badge-arrow">▶</span> 点击展开</span>
+        <span class="kg-icon">⚔️</span><strong>反侵略：戚继光抗倭与援朝抗倭</strong>
+        <p>1561台州九战九捷；万历援朝两次获胜</p>
+        <div class="kg-detail"><p>倭寇与我国海盗奸商勾结，明朝中期政治腐败、海防松懈，倭患严重。戚继光组建戚家军、操练鸳鸯阵，1561年台州九战九捷平定浙东倭患，后进入福建、广东，使东南沿海倭患基本解除——反侵略战争，戚继光是民族英雄。明朝万历年间日本丰臣秀吉侵略朝鲜，明朝应请求两次出兵援助均获胜，沉重打击日本势力，但明朝国力也因此削弱。</p></div>
+      </div>
+      <div class="kg-arrow">⬇️</div>
+      <div class="kg-node right c4 pulse" onclick="toggleKgDetail(this)">
+        <span class="kg-expand-badge"><span class="badge-arrow">▶</span> 点击展开</span>
+        <span class="kg-icon">🗺️</span><strong>结果：殖民渗透与对外关系两面性</strong>
+        <p>1553葡萄牙攫取澳门居住权；1999澳门回归</p>
+        <div class="kg-detail"><p>16世纪起欧洲殖民者东来，1553年葡萄牙殖民者借口借地晾晒货物、买通官员攫取澳门居住权，1573年改交白银，明政府设守澳官、驻军管理；澳门问题由此而来，直至1999年中国恢复对澳门行使主权。本课呈现明朝对外关系三个面相：前期开放自信、和平交往；中期坚决反侵略、维护国家安全；同时西方殖民渗透开始。认识：开放则兴、封闭则衰，要铭记历史、维护国家主权，坚持和平交往与对外开放。</p></div>
+      </div>
+    </div>
+    <div class="kg-rules-grid">
+      <div class="kg-rule r1">🔵 前提：15世纪初国力强盛、技术领先</div>
+      <div class="kg-rule r2">🟠 和平交往：郑和下西洋、朝贡贸易</div>
+      <div class="kg-rule r3">🟢 反侵略：戚继光抗倭、援朝抗倭</div>
+      <div class="kg-rule r4">🔴 殖民渗透：葡萄牙攫取澳门居住权</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ page6 结束页 ============ -->
+<div class="page-slide" id="page6">
+  <div class="hero-wrap" style="border-radius:36px; margin:0 -20px 28px;">
+    <div class="hero-unit">第三单元 · 明清时期（至鸦片战争前）：统一多民族封建国家的巩固与发展</div>
+    <h1 style="font-size:22pt;">第16课 · 明朝的对外关系</h1>
+    <div class="hero-sub" style="margin-top:14px;">✅ 本课学习完成</div>
+  </div>
+  <section class="recap-section">
+    <h2 class="recap-title">📋 核心要点回顾</h2>
+    <div class="recap-grid">
+      <div class="recap-card">
+        <div class="recap-card-num">一</div>
+        <h3>郑和下西洋</h3>
+        <ul>
+          <li>1405—1433 <strong>七下西洋</strong>，和平交往</li>
+          <li>最远<strong>非洲东海岸和红海沿岸</strong></li>
+          <li>世界航海史壮举，发展海上丝绸之路</li>
+        </ul>
+      </div>
+      <div class="recap-card">
+        <div class="recap-card-num">二</div>
+        <h3>反侵略斗争</h3>
+        <ul>
+          <li>戚家军 <strong>1561台州九战九捷</strong></li>
+          <li>抗倭是<strong>反侵略战争</strong>，戚继光是民族英雄</li>
+          <li>万历<strong>援朝抗倭</strong>两次出兵获胜</li>
+        </ul>
+      </div>
+      <div class="recap-card">
+        <div class="recap-card-num">三</div>
+        <h3>澳门问题</h3>
+        <ul>
+          <li><strong>1553葡萄牙</strong>攫取澳门居住权</li>
+          <li>1573改交白银，明设<strong>守澳官</strong>驻军</li>
+          <li>和平交往与反侵略、殖民渗透并存</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <div class="bottom-nav">
+    <div><a href="七下-U3-第15课_明朝的统治.html">← 上一课：第15课 明朝的统治</a></div>
+    <div><a href="七下导航页.html">🏠 返回导航页</a></div>
+    <div><a href="七下-U3-第17课_明朝的灭亡和清朝的建立.html">下一课：第17课 明朝的灭亡和清朝的建立 →</a></div>
+  </div>
+  <footer>
+    <p>统编版初中历史 · 七年级下册 · 第三单元</p>
+    <p>基于教材内容整理 · 仅供教学参考使用</p>
+  </footer>
+</div>
+
+<!-- ============ 底部翻页导航 ============ -->
+<div class="pg-nav">
+  <button onclick="prevPage()" id="pgPrev">◀ 上一页</button>
+  <div class="pg-dots" id="pgDots">
+    <span class="pg-dot active" onclick="goPage(0)"></span>
+    <span class="pg-dot" onclick="goPage(1)"></span>
+    <span class="pg-dot" onclick="goPage(2)"></span>
+    <span class="pg-dot" onclick="goPage(3)"></span>
+    <span class="pg-dot" onclick="goPage(4)"></span>
+    <span class="pg-dot" onclick="goPage(5)"></span>
+    <span class="pg-dot" onclick="goPage(6)"></span>
+  </div>
+  <span class="pg-counter" id="pgCounter">1/7</span>
+  <button onclick="nextPage()" id="pgNext">下一页 ▶</button>
+</div>
+
+<script>
+/* ===== 6.1 分页导航 ===== */
+var totalPages = 7;
+var currentPage = 0;
+var pgDots = document.querySelectorAll('.pg-dot');
+var pgCounter = document.getElementById('pgCounter');
+var pgPrev = document.getElementById('pgPrev');
+var pgNext = document.getElementById('pgNext');
+
+function goPage(n) {
+  if (n < 0 || n >= totalPages) return;
+  document.getElementById('page' + currentPage).classList.remove('active');
+  pgDots[currentPage].classList.remove('active');
+  currentPage = n;
+  document.getElementById('page' + currentPage).classList.add('active');
+  pgDots[currentPage].classList.add('active');
+  pgCounter.textContent = (currentPage + 1) + '/' + totalPages;
+  pgPrev.disabled = (currentPage === 0);
+  pgNext.disabled = (currentPage === totalPages - 1);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function nextPage() { if (currentPage < totalPages - 1) goPage(currentPage + 1); }
+function prevPage() { if (currentPage > 0) goPage(currentPage - 1); }
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); nextPage(); }
+  else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); prevPage(); }
+  else if (e.key === 'Home') { e.preventDefault(); goPage(0); }
+  else if (e.key === 'End') { e.preventDefault(); goPage(totalPages - 1); }
+});
+pgPrev.disabled = true;
+
+/* ===== 6.2 闯关进度追踪 ===== */
+var stageDone = { sort:false, fill:false, match:false, map:false, flips:false };
+function updateStageProgress() {
+  var stages = ['sort','fill','match','map','flips'];
+  var done = 0;
+  stages.forEach(function(s) { if (stageDone[s]) done++; });
+  var pct = Math.round(done / 5 * 100);
+  var bar = document.getElementById('stageProgressBar');
+  var lbl = document.getElementById('stageProgressLabel');
+  if (bar) bar.style.width = pct + '%';
+  if (lbl) {
+    if (done >= 5) lbl.textContent = '🏆 全部闯关完成！';
+    else lbl.textContent = done + '/5 关完成';
+  }
+}
+
+/* ===== 6.3 学习目标标记 ===== */
+var targetsDone = 0;
+function toggleTarget(el) {
+  el.classList.toggle('done');
+  targetsDone = document.querySelectorAll('.target-item.done').length;
+  if (targetsDone >= 4) document.getElementById('targetsDone').classList.add('show');
+  else document.getElementById('targetsDone').classList.remove('show');
+}
+
+/* ===== 6.4 标签页与手风琴 ===== */
+function switchTabV2(tabId) {
+  document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
+  document.querySelectorAll('.tab-panel').forEach(function(p) { p.classList.remove('active'); });
+  document.getElementById(tabId).classList.add('active');
+  var btns = document.querySelectorAll('.tab-btn');
+  for (var i = 0; i < btns.length; i++) {
+    if (btns[i].getAttribute('onclick').indexOf(tabId) >= 0) { btns[i].classList.add('active'); break; }
+  }
+}
+function toggleAccGrp(id) { var grp = document.getElementById(id); if (grp) grp.classList.toggle('open'); }
+function markMastered(grpId, btn) { btn.classList.add('done'); btn.textContent = '✅ 已掌握'; }
+
+/* ===== 6.5 答案显隐 + 选择题计分 ===== */
+function toggleAnswer(id) {
+  var el = document.getElementById(id);
+  if (el) {
+    el.classList.toggle('show');
+    var btn = el.previousElementSibling;
+    while (btn && btn.tagName !== 'BUTTON') { btn = btn.previousElementSibling; }
+    if (btn && btn.classList.contains('ans-btn')) {
+      btn.textContent = el.classList.contains('show') ? '隐藏答案' : (btn.getAttribute('data-orig') || '显示答案');
+    }
+  }
+}
+var correctAnswers = { q1:'A', q2:'B', q3:'A', q4:'B', q5:'C' };
+var mcDone = {};
+var matDone = {};
+var score = 0;
+function updateScore() { document.getElementById('scoreVal').textContent = score; }
+function optClick(el, opt, qid) {
+  if (mcDone[qid]) return;
+  var correct = correctAnswers[qid];
+  var opts = el.parentElement.querySelectorAll('label');
+  opts.forEach(function(o) {
+    o.classList.add('disabled');
+    var oText = o.textContent.trim().charAt(0);
+    if (oText === correct) { o.classList.add('correct'); }
+    else if (o === el) { o.classList.add('wrong'); }
+  });
+  mcDone[qid] = true;
+  if (opt === correct) score++;
+  updateScore();
+}
+function trackMatQ(id) {
+  if (matDone[id]) return;
+  matDone[id] = true; score++; updateScore();
+}
+function resetQuiz() {
+  mcDone = {}; matDone = {}; score = 0; updateScore();
+  document.querySelectorAll('.exercise').forEach(function(ex) {
+    ex.querySelectorAll('label').forEach(function(l) { l.classList.remove('disabled','correct','wrong'); });
+    ex.querySelectorAll('.a').forEach(function(a) { a.classList.remove('show'); });
+  });
+}
+
+/* ===== 6.6 栏目筛选 ===== */
+function filterCol(cat, chip) {
+  document.querySelectorAll('.filter-chip').forEach(function(c) { c.classList.remove('active'); });
+  chip.classList.add('active');
+  document.querySelectorAll('.col-box').forEach(function(box) {
+    if (cat === 'all' || box.getAttribute('data-cat') === cat) { box.classList.remove('filtered-out'); }
+    else { box.classList.add('filtered-out'); }
+  });
+}
+function toggleColBox(header) { header.parentElement.classList.toggle('open'); }
+
+/* ===== 6.7 拖拽排序（IIFE） ===== */
+(function initDragSort() {
+  var items = document.querySelectorAll('#sortPool1 .sort-item');
+  var slots = document.querySelectorAll('#page1 .sort-slot');
+  items.forEach(function(item) {
+    item.addEventListener('dragstart', function(e) {
+      e.dataTransfer.setData('text/plain', item.getAttribute('data-sortkey'));
+      item.classList.add('dragging');
+    });
+    item.addEventListener('dragend', function() { item.classList.remove('dragging'); });
+  });
+  slots.forEach(function(slot) {
+    slot.addEventListener('dragover', function(e) { e.preventDefault(); slot.classList.add('drag-over'); });
+    slot.addEventListener('dragleave', function() { slot.classList.remove('drag-over'); });
+    slot.addEventListener('drop', function(e) {
+      e.preventDefault(); slot.classList.remove('drag-over');
+      var key = e.dataTransfer.getData('text/plain');
+      if (slot.querySelector('.sort-item')) {
+        var old = slot.querySelector('.sort-item');
+        old.classList.remove('placed');
+        document.getElementById('sortPool1').appendChild(old);
+      }
+      var item = document.getElementById('item_' + key);
+      if (item) { slot.appendChild(item); item.classList.add('placed'); slot.classList.add('filled'); }
+    });
+    slot.addEventListener('click', function() {
+      var item = this.querySelector('.sort-item');
+      if (item && !item.classList.contains('dragging')) {
+        item.classList.remove('placed');
+        this.classList.remove('filled');
+        document.getElementById('sortPool1').appendChild(item);
+      }
+    });
+  });
+  var pool = document.getElementById('sortPool1');
+  pool.addEventListener('dragover', function(e) { e.preventDefault(); });
+  pool.addEventListener('drop', function(e) {
+    e.preventDefault();
+    var key = e.dataTransfer.getData('text/plain');
+    var item = document.getElementById('item_' + key);
+    if (item && item.classList.contains('placed')) {
+      item.classList.remove('placed');
+      var parentSlot = item.parentElement;
+      if (parentSlot.classList.contains('sort-slot')) { parentSlot.classList.remove('filled'); }
+      pool.appendChild(item);
+    }
+  });
+})();
+function checkSort() {
+  var correctOrder = ['k1405','k1433','k1553','k1561','k1573','kWanli'];
+  var slots = document.querySelectorAll('#page1 .sort-slot');
+  var result = document.getElementById('sortResult');
+  var allFilled = true;
+  var allCorrect = true;
+  slots.forEach(function(slot, i) {
+    var item = slot.querySelector('.sort-item');
+    if (!item) { allFilled = false; allCorrect = false; return; }
+    if (item.getAttribute('data-sortkey') === correctOrder[i]) {
+      slot.classList.add('correct'); slot.classList.remove('wrong');
+    } else {
+      slot.classList.add('wrong'); slot.classList.remove('correct');
+      allCorrect = false;
+    }
+  });
+  if (!allFilled) {
+    result.textContent = '❌ 请先将所有卡片拖入槽位';
+    result.className = 'sort-result show fail';
+    return;
+  }
+  if (allCorrect) {
+    result.textContent = '✅ 完全正确！';
+    result.className = 'sort-result show pass';
+    stageDone.sort = true;
+    updateStageProgress();
+    document.getElementById('stageSortDone').classList.add('show');
+  } else {
+    result.textContent = '❌ 顺序不对，请重试';
+    result.className = 'sort-result show fail';
+  }
+}
+
+/* ===== 6.8 填空填词 ===== */
+function checkFillBlanks() {
+  var inputs = document.querySelectorAll('#fillBlanks .fill-input');
+  var allCorrect = true;
+  inputs.forEach(function(inp) {
+    var answer = inp.getAttribute('data-answer');
+    var val = inp.value.trim();
+    if (val === answer) { inp.classList.add('correct'); inp.classList.remove('wrong'); }
+    else { inp.classList.add('wrong'); inp.classList.remove('correct'); allCorrect = false; }
+  });
+  var result = document.getElementById('fillResult');
+  if (allCorrect) {
+    result.textContent = '✅ 完全正确！';
+    result.className = 'sort-result show pass';
+    stageDone.fill = true;
+    updateStageProgress();
+    document.getElementById('stageFillDone').classList.add('show');
+  } else {
+    result.textContent = '❌ 有错误，请检查';
+    result.className = 'sort-result show fail';
+  }
+}
+
+/* ===== 6.9 连线匹配（左 selectMatch，右 pairMatch） ===== */
+var selectedLeft = null;
+var matchedPairs = [];
+function selectMatch(el) {
+  if (el.classList.contains('matched')) return;
+  document.querySelectorAll('.match-left.selected').forEach(function(e) { e.classList.remove('selected'); });
+  el.classList.add('selected');
+  selectedLeft = el;
+}
+function pairMatch(el) {
+  if (!selectedLeft) return;
+  if (el.classList.contains('matched')) return;
+  var leftCat = selectedLeft.getAttribute('data-match');
+  var rightCat = el.getAttribute('data-match');
+  if (leftCat === rightCat) {
+    selectedLeft.classList.add('matched');
+    selectedLeft.classList.remove('selected');
+    el.classList.add('matched');
+    matchedPairs.push(leftCat);
+    selectedLeft = null;
+    if (matchedPairs.length >= 5) {
+      document.getElementById('matchResult').textContent = '✅ 全部配对正确！';
+      document.getElementById('matchResult').className = 'sort-result show pass';
+      stageDone.match = true;
+      updateStageProgress();
+      document.getElementById('stageMatchDone').classList.add('show');
+    }
+  } else {
+    document.getElementById('matchResult').textContent = '❌ 配对不正确，请重试';
+    document.getElementById('matchResult').className = 'sort-result show fail';
+  }
+}
+
+/* ===== 6.10 地图标注（IIFE） ===== */
+(function initMapMarkers() {
+  var markers = document.querySelectorAll('#mapContainer .map-marker');
+  var found = {};
+  markers.forEach(function(m) {
+    m.addEventListener('click', function() {
+      var pt = m.getAttribute('data-point');
+      if (found[pt]) return;
+      m.setAttribute('fill', 'rgba(39,174,96,0.8)');
+      m.setAttribute('stroke', '#27ae60');
+      found[pt] = true;
+      var checkItems = document.querySelectorAll('#mapChecklist .map-check-item');
+      checkItems.forEach(function(ci) {
+        if (ci.getAttribute('data-point') === pt) ci.classList.add('done');
+      });
+      var allFound = document.querySelectorAll('#mapChecklist .map-check-item.done').length;
+      var total = document.querySelectorAll('#mapChecklist .map-check-item').length;
+      if (allFound >= total) {
+        stageDone.map = true;
+        updateStageProgress();
+        document.getElementById('stageMapDone').classList.add('show');
+      }
+    });
+    m.style.cursor = 'pointer';
+  });
+})();
+
+/* ===== 6.11 翻转卡 ===== */
+function flipCard(el) {
+  el.classList.toggle('flipped');
+  var total = document.querySelectorAll('.flash-card').length;
+  var flipped = document.querySelectorAll('.flash-card.flipped').length;
+  if (total > 0 && flipped >= total) {
+    stageDone.flips = true;
+    updateStageProgress();
+    var doneEl = document.getElementById('stageFlipsDone');
+    if (doneEl) doneEl.classList.add('show');
+  }
+}
+
+/* ===== 6.12 知识结构图展开 ===== */
+function toggleKgDetail(node) {
+  node.classList.toggle('expanded');
+  var badge = node.querySelector('.kg-expand-badge');
+  if (badge) {
+    var arrow = badge.querySelector('.badge-arrow');
+    if (node.classList.contains('expanded')) {
+      if (arrow) arrow.textContent = '▼';
+      badge.childNodes[badge.childNodes.length-1].textContent = ' 收起详情';
+    } else {
+      if (arrow) arrow.textContent = '▶';
+      badge.childNodes[badge.childNodes.length-1].textContent = ' 点击展开';
+    }
+  }
+}
+
+/* ===== 6.13 deep-card 折叠 IIFE（v2.1.1 修复版） ===== */
+(function(){
+  var cards = document.querySelectorAll('.deep-card');
+  cards.forEach(function(card){
+    var hd = card.querySelector('.deep-card-hd');
+    var bd = card.querySelector('.deep-card-bd');
+    if (hd && bd) {
+      hd.removeAttribute('onclick');
+      hd.addEventListener('click', function(e) {
+        e.stopPropagation();
+        bd.classList.toggle('show');
+        hd.classList.toggle('active');
+      });
+    }
+  });
+})();
+</script>
+</body>
+</html>

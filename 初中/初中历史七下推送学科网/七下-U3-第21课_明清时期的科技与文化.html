@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>七下 第21课 明清时期的科技与文化</title>
+<style>
+/* ========== CSS 变量（11个，v2.1.1 强制） ========== */
+:root {
+  --primary: #7c6cf0;
+  --primary-dark: #3d2b8c;
+  --primary-light: #b3a8ff;
+  --bg: #f5f3ff;
+  --bg-card: #faf8ff;
+  --border: #dcd4f5;
+  --green: #27ae60;
+  --red: #e74c3c;
+  --orange: #f39c12;
+  --blue: #3498db;
+  --purple: #8e44ad;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: "SimHei","Microsoft YaHei","PingFang SC",sans-serif;
+  font-size: 14pt;
+  background: var(--bg);
+  color: #333;
+  line-height: 1.75;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 20px 80px;
+  overflow-x: hidden;
+}
+
+/* ========== 分页幻灯片系统 ========== */
+.page-slide { display: none; min-height: calc(100vh - 80px); padding-top: 10px; animation: slideIn 0.35s ease; }
+.page-slide.active { display: block; }
+@keyframes slideIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+.slide-header { text-align: center; padding: 14px 0 10px; margin-bottom: 16px; border-bottom: 2px solid var(--border); }
+.slide-header .module-num { font-size: 12pt; color: var(--primary); font-weight: 700; letter-spacing: 2px; }
+.slide-header .module-title { font-size: 18pt; color: var(--primary-dark); font-weight: 700; margin-top: 4px; }
+
+/* ========== 底部翻页导航 ========== */
+.pg-nav {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 9999;
+  background: #fff; box-shadow: 0 -2px 16px rgba(124,108,240,0.12);
+  display: flex; align-items: center; justify-content: center; gap: 14px;
+  padding: 8px 16px; height: 52px;
+}
+.pg-nav button {
+  background: var(--primary); color: #fff; border: none; border-radius: 18px;
+  padding: 6px 16px; font-size: 13pt; cursor: pointer; transition: all 0.2s; white-space: nowrap;
+}
+.pg-nav button:hover { background: #5a4ac7; transform: scale(1.05); }
+.pg-nav button:disabled { background: #ccc; cursor: not-allowed; transform: none; }
+.pg-nav .pg-dots { display: flex; gap: 8px; align-items: center; }
+.pg-nav .pg-dot { width: 12px; height: 12px; border-radius: 50%; background: #dcd4f5; cursor: pointer; transition: all 0.25s; }
+.pg-nav .pg-dot.active { background: var(--primary); transform: scale(1.3); }
+.pg-nav .pg-dot:hover:not(.active) { background: var(--primary-light); }
+.pg-nav .pg-counter { font-size: 13pt; font-weight: 700; color: var(--primary-dark); min-width: 40px; text-align: center; }
+
+/* ========== 封面页 ========== */
+.hero-wrap { background: linear-gradient(135deg,#3d2b8c,#5a4ac7,#7c6cf0); padding: 36px 20px 30px; text-align: center; color: #fff; border-radius: 0 0 36px 36px; box-shadow: 0 6px 30px rgba(61,43,140,0.20); margin: 0 -20px 28px; }
+.hero-wrap .hero-unit { font-size: 13pt; opacity: 0.82; letter-spacing: 2px; font-weight: 300; margin-bottom: 10px; }
+.hero-wrap h1 { font-size: 26pt; margin: 10px 0 8px; font-weight: 700; letter-spacing: 3px; color: #fff; }
+.hero-wrap .hero-sub { font-size: 14pt; opacity: 0.85; letter-spacing: 2px; font-weight: 300; }
+.learn-target { background: linear-gradient(135deg, #f0edff, #e0daff); border-radius: 12px; padding: 20px 24px; margin-bottom: 24px; border: 1px solid var(--border); }
+.learn-target h3 { color: var(--primary-dark); font-size: 16pt; margin-bottom: 12px; }
+.learn-target .target-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; }
+.learn-target .target-item { font-size: 13.5pt; padding: 6px 8px; border-bottom: 1px dashed var(--border); cursor: pointer; transition: all 0.2s; border-radius: 6px; }
+.learn-target .target-item:hover { background: rgba(124,108,240,0.08); }
+.learn-target .target-item.done { opacity: 0.45; text-decoration: line-through; color: #999; background: rgba(39,174,96,0.06); }
+.start-btn { display: block; margin: 20px auto 10px; background: linear-gradient(135deg, #7c6cf0, #5a4ac7); color: #fff; border: none; border-radius: 24px; padding: 12px 36px; font-size: 16pt; font-weight: 700; cursor: pointer; transition: all 0.25s; box-shadow: 0 4px 14px rgba(124,108,240,0.30); }
+.start-btn:hover { transform: scale(1.05); box-shadow: 0 6px 20px rgba(124,108,240,0.40); }
+
+/* ========== 标签页 ========== */
+.tab-bar { display: flex; gap: 0; margin-bottom: 0; border-radius: 12px 12px 0 0; overflow: hidden; }
+.tab-btn { flex: 1; padding: 14px 8px; font-size: 14pt; font-weight: 700; border: none; cursor: pointer; text-align: center; transition: all 0.25s; background: #e8e0ff; color: #5a4ac7; letter-spacing: 1px; }
+.tab-btn.active { background: linear-gradient(135deg, #7c6cf0, #5a4ac7); color: #fff; }
+.tab-btn:hover:not(.active) { background: #d5cef0; }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* ========== 闯关进度条 ========== */
+.stage-progress-wrap { background: #e8e0ff; border-radius: 10px; padding: 10px 14px; margin-bottom: 16px; }
+.stage-progress-bar-bg { background: #fff; border-radius: 6px; height: 8px; overflow: hidden; margin: 6px 0; }
+.stage-progress-bar-fill { background: linear-gradient(90deg,#7c6cf0,#5a4ac7); height: 100%; border-radius: 6px; transition: width 0.5s ease; width: 0%; }
+.stage-progress-text { display: flex; justify-content: space-between; font-size: 11pt; color: #888; }
+.stage-progress-text strong { color: var(--primary-dark); }
+.challenge-title { text-align: center; font-size: 14pt; font-weight: 700; color: var(--primary-dark); margin: 10px 0; padding: 8px; background: #f0edff; border-radius: 10px; }
+
+/* ========== 知识卡片组件 ========== */
+.timeline-bar { background: #f0edff; border-radius: 8px; padding: 8px 16px; font-size: 12pt; color: #5a4ac7; text-align: center; margin-bottom: 12px; letter-spacing: 1px; }
+.kp-card { background: var(--bg-card); border-left: 4px solid var(--primary); border-radius: 0 10px 10px 0; padding: 18px 22px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(124,108,240,0.08); }
+.kp-card h3 { color: var(--primary-dark); font-size: 16pt; margin-bottom: 10px; }
+.kp-card ul { padding-left: 22px; } .kp-card li { margin: 6px 0; font-size: 14pt; }
+.link-bar { border: 2px dashed #d5cef0; border-radius: 10px; padding: 12px 16px; margin-top: 14px; background: #faf8ff; font-size: 13pt; color: #5a4ac7; }
+.kwd { background: #ffeb3b; padding: 1px 4px; border-radius: 3px; }
+.tag-zhongkao { background: #f39c12; color: #fff; border-radius: 12px; padding: 2px 10px; font-size: 11pt; display: inline-block; margin-right: 4px; }
+.tag-value { background: #e74c3c; color: #fff; border-radius: 12px; padding: 2px 10px; font-size: 11pt; display: inline-block; margin-right: 4px; }
+.tag-soc { background: #3498db; color: #fff; border-radius: 12px; padding: 2px 10px; font-size: 11pt; display: inline-block; margin-right: 4px; }
+
+/* ========== 手风琴 + deep-card ========== */
+.acc-group { margin-bottom: 16px; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+.acc-group-hd { display: flex; justify-content: space-between; align-items: center; padding: 16px 22px; cursor: pointer; user-select: none; transition: all 0.25s; }
+.acc-group-hd.pt1 { background: linear-gradient(135deg, #3498db, #5dade2); }
+.acc-group-hd.pt2 { background: linear-gradient(135deg, #e67e22, #f0ad4e); }
+.acc-group-hd.pt3 { background: linear-gradient(135deg, #8e44ad, #a569bd); }
+.acc-group-hd h3 { color: #fff; font-size: 15pt; margin: 0; }
+.acc-group-hd .acc-arrow { color: #fff; font-size: 18pt; transition: transform 0.3s; }
+.acc-group.open .acc-arrow { transform: rotate(180deg); }
+.acc-group-bd { display: none; background: #fff; border: 1px solid #eee; border-top: none; }
+.acc-group.open .acc-group-bd { display: block; }
+.acc-mastered { display: flex; justify-content: flex-end; padding: 10px 22px; background: #faf8ff; border-top: 1px solid #eee; }
+.acc-mastered button { background: var(--green); color: #fff; border: none; border-radius: 16px; padding: 6px 16px; font-size: 12pt; cursor: pointer; transition: all 0.2s; }
+.acc-mastered button:hover { transform: scale(1.05); }
+.acc-mastered button.done { background: #ccc; pointer-events: none; }
+.deep-card { margin: 10px 18px 10px; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
+.deep-card-hd { background: linear-gradient(135deg, #e67e22, #f0ad4e); color: #fff; padding: 10px 16px; font-size: 13.5pt; font-weight: 700; cursor: pointer; user-select: none; }
+.deep-card-bd { display: none; background: #fff; padding: 14px 18px; border: 1px solid #eee; border-top: none; font-size: 13pt; }
+.deep-card-bd.show { display: block; }
+.diff-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13pt; }
+.diff-table th { background: linear-gradient(135deg, #7c6cf0, #5a4ac7); color: #fff; padding: 10px 12px; text-align: center; }
+.diff-table td { padding: 8px 12px; border: 1px solid var(--border); text-align: center; }
+.diff-table tr:nth-child(even) { background: #faf8ff; }
+
+/* ========== Page3 栏目筛选系统 ========== */
+.filter-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+.filter-chip { padding: 6px 14px; border: 2px solid var(--border); border-radius: 20px; background: #fff; font-size: 12pt; cursor: pointer; transition: all 0.2s; font-weight: 600; color: #5a4ac7; }
+.filter-chip:hover { border-color: var(--primary); background: #f0edff; }
+.filter-chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.col-box { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 18px; box-shadow: 0 2px 8px rgba(124,108,240,0.06); transition: all 0.3s; }
+.col-box.filtered-out { display: none; }
+.col-header { background: linear-gradient(135deg, #7c6cf0, #5a4ac7); color: #fff; padding: 10px 20px; font-size: 15pt; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+.col-header .col-toggle { font-size: 16pt; transition: transform 0.3s; }
+.col-box.open .col-toggle { transform: rotate(180deg); }
+.col-body { display: none; padding: 16px 20px; background: #fff; font-size: 13.5pt; }
+.col-box.open .col-body { display: block; }
+
+/* ========== Page4 课堂训练 ========== */
+.score-banner { background: linear-gradient(135deg, #f0edff, #e0daff); border-radius: 12px; padding: 14px 20px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; border: 1px solid var(--border); }
+.score-number { font-size: 22pt; font-weight: 700; color: var(--primary-dark); }
+.score-reset { background: transparent; border: 2px solid var(--primary); color: var(--primary); border-radius: 16px; padding: 4px 14px; font-size: 12pt; cursor: pointer; transition: all 0.2s; }
+.score-reset:hover { background: var(--primary); color: #fff; }
+.exercise { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px; margin-bottom: 18px; }
+.q-text { font-size: 14pt; margin: 10px 0 6px; }
+.options label { display: block; padding: 8px 14px; margin: 4px 0; border: 1px solid var(--border); border-radius: 8px; cursor: pointer; font-size: 14pt; transition: all 0.2s; background: #faf8ff; }
+.options label:hover { background: #f0edff; border-color: var(--primary); }
+.options label.disabled { pointer-events: none; }
+.options label.correct { background: #d4efdf; border-color: var(--green); color: var(--green); font-weight: 700; }
+.options label.wrong { background: #fadbd8; border-color: var(--red); color: var(--red); }
+.source-material { border-left: 4px solid var(--primary); padding: 8px 14px; margin: 8px 0; background: #faf8ff; font-size: 13pt; }
+.source-ref { text-align: right; color: #888; font-size: 10pt; margin-bottom: 8px; }
+
+/* ========== 答案区（通用） ========== */
+.a { display: none; background: #f0edff; border: 1px solid #d5cef0; border-radius: 8px; padding: 12px 16px; margin: 10px 0; font-size: 14pt; }
+.a.show { display: block; }
+.ans-btn { background: var(--primary); color: #fff; border: none; border-radius: 20px; padding: 6px 18px; font-size: 12pt; cursor: pointer; margin: 6px 0; transition: all 0.2s; }
+.ans-btn:hover { transform: scale(1.05); background: #5a4ac7; }
+
+/* ========== Page5 知识结构图 ========== */
+.kg-wrap-simple { background: #fff; border-radius: 14px; padding: 24px; max-width: 700px; margin: 0 auto; box-shadow: 0 2px 12px rgba(124,108,240,0.08); }
+.kg-title { text-align: center; font-size: 17pt; font-weight: 700; color: var(--primary-dark); margin-bottom: 20px; }
+.kg-chain { display: flex; flex-direction: column; align-items: center; }
+.kg-node { width: 90%; border-radius: 12px; padding: 16px 20px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.06); cursor: pointer; transition: all 0.3s; position: relative; }
+.kg-node:hover { transform: scale(1.03); box-shadow: 0 4px 20px rgba(124,108,240,0.25); }
+.kg-node:active { transform: scale(0.98); }
+.kg-node.left { align-self: flex-start; } .kg-node.right { align-self: flex-end; }
+.kg-node.c1 { background: #e8e0ff; border: 2px solid #7c6cf0; }
+.kg-node.c2 { background: #fff3e0; border: 2px solid #f0ad4e; }
+.kg-node.c3 { background: #e0f2e9; border: 2px solid #27ae60; }
+.kg-node.c4 { background: #fdecea; border: 2px solid #e74c3c; }
+.kg-node strong { display: block; font-size: 14pt; margin: 6px 0; }
+.kg-node p { font-size: 12pt; color: #555; margin: 4px 0; }
+.kg-icon { font-size: 22pt; }
+.kg-arrow { font-size: 20pt; color: var(--primary); margin: 4px 0; }
+@keyframes kgPulse { 0%, 100% { box-shadow: 0 2px 8px rgba(0,0,0,0.06); } 50% { box-shadow: 0 2px 20px rgba(124,108,240,0.18); } }
+.kg-node.pulse { animation: kgPulse 3s ease-in-out infinite; }
+.kg-expand-badge { position: absolute; top: -10px; right: -8px; background: var(--primary); color: #fff; font-size: 11pt; font-weight: 600; padding: 3px 10px 3px 8px; border-radius: 12px; box-shadow: 0 2px 8px rgba(124,108,240,0.35); white-space: nowrap; transition: all 0.3s; z-index: 2; }
+.kg-expand-badge .badge-arrow { display: inline-block; margin-right: 3px; transition: transform 0.3s; }
+.kg-node.expanded .kg-expand-badge { background: #27ae60; box-shadow: 0 2px 8px rgba(39,174,96,0.35); }
+.kg-node.expanded .kg-expand-badge .badge-arrow { transform: rotate(180deg); }
+.kg-detail { max-height: 0; overflow: hidden; font-size: 12pt; color: #666; margin-top: 0; padding-top: 0; border-top: none; transition: all 0.4s ease; }
+.kg-node.expanded .kg-detail { max-height: 300px; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #ddd; }
+.kg-node.expanded { animation: none; }
+.kg-hint-banner { background: linear-gradient(135deg, #e8e0ff, #f3e8ff); border: 1.5px dashed var(--primary); border-radius: 10px; padding: 10px 18px; margin-bottom: 18px; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 13pt; font-weight: 600; color: var(--primary-dark); }
+.kg-hint-banner .hint-click { display: inline-block; background: var(--primary); color: #fff; padding: 2px 10px; border-radius: 10px; font-size: 12pt; margin: 0 4px; }
+.kg-rules-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+.kg-rule { padding: 10px 14px; border-radius: 10px; font-size: 12.5pt; text-align: center; font-weight: 600; }
+.kg-rule.r1 { background: #e8e0ff; color: #5a4ac7; }
+.kg-rule.r2 { background: #fff3e0; color: #e67e22; }
+.kg-rule.r3 { background: #e0f2e9; color: #27ae60; }
+.kg-rule.r4 { background: #fdecea; color: #e74c3c; }
+
+/* ========== 五关交互组件 ========== */
+/* ① 拖拽排序 */
+.sort-pool { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; justify-content: center; }
+.sort-item { padding: 8px 16px; background: #fff; border: 2px solid var(--primary); border-radius: 10px; cursor: grab; font-weight: 700; font-size: 13pt; color: #5a4ac7; user-select: none; transition: all 0.2s; }
+.sort-item:active { cursor: grabbing; }
+.sort-item.dragging { opacity: 0.35; }
+.sort-item.placed { background: #e0daff; cursor: default; pointer-events: none; opacity: 0.6; }
+.sort-slots { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; justify-content: center; }
+.sort-slot { min-width: 90px; min-height: 46px; border: 2px dashed #dcd4f5; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 12pt; transition: all 0.2s; background: #faf8ff; position: relative; }
+.sort-slot.filled { border-style: solid; background: #f0edff; }
+.sort-slot.correct { border-color: var(--green); background: #d4efdf; }
+.sort-slot.wrong { border-color: var(--red); background: #fadbd8; }
+.sort-slot .slot-label { position: absolute; top: -20px; font-size: 10pt; color: #999; white-space: nowrap; }
+.sort-check-btn { display: block; margin: 10px auto; }
+.sort-result { display: none; text-align: center; padding: 8px; border-radius: 8px; margin-top: 8px; font-weight: 700; font-size: 13pt; }
+.sort-result.show { display: block; }
+.sort-result.pass { background: #d4efdf; color: var(--green); border: 1px solid var(--green); }
+.sort-result.fail { background: #fadbd8; color: var(--red); border: 1px solid var(--red); }
+/* ② 填空填词 */
+.fill-blank-wrap { margin: 14px 0; }
+.fill-blank-row { display: flex; align-items: center; margin: 8px 0; font-size: 13pt; flex-wrap: wrap; gap: 6px; }
+.fill-input { width: 110px; padding: 8px 12px; border: 2px solid #dcd4f5; border-radius: 8px; font-size: 13pt; text-align: center; transition: all 0.2s; background: #faf8ff; }
+.fill-input:focus { border-color: var(--primary); outline: none; box-shadow: 0 0 0 3px rgba(124,108,240,0.15); }
+.fill-input.correct { border-color: var(--green); background: #d4efdf; color: var(--green); font-weight: 700; }
+.fill-input.wrong { border-color: var(--red); background: #fadbd8; color: var(--red); }
+/* ③ 连线匹配 */
+.match-area { background: #faf8ff; border-radius: 12px; padding: 16px; margin: 12px 0; border: 1px solid var(--border); }
+.match-cols { display: flex; gap: 30px; justify-content: center; flex-wrap: wrap; }
+.match-col { display: flex; flex-direction: column; gap: 8px; min-width: 110px; }
+.match-col-label { text-align: center; font-weight: 700; font-size: 12pt; color: var(--primary-dark); margin-bottom: 4px; }
+.match-item { padding: 10px 14px; border-radius: 10px; font-size: 12pt; cursor: pointer; transition: all 0.2s; border: 2px solid #dcd4f5; background: #fff; text-align: center; }
+.match-item.selected { border-color: var(--primary); background: #f0edff; box-shadow: 0 0 0 3px rgba(124,108,240,0.2); }
+.match-item.matched { border-color: var(--green); background: #d4efdf; color: var(--green); cursor: default; opacity: 0.75; }
+/* ④ SVG 地图标注 */
+.map-zone { position: relative; width: 100%; max-width: 520px; margin: 14px auto; background: #faf8ff; border: 2px solid var(--border); border-radius: 14px; padding: 16px; text-align: center; }
+.map-instruction { font-size: 11pt; color: #888; margin-bottom: 8px; }
+.map-marker { cursor: pointer; transition: all 0.2s; }
+.map-marker:hover { filter: brightness(0.9); }
+.map-checklist { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 10px; }
+.map-check-item { font-size: 11pt; padding: 4px 10px; border-radius: 8px; background: #fff; border: 1px solid var(--border); transition: all 0.2s; }
+.map-check-item.done { background: #d4efdf; border-color: var(--green); color: var(--green); }
+/* ⑤ 翻转卡 */
+.flash-section { margin: 18px 0; }
+.flash-section-title { text-align: center; font-size: 13pt; color: var(--primary-dark); margin-bottom: 10px; font-weight: 700; }
+.flash-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; }
+.flash-card { perspective: 700px; height: 140px; cursor: pointer; }
+.flash-inner { position: relative; width: 100%; height: 100%; transition: transform 0.5s; transform-style: preserve-3d; }
+.flash-card.flipped .flash-inner { transform: rotateY(180deg); }
+.flash-front, .flash-back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 12px; display: flex; align-items: center; justify-content: center; padding: 10px; font-size: 11pt; text-align: center; }
+.flash-front { background: linear-gradient(135deg,#7c6cf0,#5a4ac7); color: #fff; font-weight: 700; }
+.flash-back { background: #fff; color: #333; transform: rotateY(180deg); border: 2px solid var(--primary); font-size: 10.5pt; line-height: 1.5; }
+/* 关卡通过动画 */
+.stage-done { display: none; background: linear-gradient(135deg,#d4efdf,#a9dfbf); border: 2px solid var(--green); border-radius: 14px; padding: 14px 18px; margin: 12px 0; text-align: center; font-size: 14pt; font-weight: 700; color: var(--green); animation: fadeInUp 0.4s ease; }
+.stage-done.show { display: block; }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ========== 结束页 ========== */
+.recap-section { margin-bottom: 24px; }
+.recap-title { text-align: center; font-size: 17pt; font-weight: 700; color: var(--primary-dark); margin-bottom: 16px; }
+.recap-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.recap-card { background: #fff; border-radius: 14px; padding: 20px 16px 14px; border: 1px solid var(--border); box-shadow: 0 3px 12px rgba(124,108,240,0.08); position: relative; text-align: left; }
+.recap-card-num { position: absolute; top: -12px; left: 16px; width: 28px; height: 28px; border-radius: 50%; background: var(--primary); color: #fff; font-size: 14pt; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.recap-card h3 { font-size: 14pt; font-weight: 700; color: var(--primary-dark); margin: 4px 0 10px; padding-bottom: 8px; border-bottom: 2px solid var(--primary-light); }
+.recap-card ul { list-style: none; padding: 0; }
+.recap-card ul li { font-size: 12.5pt; line-height: 1.7; padding: 4px 0 4px 18px; position: relative; color: #444; }
+.recap-card ul li::before { content: '▸'; position: absolute; left: 0; top: 4px; color: var(--primary); font-size: 10pt; }
+.recap-card ul li strong { color: var(--primary-dark); }
+.bottom-nav { display: flex; justify-content: space-between; align-items: center; background: #fff; padding: 14px 20px; margin: 20px 0; border-radius: 12px; box-shadow: 0 2px 10px rgba(124,108,240,0.08); font-size: 12pt; }
+.bottom-nav a { color: #5a4ac7; text-decoration: none; }
+.bottom-nav .nav-center { font-weight: 700; color: var(--primary-dark); }
+footer { text-align: center; padding: 20px 0 10px; border-top: 2px solid var(--border); margin-top: 24px; font-size: 12pt; color: #999; }
+footer p { margin: 4px 0; }
+
+/* ========== 响应式 ========== */
+@media (max-width: 680px) {
+  .recap-grid { grid-template-columns: 1fr; }
+  .flash-grid { grid-template-columns: 1fr 1fr; }
+  .learn-target .target-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+
+
+
+
+
+<body>
+
+<!-- ============ page0 封面 ============ -->
+<div class="page-slide active" id="page0">
+  <div class="hero-wrap">
+    <div class="hero-unit">第三单元 · 明清时期（至鸦片战争前）：统一多民族封建国家的巩固与发展</div>
+    <h1>第21课 · 明清时期的科技与文化</h1>
+    <div class="hero-sub">统编版初中历史  七年级下册</div>
+  </div>
+  <div class="learn-target" id="learnTargets">
+    <h3>🎯 学习目标（点击标记已了解 → 闯关解锁知识要点）</h3>
+    <div class="target-grid">
+      <div class="target-item" onclick="toggleTarget(this)" data-id="t1">🕐 <strong>时空观念：</strong>知道李时珍、徐光启、宋应星、徐霞客的科技名著，明长城与北京城的营建，以及明清思想文学成就的时间与联系</div>
+      <div class="target-item" onclick="toggleTarget(this)" data-id="t2">📜 <strong>史料实证：</strong>依据《本草纲目》《天工开物》材料、明长城示意图、北京城平面图与四大名著表，说明明清科技文化的主要成就</div>
+      <div class="target-item" onclick="toggleTarget(this)" data-id="t3">🔍 <strong>历史解释：</strong>理解明清科技名著的总结性特点、思想活跃与商品经济繁荣的关系，以及京剧形成的过程</div>
+      <div class="target-item" onclick="toggleTarget(this)" data-id="t4">❤️ <strong>家国情怀：</strong>认识明清科技文化成就在世界上的地位，增强文化自信与民族自豪感</div>
+    </div>
+    <div class="stage-done" id="targetsDone">✅ 学习目标已全部了解，可以开始学习！</div>
+  </div>
+  <button class="start-btn" onclick="goPage(1)">📖 开始学习 →</button>
+</div>
+
+<!-- ============ page1 知识要点 + 五关闯关 ============ -->
+<div class="page-slide" id="page1">
+  <div class="slide-header">
+    <div class="module-num">模块一</div>
+    <div class="module-title">知识要点 · 闯关解锁</div>
+  </div>
+  <div class="stage-progress-wrap">
+    <div class="stage-progress-text">
+      <span>🏆 学习进度</span><strong id="stageProgressLabel">0/5 关完成</strong>
+    </div>
+    <div class="stage-progress-bar-bg">
+      <div class="stage-progress-bar-fill" id="stageProgressBar" style="width:0%"></div>
+    </div>
+  </div>
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTabV2('tab1')">一、科技名著</button>
+    <button class="tab-btn" onclick="switchTabV2('tab2')">二、明长城和北京城</button>
+    <button class="tab-btn" onclick="switchTabV2('tab3')">三、思想与文学艺术</button>
+  </div>
+
+  <!-- ===== Tab1：科技名著 + ①拖拽排序 + 翻转卡 ===== -->
+  <div class="kp-card tab-panel active" id="tab1">
+    <div class="timeline-bar">元末明初 徐霞客游历著书　→　明朝 李时珍《本草纲目》、徐光启《农政全书》　→　明末 宋应星《天工开物》、徐霞客游记整理成书</div>
+    <h3>一、科技名著</h3>
+    <ul>
+      <li><span class="kwd">李时珍与《本草纲目》</span>：李时珍是明朝杰出的医药学家。他经过<span class="kwd">27年</span>持续不断的努力，编写出《本草纲目》这部规模空前的药物学著作。全书约<span class="kwd">190万字</span>，共记载药物<span class="kwd">1800多种</span>，收录药方11 000多个，还附有1100多幅药物形态图。这部巨著总结了我国古代药物学成就，丰富了我国医药学宝库，在世界医药史上占有重要地位。自问世后广为流传，还传入朝鲜和日本，以后又陆续被翻译成拉丁文、法文、俄文、德文、英文等多种文字。</li>
+      <li><span class="kwd">徐光启与《农政全书》</span>：明朝科学家徐光启著有《农政全书》60卷，约70万字，分为农本、田制、农事、水利等类。《农政全书》全面总结了我国古代农业生产的先进经验、技术革新和作者关于农学的创新研究成果，是一部重要的<span class="kwd">农业科学巨著</span>。</li>
+      <li><span class="kwd">宋应星与《天工开物》</span>：明朝宋应星编著的《天工开物》是一部科技名著。这部书把各生产部门分为<span class="kwd">18类</span>，几乎涵盖了当时我国农业和手工业的所有生产、加工部门，对我国古代的农业和手工业生产技术进行了全面的总结，记述了中国在当时世界上具有先进水平的科学技术，被誉为<span class="kwd">"中国17世纪的工艺百科全书"</span>。</li>
+      <li><span class="kwd">徐霞客与《徐霞客游记》</span>：明朝末年，徐霞客长年旅行，游历名山大川，走遍大半个中国。他坚持写日记30多年，留下了60余万字的游记资料，后人整理成《徐霞客游记》一书。这部书详细记录了各地的地貌、地质、水文、植物，以及经济、交通、城镇聚落、风土文物等方面，其中对<span class="kwd">喀斯特地貌</span>的考察和记述居当时世界的先进水平。《徐霞客游记》既是<span class="kwd">地理学巨著，也是文学名著</span>。</li>
+    </ul>
+    <div class="link-bar">📌 <strong>中考常考：</strong>四部科技名著要记牢——李时珍《本草纲目》（药物学巨著）、徐光启《农政全书》（农业科学巨著）、宋应星《天工开物》（"中国17世纪的工艺百科全书"）、徐霞客《徐霞客游记》（地理学巨著）。共同特点：总结性、集大成、世界领先。<span class="tag-zhongkao">中考链接</span></div>
+
+    <!-- ① 拖拽排序 -->
+    <div class="challenge-title">🎮 挑战一：请将明清科技文化大事按时间顺序拖入槽位</div>
+    <div class="sort-pool" id="sortPool1">
+      <span class="sort-item" draggable="true" data-sortkey="sanyan" id="item_sanyan">元末明初 《三国演义》《水浒传》成书</span>
+      <span class="sort-item" draggable="true" data-sortkey="k1406" id="item_k1406">1406年 明朝开始大规模营建北京城</span>
+      <span class="sort-item" draggable="true" data-sortkey="k1420" id="item_k1420">1420年 北京城基本建成</span>
+      <span class="sort-item" draggable="true" data-sortkey="wangshouren" id="item_wangshouren">明朝中期 王守仁提倡"知行合一"</span>
+      <span class="sort-item" draggable="true" data-sortkey="kunqu" id="item_kunqu">明朝万历 昆曲改良成熟、《牡丹亭》问世</span>
+      <span class="sort-item" draggable="true" data-sortkey="k1790" id="item_k1790">1790年 徽班进京，京剧逐渐形成</span>
+    </div>
+    <div class="sort-slots">
+      <div class="sort-slot" data-slot="0"><span class="slot-label">第1步</span></div>
+      <div class="sort-slot" data-slot="1"><span class="slot-label">第2步</span></div>
+      <div class="sort-slot" data-slot="2"><span class="slot-label">第3步</span></div>
+      <div class="sort-slot" data-slot="3"><span class="slot-label">第4步</span></div>
+      <div class="sort-slot" data-slot="4"><span class="slot-label">第5步</span></div>
+      <div class="sort-slot" data-slot="5"><span class="slot-label">第6步</span></div>
+    </div>
+    <button class="ans-btn sort-check-btn" onclick="checkSort()">✅ 提交排序</button>
+    <div class="sort-result" id="sortResult"></div>
+    <div class="stage-done" id="stageSortDone">🎉 第①关通过！时序逻辑已掌握</div>
+
+    <!-- 翻转卡 -->
+    <div class="flash-section">
+      <div class="flash-section-title">🧠 核心概念翻转卡（点击翻面）</div>
+      <div class="flash-grid">
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">《本草纲目》</div><div class="flash-back">明朝杰出医药学家李时珍经过27年持续不断的努力编写而成，全书约190万字，共记载药物1800多种，收录药方11 000多个，还附有1100多幅药物形态图。这部巨著总结了我国古代药物学成就，丰富了我国医药学宝库，在世界医药史上占有重要地位，还传入朝鲜、日本并被翻译成多种文字。<span class="tag-zhongkao">中考链接</span></div></div></div>
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">《天工开物》与《农政全书》</div><div class="flash-back">宋应星《天工开物》把各生产部门分为18类，几乎涵盖当时农业和手工业的所有生产、加工部门，全面总结农业和手工业生产技术，被誉为"中国17世纪的工艺百科全书"。徐光启《农政全书》60卷约70万字，分农本、田制、农事、水利等类，全面总结古代农业生产先进经验与技术革新，是重要的农业科学巨著。<span class="tag-value">历史解释</span></div></div></div>
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">《徐霞客游记》</div><div class="flash-back">明朝末年徐霞客长年旅行，游历名山大川，坚持写日记30多年，留下60余万字游记资料，后人整理成《徐霞客游记》。这部书详细记录各地的地貌、地质、水文、植物以及经济、交通、城镇聚落、风土文物等方面，其中对喀斯特地貌的考察和记述居当时世界的先进水平；作者写景写物具体形象、情景交融，既是地理学巨著，也是文学名著。<span class="tag-value">史料实证</span></div></div></div>
+      </div>
+    </div>
+    <div class="stage-done" id="stageFlipsDone">🎉 第⑤关通过！概念翻转卡已全部查看</div>
+  </div>
+
+  <!-- ===== Tab2：明长城和北京城 + ②填空 + ③连线 + ④地图 + 翻转卡 ===== -->
+  <div class="kp-card tab-panel" id="tab2">
+    <div class="timeline-bar">明朝建立后 多次修筑长城　→　1406—1420 营建北京城　→　清军入关后 持续改建北京城</div>
+    <h3>二、明长城和北京城</h3>
+    <ul>
+      <li><span class="kwd">明长城</span>：明朝建立以后，为了防御北方蒙古贵族南扰，先后多次修筑长城，形成了<span class="kwd">东起鸭绿江边、西至嘉峪关，总长万余里的明长城</span>。明长城以城墙为主体，由关隘、城台、烽火台等组成，沿线设立卫所，驻扎军队，开展屯田，并修建了相连的道路，形成一个完整的<span class="kwd">军事防御体系</span>。我们今天所看到的长城，主要是明朝修筑的。</li>
+      <li><span class="kwd">北京城的营建</span>：在元大都基础上，明朝从<span class="kwd">1406年</span>开始对北京城进行大规模营建，<span class="kwd">1420年</span>基本建成。清军入关后，对北京城进行持续改建。</li>
+      <li><span class="kwd">北京城的布局</span>：北京城有<span class="kwd">宫城、皇城、内城和外城</span>。宫城即紫禁城，今称故宫，建筑面积16万余平方米，有殿宇超过9000间。整个北京城平面呈<span class="kwd">凸字形</span>，由一条北起钟鼓楼、南到永定门的<span class="kwd">中轴线</span>纵贯，从宫城到外城以这条中轴线对称展开，形成了布局均衡、完整和谐的巨大建筑群。</li>
+    </ul>
+    <div class="link-bar">📌 <strong>中考常考：</strong>明长城东起鸭绿江边、西至嘉峪关（不是秦长城的临洮到辽东）；今天所见长城主要是明长城。北京城四重：宫城（紫禁城/故宫）、皇城、内城、外城；平面呈凸字形，中轴线北起钟鼓楼、南到永定门。<span class="tag-zhongkao">中考链接</span></div>
+
+    <!-- ② 填空填词 -->
+    <div class="challenge-title">🎮 挑战二：填写明长城与北京城的关键词</div>
+    <div class="fill-blank-wrap" id="fillBlanks">
+      <div class="fill-blank-row">1. 明长城东起 <input type="text" class="fill-input" data-answer="鸭绿江边" placeholder="填地名"> ，西至嘉峪关，总长万余里。</div>
+      <div class="fill-blank-row">2. 明长城以城墙为主体，由关隘、城台、烽火台等组成，沿线设立 <input type="text" class="fill-input" data-answer="卫所" placeholder="填军事机构"> ，驻扎军队，开展屯田。</div>
+      <div class="fill-blank-row">3. 宫城即紫禁城，今称 <input type="text" class="fill-input" data-answer="故宫" placeholder="填今称"> ，建筑面积16万余平方米。</div>
+      <div class="fill-blank-row">4. 整个北京城平面呈 <input type="text" class="fill-input" data-answer="凸字形" placeholder="填字形"> ，布局均衡、完整和谐。</div>
+      <div class="fill-blank-row">5. 北京城由一条北起钟鼓楼、南到永定门的 <input type="text" class="fill-input" data-answer="中轴线" placeholder="填三字轴线"> 纵贯。</div>
+    </div>
+    <button class="ans-btn" onclick="checkFillBlanks()" style="display:block;margin:10px auto;">✅ 提交答案</button>
+    <div class="sort-result" id="fillResult"></div>
+    <div class="stage-done" id="stageFillDone">🎉 第②关通过！关键词已掌握</div>
+
+    <!-- ③ 连线匹配 -->
+    <div class="challenge-title">🎮 挑战三：将左侧科学家与右侧对应著作及地位配对</div>
+    <div class="match-area">
+      <div class="match-cols">
+        <div class="match-col match-left">
+          <div class="match-col-label">科学家</div>
+          <div class="match-item match-left" data-match="a" onclick="selectMatch(this)">李时珍</div>
+          <div class="match-item match-left" data-match="b" onclick="selectMatch(this)">徐光启</div>
+          <div class="match-item match-left" data-match="c" onclick="selectMatch(this)">宋应星</div>
+          <div class="match-item match-left" data-match="d" onclick="selectMatch(this)">徐霞客</div>
+          <div class="match-item match-left" data-match="e" onclick="selectMatch(this)">曹雪芹</div>
+        </div>
+        <div class="match-col match-right">
+          <div class="match-col-label">著作与地位</div>
+          <div class="match-item match-right" data-match="c" onclick="pairMatch(this)">"中国17世纪的工艺百科全书"</div>
+          <div class="match-item match-right" data-match="a" onclick="pairMatch(this)">规模空前的药物学著作</div>
+          <div class="match-item match-right" data-match="e" onclick="pairMatch(this)">清朝中期《红楼梦》作者</div>
+          <div class="match-item match-right" data-match="b" onclick="pairMatch(this)">农业科学巨著《农政全书》</div>
+          <div class="match-item match-right" data-match="d" onclick="pairMatch(this)">地理学巨著，也是文学名著</div>
+        </div>
+      </div>
+      <div class="sort-result" id="matchResult"></div>
+    </div>
+    <div class="stage-done" id="stageMatchDone">🎉 第③关通过！对应关系已掌握</div>
+
+    <!-- ④ 地图标注 -->
+    <div class="challenge-title">🎮 挑战四：在示意图上依次点击标注五处地点</div>
+    <div class="map-zone">
+      <div class="map-instruction">点击下方圆点，完成嘉峪关（长城西端）、鸭绿江边（长城东端）、山海关（重要关隘）、北京城（紫禁城）、永定门（中轴线南端）五处地点的标注</div>
+      <svg id="mapContainer" viewBox="0 0 400 300" width="100%" style="max-width:400px;">
+        <rect x="0" y="0" width="400" height="300" fill="#f0edff" rx="12"/>
+        <path d="M 40 130 Q 120 100 200 118 Q 280 92 360 120" fill="none" stroke="#8b7be0" stroke-width="9" stroke-linecap="round"/>
+        <rect x="170" y="150" width="70" height="70" fill="#e6deff" stroke="#b3a8ff" stroke-width="2" rx="4"/>
+        <text x="205" y="18" font-size="14" fill="#5a4ac7" text-anchor="middle">明长城与北京城示意图</text>
+        <text x="205" y="142" font-size="10" fill="#7c6cf0" text-anchor="middle">北京城</text>
+        <circle class="map-marker" data-point="pt-jiayu" cx="46" cy="128" r="12" fill="#fff" stroke="#7c6cf0" stroke-width="3"/>
+        <circle class="map-marker" data-point="pt-yalu" cx="354" cy="118" r="12" fill="#fff" stroke="#7c6cf0" stroke-width="3"/>
+        <circle class="map-marker" data-point="pt-shanhai" cx="308" cy="109" r="12" fill="#fff" stroke="#7c6cf0" stroke-width="3"/>
+        <circle class="map-marker" data-point="pt-beijing" cx="205" cy="180" r="12" fill="#fff" stroke="#7c6cf0" stroke-width="3"/>
+        <circle class="map-marker" data-point="pt-yongding" cx="205" cy="210" r="12" fill="#fff" stroke="#7c6cf0" stroke-width="3"/>
+      </svg>
+      <div class="map-checklist" id="mapChecklist">
+        <span class="map-check-item" data-point="pt-jiayu">嘉峪关（明长城西端）</span>
+        <span class="map-check-item" data-point="pt-yalu">鸭绿江边（明长城东端）</span>
+        <span class="map-check-item" data-point="pt-shanhai">山海关（长城重要关隘）</span>
+        <span class="map-check-item" data-point="pt-beijing">北京城（宫城即紫禁城、今故宫）</span>
+        <span class="map-check-item" data-point="pt-yongding">永定门（北京城中轴线南端）</span>
+      </div>
+    </div>
+    <div class="stage-done" id="stageMapDone">🎉 第④关通过！空间定位已掌握</div>
+
+    <!-- 翻转卡 -->
+    <div class="flash-section">
+      <div class="flash-section-title">🧠 核心概念翻转卡（点击翻面）</div>
+      <div class="flash-grid">
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">明长城</div><div class="flash-back">明朝建立后为防御北方蒙古贵族南扰，先后多次修筑长城，形成东起鸭绿江边、西至嘉峪关、总长万余里的明长城。以城墙为主体，由关隘、城台、烽火台等组成，沿线设卫所、驻军队、开展屯田，并修建相连道路，形成完整的军事防御体系。今天所见长城主要是明朝修筑的。<span class="tag-zhongkao">中考链接</span></div></div></div>
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">北京城的营建</div><div class="flash-back">在元大都基础上，明朝从1406年开始大规模营建北京城，1420年基本建成；清军入关后持续改建。北京城有宫城、皇城、内城和外城，宫城即紫禁城（今故宫），建筑面积16万余平方米，有殿宇超过9000间，是当时世界上宏伟的建筑群。<span class="tag-value">时空观念</span></div></div></div>
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">北京城的中轴线</div><div class="flash-back">整个北京城平面呈凸字形，由一条北起钟鼓楼、南到永定门的中轴线纵贯，从宫城到外城以这条中轴线对称展开，形成布局均衡、完整和谐的巨大建筑群。中轴线体现了中国古代都城规划中轴对称、秩序井然的思想，是北京城布局的突出特点。<span class="tag-value">历史解释</span></div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Tab3：思想与文学艺术 + 翻转卡 ===== -->
+  <div class="kp-card tab-panel" id="tab3">
+    <div class="timeline-bar">元末明初 四大名著之二　→　明中期 王守仁心学、《西游记》　→　明末清初 黄宗羲顾炎武王夫之　→　清中期 《红楼梦》、京剧形成</div>
+    <h3>三、思想与文学艺术</h3>
+    <ul>
+      <li><span class="kwd">王守仁与心学</span>：明中期的思想家王守仁认为心是万物的主宰，提倡<span class="kwd">"心即理""知行合一"和"致良知"</span>，影响很大。</li>
+      <li><span class="kwd">明末清初思想家</span>：明末清初社会动荡，思想界非常活跃，代表人物有黄宗羲、顾炎武和王夫之等。<span class="kwd">黄宗羲</span>激烈反对君主专制制度，称"天下之大害者，君而已矣"，批评"君为臣纲"的封建教条，认为做官应该"为天下，非为君也；为万民，非为一姓也"。<span class="kwd">顾炎武</span>把"亡国"与"亡天下"作区分，认为改朝换代是亡国，文化沉沦是"亡天下"，故"保天下者，匹夫之贱与有责焉耳矣"。<span class="kwd">王夫之</span>是朴素唯物主义思想家，认为社会是发展的、进化的，不能泥古不化、厚古薄今。</li>
+      <li><span class="kwd">四大名著</span>：明清时期，随着商品经济的发展和市民文化的繁荣，小说、戏曲等大众化的文学艺术形式有了突出的发展，产生了一批脍炙人口的小说，其中以"四大名著"最为著名：元末明初罗贯中《三国志通俗演义》（又称《三国演义》）、施耐庵《水浒传》，明朝中期吴承恩《西游记》，清朝中期曹雪芹《红楼梦》。</li>
+      <li><span class="kwd">昆曲与京剧</span>：昆曲原是流行于苏州昆山一带的昆山腔。明朝万历年间经过改良，昆曲有了很大发展，表演艺术日趋成熟，成为全国性剧种，代表作有汤显祖的《牡丹亭》；清朝前期昆曲艺术发展到鼎盛，洪昇《长生殿》、孔尚任《桃花扇》成为传世之作。1790年乾隆皇帝80岁寿辰时徽班进京献艺，徽调不断吸收昆曲、秦腔、京调、汉调等地方戏的优点，在道光年间逐渐形成新剧种"皮黄戏"，后被称为<span class="kwd">"京戏"或"京剧"</span>。</li>
+    </ul>
+    <div class="link-bar">📌 <strong>中考常考：</strong>三大思想家主张要分清——黄宗羲反君主专制、顾炎武"天下兴亡，匹夫有责"、王夫之朴素唯物；四大名著的作者与朝代对应；昆曲代表作《牡丹亭》，京剧形成于道光年间（徽班进京为1790年）。<span class="tag-zhongkao">中考链接</span></div>
+
+    <!-- 翻转卡 -->
+    <div class="flash-section">
+      <div class="flash-section-title">🧠 核心概念翻转卡（点击翻面）</div>
+      <div class="flash-grid">
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">明清思想家</div><div class="flash-back">王守仁（明中期）认为心是万物主宰，提倡"心即理""知行合一""致良知"。明末清初思想界活跃：黄宗羲激烈反对君主专制，称"天下之大害者，君而已矣"；顾炎武区分"亡国"与"亡天下"，提出"保天下者，匹夫之贱与有责焉耳矣"；王夫之是朴素唯物主义思想家，认为社会是发展进化、不能泥古不化。<span class="tag-value">历史解释</span></div></div></div>
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">四大名著</div><div class="flash-back">随着商品经济发展和市民文化繁荣，明清小说成就突出：元末明初罗贯中《三国志通俗演义》（又称《三国演义》）、施耐庵《水浒传》；明朝中期吴承恩《西游记》；清朝中期曹雪芹《红楼梦》。曹雪芹出身官宦世家，雍正时曹家被抄，他在极为艰苦的条件下"披阅十载，增删五次"撰写《红楼梦》，不到50岁去世。<span class="tag-zhongkao">中考链接</span></div></div></div>
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">昆曲与京剧</div><div class="flash-back">昆曲原是流行于苏州昆山一带的昆山腔，明朝万历年间改良后成为全国性剧种，代表作汤显祖《牡丹亭》；清朝前期发展到鼎盛，洪昇《长生殿》、孔尚任《桃花扇》为传世之作。1790年徽班进京，徽调吸收昆曲、秦腔、京调、汉调等优点，道光年间逐渐形成"皮黄戏"，后称"京戏"或"京剧"。京剧角色早期分生、旦、净、丑四行，唱念做打结合。<span class="tag-value">时空观念</span></div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ page2 重难点解析 ============ -->
+<div class="page-slide" id="page2">
+  <div class="slide-header">
+    <div class="module-num">模块二</div>
+    <div class="module-title">重难点解析</div>
+  </div>
+
+  <!-- 组1 -->
+  <div class="acc-group open" id="acc1">
+    <div class="acc-group-hd pt1" onclick="toggleAccGrp('acc1')">
+      <h3>重点一 · 明清科技名著</h3>
+      <span class="acc-arrow">▼</span>
+    </div>
+    <div class="acc-group-bd">
+      <div class="deep-card">
+        <div class="deep-card-hd">【基础理解】四部科技名著对照</div>
+        <div class="deep-card-bd show">李时珍《本草纲目》是规模空前的药物学著作，约190万字、记载药物1800多种、收录药方11 000多个、附1100多幅药物形态图，在世界医药史上占有重要地位；徐光启《农政全书》60卷约70万字，分农本、田制、农事、水利等类，是重要的农业科学巨著；宋应星《天工开物》把各生产部门分为18类，全面总结农业和手工业生产技术，被誉为"中国17世纪的工艺百科全书"；徐霞客《徐霞客游记》详细记录地貌、地质、水文、植物等，对喀斯特地貌的考察居当时世界先进水平，既是地理学巨著也是文学名著。</div>
+      </div>
+      <div class="deep-card">
+        <div class="deep-card-hd">【联系拓展】西方传教士与科技交流</div>
+        <div class="deep-card-bd">明清时期一些西方传教士到中国传教，带来有关西方自然科学的书籍。一些中国学者积极学习西方科学知识，与传教士合作翻译西方科学著作。其中徐光启与意大利人利玛窦共同翻译古希腊数学著作《几何原本》，对中国数学发展影响深远，"几何"以及"点""线""三角形""四边形"等术语就是在这个译本里定下来的。后来一些来华传教士受罗马教廷指令不准中国教徒敬天、祭祖等，遭到康熙皇帝坚决反对。<span class="tag-value">史料实证</span></div>
+      </div>
+      <div class="deep-card">
+        <div class="deep-card-hd">【素养提升】中考典型例题</div>
+        <div class="deep-card-bd">
+          <p><span class="tag-zhongkao">中考链接</span><strong>例题：</strong>被誉为"中国17世纪的工艺百科全书"的著作是（　）A.《本草纲目》 B.《农政全书》 C.《天工开物》 D.《徐霞客游记》</p>
+          <p>🎯 <strong>答案：C。</strong>明朝宋应星编著的《天工开物》把各生产部门分为18类，几乎涵盖当时我国农业和手工业的所有生产、加工部门，全面总结农业和手工业生产技术，故被誉为"中国17世纪的工艺百科全书"。解题关键：将四部科技名著与作者、地位一一对应，尤其注意"工艺百科全书"专指《天工开物》。</p>
+        </div>
+      </div>
+      <div class="acc-mastered"><button onclick="markMastered('acc1',this)">✅ 我已掌握</button></div>
+    </div>
+  </div>
+
+  <!-- 组2 -->
+  <div class="acc-group" id="acc2">
+    <div class="acc-group-hd pt2" onclick="toggleAccGrp('acc2')">
+      <h3>重点二 · 明长城和北京城</h3>
+      <span class="acc-arrow">▼</span>
+    </div>
+    <div class="acc-group-bd">
+      <div class="deep-card">
+        <div class="deep-card-hd">【基础理解】明长城的修建与结构</div>
+        <div class="deep-card-bd">明朝建立后为防御北方蒙古贵族南扰，先后多次修筑长城，形成东起鸭绿江边、西至嘉峪关、总长万余里的明长城。明长城以城墙为主体，由关隘、城台、烽火台等组成，沿线设立卫所，驻扎军队，开展屯田，并修建相连的道路，形成完整军事防御体系。我们今天所看到的长城主要是明朝修筑的，注意与秦长城（西起临洮、东到辽东）区分。</div>
+      </div>
+      <div class="deep-card">
+        <div class="deep-card-hd">【联系拓展】北京城的营建与布局特点</div>
+        <div class="deep-card-bd">在元大都基础上，明朝从1406年开始大规模营建北京城，1420年基本建成；清军入关后持续改建。北京城有宫城、皇城、内城和外城，宫城即紫禁城（今故宫），建筑面积16万余平方米，殿宇超过9000间。整个北京城平面呈凸字形，由一条北起钟鼓楼、南到永定门的中轴线纵贯，从宫城到外城以这条中轴线对称展开，形成布局均衡、完整和谐的巨大建筑群，体现中国古代都城规划中轴对称的思想。<span class="tag-value">历史解释</span></div>
+      </div>
+      <div class="deep-card">
+        <div class="deep-card-hd">【素养提升】中考典型例题</div>
+        <div class="deep-card-bd">
+          <p><span class="tag-zhongkao">中考链接</span><strong>例题：</strong>明长城的起止点是（　）A.东起山海关，西至嘉峪关 B.东起鸭绿江边，西至嘉峪关 C.东起鸭绿江边，西至玉门关 D.东起临洮，西至辽东</p>
+          <p>🎯 <strong>答案：B。</strong>明朝建立后为防御北方蒙古贵族南扰，先后多次修筑长城，形成东起鸭绿江边、西至嘉峪关、总长万余里的明长城。选项D是秦长城的起止点（西起临洮、东到辽东）。解题关键：区分明长城与秦长城，明长城东端是鸭绿江边而非山海关。</p>
+        </div>
+      </div>
+      <div class="acc-mastered"><button onclick="markMastered('acc2',this)">✅ 我已掌握</button></div>
+    </div>
+  </div>
+
+  <!-- 组3 -->
+  <div class="acc-group" id="acc3">
+    <div class="acc-group-hd pt3" onclick="toggleAccGrp('acc3')">
+      <h3>难点 · 明清思想文学的特点与成因</h3>
+      <span class="acc-arrow">▼</span>
+    </div>
+    <div class="acc-group-bd">
+      <div class="deep-card">
+        <div class="deep-card-hd">【基础理解】思想领域的活跃</div>
+        <div class="deep-card-bd">明中期王守仁认为心是万物的主宰，提倡"心即理""知行合一""致良知"，影响很大。明末清初社会动荡，思想界非常活跃：黄宗羲激烈反对君主专制制度，称"天下之大害者，君而已矣"，认为做官应该"为天下，非为君也；为万民，非为一姓也"；顾炎武区分"亡国"与"亡天下"，提出"保天下者，匹夫之贱与有责焉耳矣"；王夫之是朴素唯物主义思想家，认为社会是发展的、进化的，不能泥古不化、厚古薄今。</div>
+      </div>
+      <div class="deep-card">
+        <div class="deep-card-hd">【联系拓展】商品经济与市民文化的繁荣</div>
+        <div class="deep-card-bd">明清时期随着商品经济的发展和市民文化的繁荣，小说、戏曲等大众化文学艺术形式有了突出发展：四大名著相继问世，曹雪芹在家族由盛而衰的亲身经历基础上"披阅十载，增删五次"写成《红楼梦》；昆曲经明代万历年间改良成熟、清代前期达到鼎盛，1790年徽班进京后徽调吸收各地方戏优点，道光年间形成京剧。文学艺术的繁荣既反映市民阶层壮大的文化需求，也与城市经济、商业发展密切相关。<span class="tag-value">唯物史观</span></div>
+      </div>
+      <div class="deep-card">
+        <div class="deep-card-hd">【素养提升】中考典型例题</div>
+        <div class="deep-card-bd">
+          <p><span class="tag-zhongkao">中考链接</span><strong>例题：</strong>提出"保天下者，匹夫之贱与有责焉耳矣"，区分"亡国"与"亡天下"的思想家是（　）A.王守仁 B.黄宗羲 C.顾炎武 D.王夫之</p>
+          <p>🎯 <strong>答案：C。</strong>顾炎武把"亡国"与"亡天下"作区分，认为改朝换代是亡国，文化沉沦是"亡天下"，故"保天下者，匹夫之贱与有责焉耳矣"，后概括为一句话"天下兴亡，匹夫有责"。解题关键：三位明末清初思想家主张各异，黄宗羲反君主专制、顾炎武重天下责任、王夫之主朴素唯物，不可混淆。</p>
+        </div>
+      </div>
+      <div class="acc-mastered"><button onclick="markMastered('acc3',this)">✅ 我已掌握</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ page3 教材栏目解答 ============ -->
+<div class="page-slide" id="page3">
+  <div class="slide-header">
+    <div class="module-num">模块三</div>
+    <div class="module-title">教材栏目解答</div>
+  </div>
+  <div class="filter-bar">
+    <button class="filter-chip active" onclick="filterCol('all',this)">全部</button>
+    <button class="filter-chip" onclick="filterCol('导入',this)">导入</button>
+    <button class="filter-chip" onclick="filterCol('科技名著',this)">科技名著</button>
+    <button class="filter-chip" onclick="filterCol('相关史事',this)">相关史事</button>
+    <button class="filter-chip" onclick="filterCol('材料研读',this)">材料研读</button>
+    <button class="filter-chip" onclick="filterCol('建筑与地图',this)">建筑与地图</button>
+    <button class="filter-chip" onclick="filterCol('思想与文学',this)">思想与文学</button>
+    <button class="filter-chip" onclick="filterCol('课后活动',this)">课后活动</button>
+    <button class="filter-chip" onclick="filterCol('知识拓展',this)">知识拓展</button>
+  </div>
+
+  <!-- 导入 -->
+  <div class="col-box" data-cat="导入">
+    <div class="col-header" onclick="toggleColBox(this)"><span>📖 导入：《徐霞客游记》</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p>明朝末年，徐霞客长年旅行，游历名山大川，走遍大半个中国。他坚持写日记30多年，留下了60余万字的游记资料。后人将这些日记整理成《徐霞客游记》一书。这部书详细记录了各地的地貌、地质、水文、植物，以及经济、交通、城镇聚落、风土文物等方面，其中对喀斯特地貌的考察和记述，居当时世界的先进水平。作者写景写物具体形象，情景交融，表现出很高的艺术性。《徐霞客游记》既是地理学巨著，也是文学名著。你知道明清时期还有哪些重要的科技成就吗？</p>
+      <div class="a" id="ans-p3-import" style="font-size:12pt;"><strong>📝 参考：</strong>明清时期的重要科技成就还有：①李时珍《本草纲目》——规模空前的药物学著作，在世界医药史上占有重要地位；②徐光启《农政全书》——全面总结古代农业生产经验的农业科学巨著；③宋应星《天工开物》——被誉为"中国17世纪的工艺百科全书"；④徐光启与利玛窦合译《几何原本》，引入西方数学知识。这些成就多具总结性、集大成的特点，在中古世界科技史上居于领先地位。<span class="tag-value">历史解释</span></div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-import')">📝 查看解析</button>
+    </div>
+  </div>
+
+  <!-- 科技名著1 -->
+  <div class="col-box" data-cat="科技名著">
+    <div class="col-header" onclick="toggleColBox(this)"><span>📖 科技名著：《本草纲目》与《农政全书》</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p>李时珍是明朝杰出的医药学家。他经过27年持续不断的努力，编写出《本草纲目》这部规模空前的药物学著作。《本草纲目》全书约190万字，共记载药物1800多种，收录药方11 000多个，还附有1100多幅药物形态图。这部巨著总结了我国古代药物学成就，丰富了我国医药学宝库，在世界医药史上占有重要地位。《本草纲目》自问世后广为流传，还传入朝鲜和日本，以后又陆续被翻译成拉丁文、法文、俄文、德文、英文等多种文字。</p>
+      <p>明朝科学家徐光启著有《农政全书》60卷，约70万字，分为农本、田制、农事、水利等类。《农政全书》全面总结了我国古代农业生产的先进经验、技术革新和作者关于农学的创新研究成果，是一部重要的农业科学巨著。</p>
+      <div class="a" id="ans-p3-science1" style="font-size:12pt;"><strong>📝 要点：</strong>①《本草纲目》：李时珍历27年编成，约190万字，记载药物1800多种、药方11 000多个、附药物形态图1100多幅，总结我国古代药物学成就，在世界医药史上占有重要地位，传入朝鲜、日本并被译成拉丁文、法文、俄文、德文、英文等多种文字，体现中外文化交流。②《农政全书》：徐光启著，60卷约70万字，分农本、田制、农事、水利等类，全面总结古代农业生产的先进经验、技术革新与作者创新研究成果，是重要的农业科学巨著。③共同点：都注重总结前代经验、规模宏大、内容系统，反映明清科技集大成的特点。<span class="tag-value">史料实证</span></div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-science1')">📝 查看要点</button>
+    </div>
+  </div>
+
+  <!-- 相关史事1 -->
+  <div class="col-box" data-cat="相关史事">
+    <div class="col-header" onclick="toggleColBox(this)"><span>📖 相关史事：西方传教士与《几何原本》</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p>明清时期，一些西方传教士到中国传教，他们带来了有关西方自然科学的书籍。一些中国学者积极学习西方科学知识，并与传教士合作，翻译西方的科学著作。其中，徐光启与意大利人利玛窦共同翻译了古希腊数学著作《几何原本》，对中国数学的发展有着深远的影响。"几何"以及"点""线""三角形""四边形"等术语，就是在这个译本里定下来的。后来，一些来华的西方传教士受罗马教廷指令，不准中国教徒敬天、祭祖等，遭到康熙皇帝的坚决反对。</p>
+      <div class="a" id="ans-p3-story1" style="font-size:12pt;"><strong>📝 要点：</strong>①背景：新航路开辟后，西方传教士来华传教，同时带来西方自然科学书籍，形成中西科技交流。②成果：徐光启与意大利人利玛窦合译古希腊数学著作《几何原本》，"几何"以及"点""线""三角形""四边形"等术语由此奠定，对中国数学发展影响深远，也丰富了汉语科技词汇。③冲突：后来一些传教士受罗马教廷指令不准中国教徒敬天、祭祖，触及中国传统礼俗与主权，遭到康熙皇帝坚决反对。④认识：明清中外科技交流既有互鉴的一面，也存在文化冲突；康熙的反对体现了维护国家主权与文化传统的立场。<span class="tag-value">历史解释</span></div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-story1')">📝 查看要点</button>
+    </div>
+  </div>
+
+  <!-- 科技名著2 -->
+  <div class="col-box" data-cat="科技名著">
+    <div class="col-header" onclick="toggleColBox(this)"><span>📖 科技名著：《天工开物》</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p>明朝宋应星编著的《天工开物》是一部科技名著。这部书把各生产部门分为18类，几乎涵盖了当时我国农业和手工业的所有生产、加工部门。《天工开物》一书，对我国古代的农业和手工业生产技术进行了全面的总结，记述了中国在当时世界上具有先进水平的科学技术，被誉为"中国17世纪的工艺百科全书"。</p>
+      <div class="a" id="ans-p3-science2" style="font-size:12pt;"><strong>📝 要点：</strong>①作者与时代：明朝宋应星编著。②内容：把各生产部门分为18类，几乎涵盖当时我国农业和手工业的所有生产、加工部门，图文并茂地记述各项生产技术。③地位：全面总结我国古代农业和手工业生产技术，记述了中国在当时世界上具有先进水平的科学技术，被誉为"中国17世纪的工艺百科全书"。④认识：它是研究中国古代手工业与农业技术的重要文献，体现明清科技的总结性与实用性特点，也反映当时手工业和商品经济的发展水平。<span class="tag-value">史料实证</span></div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-science2')">📝 查看要点</button>
+    </div>
+  </div>
+
+  <!-- 材料研读 -->
+  <div class="col-box" data-cat="材料研读">
+    <div class="col-header" onclick="toggleColBox(this)"><span>📖 材料研读："贵五谷而贱金玉"</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p>"泰分前后，乃'贵五谷而贱金玉'之义。"——《天工开物》序言</p>
+      <p>宋应星为什么要写把各物类放在前面，而将金珠玉置于最后？</p>
+      <div class="a" id="ans-p3-material1" style="font-size:12pt;"><strong>📝 参考答案：</strong>①材料大意：宋应星在《天工开物》序言中说明，把各类生产技术与物品按先后排列，体现的是"贵五谷而贱金玉"的思想，即看重粮食（五谷）这类关乎国计民生的实用之物，而轻视金玉珠宝这类奢侈珍玩。②原因：一是"五谷"是百姓生存和社会稳定的根本，农业是古代中国经济的基础，宋应星重视农业生产与实用技术；二是《天工开物》宗旨在于总结农业和手工业生产技术、服务国计民生，而非炫耀珍奇；三是这种编排体现作者重实学、重民生的价值取向，也与明清商品经济发展下务实思潮相一致。③认识：这反映中国古代"以农为本"的传统思想和科技著作的实用品格，是理解《天工开物》性质的关键。<span class="tag-value">史料实证</span></div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-material1')">📝 查看参考答案</button>
+    </div>
+  </div>
+
+  <!-- 建筑与地图1 -->
+  <div class="col-box" data-cat="建筑与地图">
+    <div class="col-header" onclick="toggleColBox(this)"><span>📖 明长城和北京城（正文）</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p>明朝建立以后，为了防御北方蒙古贵族南扰，先后多次修筑长城，形成了东起鸭绿江边、西至嘉峪关，总长万余里的明长城。明长城以城墙为主体，由关隘、城台、烽火台等组成，沿线设立卫所，驻扎军队，开展屯田，并修建了相连的道路，形成一个完整的军事防御体系。我们今天所看到的长城，主要是明朝修筑的。</p>
+      <p>在元大都基础上，明朝从1406年开始对北京城进行大规模的营建，1420年基本建成。清军入关后，对北京城进行持续改建。北京城有宫城、皇城、内城和外城。宫城即紫禁城，今称故宫，建筑面积16万余平方米，有殿宇超过9000间。整个北京城平面呈凸字形，由一条北起钟鼓楼、南到永定门的中轴线纵贯，从宫城到外城以这条中轴线对称展开，形成了布局均衡、完整和谐的巨大建筑群。</p>
+      <div class="a" id="ans-p3-build1" style="font-size:12pt;"><strong>📝 要点：</strong>①明长城：目的为防御北方蒙古贵族南扰；范围东起鸭绿江边、西至嘉峪关、总长万余里；结构以城墙为主体，由关隘、城台、烽火台组成，沿线设卫所、驻军、屯田、修路，形成完整军事防御体系；今天所见长城主要是明长城。②北京城：1406年开始营建、1420年基本建成，清军入关后持续改建；分宫城、皇城、内城、外城四重，宫城即紫禁城（今故宫），建筑面积16万余平方米、殿宇超9000间；平面呈凸字形，中轴线北起钟鼓楼、南到永定门，左右对称、布局均衡和谐。③认识：明长城与北京城都是明清国家力量与建筑技术水平的体现，也是统一多民族国家巩固与发展的物质见证。<span class="tag-value">时空观念</span></div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-build1')">📝 查看要点</button>
+    </div>
+  </div>
+
+  <!-- 读地图1 -->
+  <div class="col-box" data-cat="建筑与地图">
+    <div class="col-header" onclick="toggleColBox(this)"><span>🗺️ 读地图：明长城示意图</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p><strong>问题：</strong>1. 指出明长城的起止点。2. 找出重要的关隘。（教材配图为明长城示意图，九门口长城——在今辽宁丹东）</p>
+      <div class="a" id="ans-p3-map1" style="font-size:12pt;"><strong>📝 参考：</strong>①起止点：明长城东起鸭绿江边，西至嘉峪关，总长万余里。②重要关隘：沿线有山海关、居庸关、嘉峪关、九门口等重要关隘，其中山海关位于华北与东北交通咽喉，有"天下第一关"之称；九门口长城在今辽宁丹东，是明长城东段的重要关隘。③读图方法：先看图例（长城、政权部族界、今国界、省级驻所、驿站、长城关隘等），再沿长城走向由东向西找出起止点与关隘。④认识：明长城沿线设卫所、驻军队、开展屯田，是集防御、屯垦、交通于一体的完整军事防御体系。<span class="tag-value">时空观念</span></div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-map1')">📝 查看参考</button>
+    </div>
+  </div>
+
+  <!-- 读地图2 -->
+  <div class="col-box" data-cat="建筑与地图">
+    <div class="col-header" onclick="toggleColBox(this)"><span>🗺️ 读地图：明朝北京城平面图</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p><strong>问题：</strong>1. 观察明清时期北京城的变化。2. 指出北京城的中轴线，了解北京城布局的特点。（教材配图为明朝北京城平面图，天坛祈年殿）</p>
+      <div class="a" id="ans-p3-map2" style="font-size:12pt;"><strong>📝 参考：</strong>①变化：明在元大都基础上从1406年开始大规模营建、1420年基本建成；清军入关后持续改建，形成宫城、皇城、内城、外城格局。②中轴线：北起钟鼓楼，南到永定门，纵贯全城，宫城（紫禁城）位于中轴线核心位置，天坛、太庙等重要建筑沿中轴线两侧对称分布。③布局特点：平面呈凸字形，以中轴线为中心左右对称，布局均衡、完整和谐，突出皇权居中的思想，体现中国古代都城规划的传统。④读图方法：先看城门与中轴线，再看宫城、皇城、内城、外城的层次，最后找出天坛、太庙等礼制建筑的位置关系。<span class="tag-value">历史解释</span></div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-map2')">📝 查看参考</button>
+    </div>
+  </div>
+
+  <!-- 想一想 -->
+  <div class="col-box" data-cat="思想与文学">
+    <div class="col-header" onclick="toggleColBox(this)"><span>💡 想一想：如何理解"知行合一"</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p><strong>问题：</strong>如何理解"知行合一"？</p>
+      <div class="a" id="ans-p3-think1" style="font-size:12pt;"><strong>📝 参考答案：</strong>①出处："知行合一"是明朝中期思想家王守仁提出的主张，他认为心是万物的主宰，提倡"心即理""知行合一"和"致良知"，影响很大。②含义："知"指对事理的认识、"行"指实际行动，"知行合一"强调认识与实践不可分割：真知必然包含行，行是知的体现与完成，知道而不去做就等于不知，反对空谈理论、知而不行。③思想基础：它建立在"心即理""致良知"的基础上，认为人人内心都有良知，应把内心良知贯彻到日常行动中，通过实践把良知扩充实现。④意义：这种强调实践、重行动的思想，对纠正空疏学风、鼓励道德实践有积极作用，对后世（包括近代）思想产生较大影响；理解了它，就能把握王守仁心学区别于程朱理学"格物穷理"的特点。<span class="tag-value">历史解释</span></div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-think1')">📝 查看参考答案</button>
+    </div>
+  </div>
+
+  <!-- 明清的思想家正文 -->
+  <div class="col-box" data-cat="思想与文学">
+    <div class="col-header" onclick="toggleColBox(this)"><span>📖 明清的思想家（正文）</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p>明中期的思想家王守仁认为心是万物的主宰，提倡"心即理""知行合一"和"致良知"，影响很大。</p>
+      <p>明末清初社会动荡，思想界非常活跃，代表人物有黄宗羲、顾炎武和王夫之等。黄宗羲激烈反对君主专制制度，称"天下之大害者，君而已矣"。他批评"君为臣纲"的封建教条，认为做官应该"为天下，非为君也；为万民，非为一姓也"。顾炎武把"亡国"与"亡天下"作区分，认为改朝换代是亡国，文化沉沦是"亡天下"，故"保天下者，匹夫之贱与有责焉耳矣"。王夫之是朴素唯物主义思想家，认为社会是发展的、进化的，不能泥古不化、厚古薄今。</p>
+      <div class="a" id="ans-p3-thinkers" style="font-size:12pt;"><strong>📝 要点：</strong>①王守仁（明中期）：心是万物主宰，提倡"心即理""知行合一""致良知"，强调内心良知与实践。②黄宗羲：激烈反对君主专制制度，称"天下之大害者，君而已矣"，批评"君为臣纲"，主张做官应"为天下，非为君也；为万民，非为一姓也"，具有鲜明的民主色彩。③顾炎武：区分"亡国"（改朝换代）与"亡天下"（文化沉沦），提出"保天下者，匹夫之贱与有责焉耳矣"，即后人概括的"天下兴亡，匹夫有责"。④王夫之：朴素唯物主义思想家，认为社会是发展的、进化的，不能泥古不化、厚古薄今。⑤背景与意义：明末清初社会动荡促使思想界反思，这些主张批判君主专制、提倡务实与社会责任，是明清思想活跃的表现，对近代思想有启发的意义。<span class="tag-value">历史解释</span></div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-thinkers')">📝 查看要点</button>
+    </div>
+  </div>
+
+  <!-- 小说和戏曲 -->
+  <div class="col-box" data-cat="思想与文学">
+    <div class="col-header" onclick="toggleColBox(this)"><span>📖 小说和戏曲：四大名著表</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p>明清时期，随着商品经济的发展和市民文化的繁荣，小说、戏曲等大众化的文学艺术形式有了突出的发展，产生了一批脍炙人口的小说，其中以"四大名著"最为著名。</p>
+      <table class="data-table" style="width:100%;border-collapse:collapse;margin:8px 0;font-size:12pt;">
+        <tr style="background:#e8e2ff;"><th style="border:1px solid #b3a8ff;padding:4px;">时　间</th><th style="border:1px solid #b3a8ff;padding:4px;">书　名</th><th style="border:1px solid #b3a8ff;padding:4px;">作　者</th></tr>
+        <tr><td style="border:1px solid #b3a8ff;padding:4px;">元末明初</td><td style="border:1px solid #b3a8ff;padding:4px;">《三国志通俗演义》（又称《三国演义》）</td><td style="border:1px solid #b3a8ff;padding:4px;">罗贯中</td></tr>
+        <tr><td style="border:1px solid #b3a8ff;padding:4px;">元末明初</td><td style="border:1px solid #b3a8ff;padding:4px;">《水浒传》</td><td style="border:1px solid #b3a8ff;padding:4px;">施耐庵</td></tr>
+        <tr><td style="border:1px solid #b3a8ff;padding:4px;">明朝中期</td><td style="border:1px solid #b3a8ff;padding:4px;">《西游记》</td><td style="border:1px solid #b3a8ff;padding:4px;">吴承恩</td></tr>
+        <tr><td style="border:1px solid #b3a8ff;padding:4px;">清朝中期</td><td style="border:1px solid #b3a8ff;padding:4px;">《红楼梦》</td><td style="border:1px solid #b3a8ff;padding:4px;">曹雪芹</td></tr>
+      </table>
+      <div class="a" id="ans-p3-novels" style="font-size:12pt;"><strong>📝 要点：</strong>①四大名著对应：元末明初罗贯中《三国志通俗演义》（又称《三国演义》）、施耐庵《水浒传》；明朝中期吴承恩《西游记》；清朝中期曹雪芹《红楼梦》。②繁荣原因：商品经济发展与市民文化繁荣，城市市民阶层壮大，对通俗文学需求增加；印刷业发展也为小说传播提供条件。③特点：以章回体长篇小说的形式，反映广阔的社会生活与人民群众的思想感情。④认识：四大名著是我国古典文学的瑰宝，也是世界文学宝库的重要组成部分，体现了明清文学艺术的高度成就，增强文化自信。<span class="tag-value">时空观念</span></div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-novels')">📝 查看要点</button>
+    </div>
+  </div>
+
+  <!-- 人物扫描 -->
+  <div class="col-box" data-cat="思想与文学">
+    <div class="col-header" onclick="toggleColBox(this)"><span>👤 人物扫描：曹雪芹</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p>曹雪芹，名霑（zhān），出身于官宦世家，少年时曾享受过一段富贵繁华的生活。雍正时曹家被抄，彻底败落，曹雪芹移居北京西郊，生活窘迫，举家食粥，卖画为生。他回顾自己家族由盛而衰的过程，对社会有了深刻的体验和清醒的认识，在极为艰苦的条件下撰写《红楼梦》，"披阅十载，增删五次"。由于贫困交加，他不到50岁就去世了。</p>
+      <div class="a" id="ans-p3-cao" style="font-size:12pt;"><strong>📝 要点：</strong>①身世：曹雪芹名霑，出身官宦世家，少年时享受过富贵繁华；雍正时曹家被抄、彻底败落，移居北京西郊，生活窘迫、举家食粥、卖画为生。②创作：他回顾家族由盛而衰的过程，对社会有了深刻体验和清醒认识，在极为艰苦的条件下撰写《红楼梦》，"披阅十载，增删五次"，可见创作之艰辛与严肃。③结局：因贫困交加，不到50岁就去世。④认识：《红楼梦》以贾、史、王、薛四大家族的兴衰为背景，深刻反映封建社会末期的社会现实，作者的家世浮沉为其创作提供了丰富素材；其坚持不懈、以生命著书的精神值得敬重。<span class="tag-value">家国情怀</span></div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-cao')">📝 查看要点</button>
+    </div>
+  </div>
+
+  <!-- 昆曲与京剧相关史事 -->
+  <div class="col-box" data-cat="思想与文学">
+    <div class="col-header" onclick="toggleColBox(this)"><span>📖 昆曲与京剧（含相关史事）</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p>昆曲原是流行于苏州昆山一带的昆山腔。明朝万历年间，经过改良，昆曲有了很大的发展，表演艺术日趋成熟，成为一个全国性的剧种，代表作有汤显祖创作的《牡丹亭》。清朝前期，昆曲艺术发展到鼎盛。洪昇的《长生殿》、孔尚任的《桃花扇》这两部历史剧，内容感人，情节跌宕，词曲雅致，成为昆曲的传世之作。</p>
+      <p>1790年，乾隆皇帝80岁寿辰时，徽班组织徽剧戏班到京献艺。徽调不断吸收昆曲、秦腔、京调、汉调等地方戏的优点，加以创造和改进，在道光年间逐渐形成为一个新剧种"皮黄戏"，后来被称为"京戏"或"京剧"。</p>
+      <p>京剧的角色行当有明确的划分，早期分为生、旦、净、丑四行，后又分为生、旦、净、丑、武行、流行等七行；又将唱、念、做、打结合，全面和集中地体现了我国戏曲的精华。</p>
+      <div class="a" id="ans-p3-opera" style="font-size:12pt;"><strong>📝 要点：</strong>①昆曲：源于苏州昆山一带的昆山腔，明朝万历年间改良后表演艺术日趋成熟、成为全国性剧种，代表作汤显祖《牡丹亭》；清朝前期发展到鼎盛，洪昇《长生殿》、孔尚任《桃花扇》成为传世之作。②京剧形成：1790年乾隆皇帝80岁寿辰时徽班进京献艺，徽调不断吸收昆曲、秦腔、京调、汉调等地方戏优点，加以创造改进，道光年间逐渐形成新剧种"皮黄戏"，后称"京戏"或"京剧"。③角色行当早期分生、旦、净、丑四行，后又分七行；将唱、念、做、打结合，全面集中体现我国戏曲精华。④认识：昆曲与京剧是明清戏曲艺术的杰出代表，京剧至今仍是中华民族传统文化的重要符号。<span class="tag-value">家国情怀</span></div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-opera')">📝 查看要点</button>
+    </div>
+  </div>
+
+  <!-- 课后活动 -->
+  <div class="col-box" data-cat="课后活动">
+    <div class="col-header" onclick="toggleColBox(this)"><span>✏️ 课后活动</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p>1. 列举明清时期科技和文化的代表性作品。</p>
+      <p>2. 找一找家乡明清时期的历史遗迹，在班级内进行介绍。</p>
+      <div class="a" id="ans-p3-activity1" style="font-size:12pt;"><strong>📝 第1题参考：</strong>科技方面：李时珍《本草纲目》（药物学巨著）、徐光启《农政全书》（农业科学巨著）、宋应星《天工开物》（"中国17世纪的工艺百科全书"）、徐霞客《徐霞客游记》（地理学巨著）；徐光启与利玛窦合译《几何原本》。建筑方面：明长城、北京城（紫禁城/故宫）。思想方面：王守仁"知行合一"，黄宗羲、顾炎武、王夫之的反专制与务实思想。文学艺术方面：四大名著（《三国演义》《水浒传》《西游记》《红楼梦》）、昆曲《牡丹亭》《长生殿》《桃花扇》、京剧，以及《永乐大典》《康熙字典》《古今图书集成》《四库全书》等大型典籍。<span class="tag-value">时空观念</span></div>
+      <div class="a" id="ans-p3-activity2" style="font-size:12pt;"><strong>📝 第2题参考：</strong>此题为开放性实践题，可从本地明清时期的长城段落、古城墙、文庙、牌坊、寺庙、会馆、古民居、地方志记载的名人事迹等方面入手。方法建议：①通过地方志、博物馆、文物普查资料查找线索；②实地参观拍照、记录年代与历史背景；③ noted其建筑特点、历史价值与保护现状；④整理成图文并茂的介绍在班级交流。通过调查身边历史遗迹，可以直观感受明清历史的地域印记，增强保护文化遗产的意识与家乡认同感。<span class="tag-value">家国情怀</span></div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-activity1')">📝 查看第1题</button>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-activity2')">📝 查看第2题</button>
+    </div>
+  </div>
+
+  <!-- 知识拓展 -->
+  <div class="col-box" data-cat="知识拓展">
+    <div class="col-header" onclick="toggleColBox(this)"><span>📚 知识拓展：大型典籍的编纂</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p>明清时期，统治者非常重视搜求、整理典籍和编纂图书的活动，涉及内容广泛，门类齐全，在规模上超越前代。明成祖时编成《永乐大典》，全书约2.3万卷，1.1万余册。康熙时期编纂的《康熙字典》共收字47 000多个；《古今图书集成》成为类书之冠，全书1万卷。乾隆时期编纂的《四库全书》最为浩繁，按经、史、子、集分类，总计近8万卷，近8亿字。</p>
+      <div class="a" id="ans-p3-expand1" style="font-size:12pt;"><strong>📝 要点：</strong>①背景：明清时期统治者重视搜求、整理典籍和编纂图书，内容广泛、门类齐全，规模超越前代。②主要成果：明成祖时编成《永乐大典》，全书约2.3万卷、1.1万余册，是著名的类书；康熙时期编纂《康熙字典》收字47 000多个，《古今图书集成》成为类书之冠、全书1万卷；乾隆时期编纂《四库全书》最为浩繁，按经、史、子、集分类，总计近8万卷、近8亿字。③认识：大型典籍的编纂保存了大量古代文献，是中华传统文化集大成的重要成果，体现国家组织能力与文化底蕴；同时也应看到，清代编纂《四库全书》过程中也伴随着对部分书籍的查禁与删改，需辩证看待。<span class="tag-value">历史解释</span></div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-expand1')">📝 查看要点</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ page4 课堂训练 ============ -->
+<div class="page-slide" id="page4">
+  <div class="slide-header">
+    <div class="module-num">模块四</div>
+    <div class="module-title">课堂训练</div>
+  </div>
+  <div class="score-banner">
+    <div>
+      <div style="font-size:11pt;color:#888;">当前得分</div>
+      <div class="score-number" id="scoreVal">0</div>
+    </div>
+    <button class="score-reset" onclick="resetQuiz()">🔄 重新作答</button>
+  </div>
+
+  <!-- 选择题1 -->
+  <div class="exercise" id="q1">
+    <div class="q-text"><strong>1.</strong> 被誉为"中国17世纪的工艺百科全书"的著作是（　）</div>
+    <div class="options">
+      <label onclick="optClick(this,'A','q1')">A. 《本草纲目》</label>
+      <label onclick="optClick(this,'B','q1')">B. 《农政全书》</label>
+      <label onclick="optClick(this,'C','q1')">C. 《天工开物》</label>
+      <label onclick="optClick(this,'D','q1')">D. 《徐霞客游记》</label>
+    </div>
+    <div class="a" id="ans-p4-q1" style="font-size:14pt;"><strong>答案：C。</strong>明朝宋应星编著的《天工开物》把各生产部门分为18类，几乎涵盖当时我国农业和手工业的所有生产、加工部门，全面总结农业和手工业生产技术，被誉为"中国17世纪的工艺百科全书"。《本草纲目》是药物学巨著，《农政全书》是农业科学巨著，《徐霞客游记》是地理学巨著。<span class="tag-zhongkao">中考链接</span></div>
+    <button class="ans-btn" onclick="toggleAnswer('ans-p4-q1')">📝 查看解析</button>
+  </div>
+
+  <!-- 选择题2 -->
+  <div class="exercise" id="q2">
+    <div class="q-text"><strong>2.</strong> 明朝杰出医药学家李时珍历时27年编写的药物学巨著是（　）</div>
+    <div class="options">
+      <label onclick="optClick(this,'A','q2')">A. 《本草纲目》</label>
+      <label onclick="optClick(this,'B','q2')">B. 《农政全书》</label>
+      <label onclick="optClick(this,'C','q2')">C. 《天工开物》</label>
+      <label onclick="optClick(this,'D','q2')">D. 《齐民要术》</label>
+    </div>
+    <div class="a" id="ans-p4-q2" style="font-size:14pt;"><strong>答案：A。</strong>李时珍是明朝杰出的医药学家，经过27年持续不断的努力编写出《本草纲目》，全书约190万字，记载药物1800多种、收录药方11 000多个、附1100多幅药物形态图，总结了我国古代药物学成就，在世界医药史上占有重要地位。<span class="tag-value">时空观念</span></div>
+    <button class="ans-btn" onclick="toggleAnswer('ans-p4-q2')">📝 查看解析</button>
+  </div>
+
+  <!-- 选择题3 -->
+  <div class="exercise" id="q3">
+    <div class="q-text"><strong>3.</strong> 明长城的起止点是（　）</div>
+    <div class="options">
+      <label onclick="optClick(this,'A','q3')">A. 东起山海关，西至嘉峪关</label>
+      <label onclick="optClick(this,'B','q3')">B. 东起鸭绿江边，西至嘉峪关</label>
+      <label onclick="optClick(this,'C','q3')">C. 东起鸭绿江边，西至玉门关</label>
+      <label onclick="optClick(this,'D','q3')">D. 东起临洮，西至辽东</label>
+    </div>
+    <div class="a" id="ans-p4-q3" style="font-size:14pt;"><strong>答案：B。</strong>明朝建立以后为防御北方蒙古贵族南扰，先后多次修筑长城，形成东起鸭绿江边、西至嘉峪关、总长万余里的明长城。选项D"西起临洮、东到辽东"是秦长城的起止点，注意区分。<span class="tag-zhongkao">中考链接</span></div>
+    <button class="ans-btn" onclick="toggleAnswer('ans-p4-q3')">📝 查看解析</button>
+  </div>
+
+  <!-- 选择题4 -->
+  <div class="exercise" id="q4">
+    <div class="q-text"><strong>4.</strong> 提出"心即理""知行合一""致良知"，认为心是万物主宰的明朝中期思想家是（　）</div>
+    <div class="options">
+      <label onclick="optClick(this,'A','q4')">A. 黄宗羲</label>
+      <label onclick="optClick(this,'B','q4')">B. 顾炎武</label>
+      <label onclick="optClick(this,'C','q4')">C. 王夫之</label>
+      <label onclick="optClick(this,'D','q4')">D. 王守仁</label>
+    </div>
+    <div class="a" id="ans-p4-q4" style="font-size:14pt;"><strong>答案：D。</strong>明中期的思想家王守仁认为心是万物的主宰，提倡"心即理""知行合一"和"致良知"，影响很大。黄宗羲、顾炎武、王夫之是明末清初的思想家，分别以反对君主专制、"天下兴亡匹夫有责"和朴素唯物主义思想著称。<span class="tag-value">历史解释</span></div>
+    <button class="ans-btn" onclick="toggleAnswer('ans-p4-q4')">📝 查看解析</button>
+  </div>
+
+  <!-- 选择题5 -->
+  <div class="exercise" id="q5">
+    <div class="q-text"><strong>5.</strong> 清朝中期由曹雪芹创作、被誉为四大名著之一的小说是（　）</div>
+    <div class="options">
+      <label onclick="optClick(this,'A','q5')">A. 《三国演义》</label>
+      <label onclick="optClick(this,'B','q5')">B. 《水浒传》</label>
+      <label onclick="optClick(this,'C','q5')">C. 《西游记》</label>
+      <label onclick="optClick(this,'D','q5')">D. 《红楼梦》</label>
+    </div>
+    <div class="a" id="ans-p4-q5" style="font-size:14pt;"><strong>答案：D。</strong>清朝中期曹雪芹创作《红楼梦》，他在家族由盛而衰的亲身经历基础上"披阅十载，增删五次"写成此书。《三国演义》《水浒传》成书于元末明初，《西游记》成书于明朝中期。<span class="tag-zhongkao">中考链接</span></div>
+    <button class="ans-btn" onclick="toggleAnswer('ans-p4-q5')">📝 查看解析</button>
+  </div>
+
+  <!-- 材料题1 -->
+  <div class="exercise" id="mq1">
+    <div class="q-text"><strong>材料题1（科技名著）</strong> 阅读材料，回答问题：</div>
+    <div class="source-material">材料一：李时珍是明朝杰出的医药学家。他经过27年持续不断的努力，编写出《本草纲目》这部规模空前的药物学著作。全书约190万字，共记载药物1800多种，收录药方11 000多个，还附有1100多幅药物形态图。——据教材整理</div>
+    <div class="source-material">材料二：明朝宋应星编著的《天工开物》是一部科技名著。这部书把各生产部门分为18类，几乎涵盖了当时我国农业和手工业的所有生产、加工部门……被誉为"中国17世纪的工艺百科全书"。——据教材整理</div>
+    <div class="source-material">材料三：明朝科学家徐光启著有《农政全书》60卷，约70万字，分为农本、田制、农事、水利等类……是一部重要的农业科学巨著。——据教材整理</div>
+    <div class="q-text">（1）据材料一、二，分别概括《本草纲目》《天工开物》的特点。</div>
+    <div class="q-text">（2）据材料三，指出《农政全书》的内容分类与地位。</div>
+    <div class="q-text">（3）综合三则材料，归纳明清科技名著的共同特点。</div>
+    <div class="a" id="ans-p4-mat1" style="font-size:14pt;">
+      <p><strong>参考答案：</strong></p>
+      <p>（1）《本草纲目》：李时珍历经27年编成，规模空前，约190万字，记载药物1800多种、药方11 000多个、附1100多幅药物形态图，全面总结我国古代药物学成就，在世界医药史上占有重要地位。《天工开物》：宋应星编著，把各生产部门分为18类，几乎涵盖农业和手工业所有生产、加工部门，全面总结农业和手工业生产技术，被誉为"中国17世纪的工艺百科全书"。</p>
+      <p>（2）内容分类：《农政全书》60卷约70万字，分为农本、田制、农事、水利等类。地位：全面总结我国古代农业生产的先进经验、技术革新和作者关于农学的创新研究成果，是一部重要的农业科学巨著。</p>
+      <p>（3）共同特点：都是对前代科技成果的系统总结，具有集大成性；内容规模宏大、分类细致、图文并茂；注重实用、服务国计民生；反映了明清时期传统科技进入总结阶段，其中不少成就居当时世界先进水平，是中华科技文化的瑰宝。<span class="tag-value">唯物史观</span></p>
+    </div>
+    <button class="ans-btn" onclick="toggleAnswer('ans-p4-mat1');trackMatQ('mat1')">📝 查看答案</button>
+  </div>
+
+  <!-- 材料题2 -->
+  <div class="exercise" id="mq2">
+    <div class="q-text"><strong>材料题2（建筑与思想文学）</strong> 阅读材料，回答问题：</div>
+    <div class="source-material">材料一：明朝建立以后，为了防御北方蒙古贵族南扰，先后多次修筑长城，形成了东起鸭绿江边、西至嘉峪关，总长万余里的明长城。明长城以城墙为主体，由关隘、城台、烽火台等组成，沿线设立卫所，驻扎军队，开展屯田，并修建了相连的道路，形成一个完整的军事防御体系。——据教材整理</div>
+    <div class="source-material">材料二：在元大都基础上，明朝从1406年开始对北京城进行大规模的营建，1420年基本建成……北京城有宫城、皇城、内城和外城。宫城即紫禁城，今称故宫……整个北京城平面呈凸字形，由一条北起钟鼓楼、南到永定门的中轴线纵贯，从宫城到外城以这条中轴线对称展开。——据教材整理</div>
+    <div class="source-material">材料三：明中期的思想家王守仁认为心是万物的主宰，提倡"心即理""知行合一"和"致良知"，影响很大。明末清初社会动荡，思想界非常活跃，代表人物有黄宗羲、顾炎武和王夫之等。——据教材整理</div>
+    <div class="q-text">（1）据材料一，指出明长城的起止点与功能。</div>
+    <div class="q-text">（2）据材料二，概括北京城的布局特点。</div>
+    <div class="q-text">（3）据材料三并结合所学，概括明清思想领域的变化并分析其背景。</div>
+    <div class="a" id="ans-p4-mat2" style="font-size:14pt;">
+      <p><strong>参考答案：</strong></p>
+      <p>（1）起止点：东起鸭绿江边、西至嘉峪关，总长万余里。功能：防御北方蒙古贵族南扰，以城墙为主体，由关隘、城台、烽火台等组成，沿线设卫所、驻军队、开展屯田、修建相连道路，形成完整的军事防御体系；今天所见长城主要是明长城。</p>
+      <p>（2）布局特点：在元大都基础上营建，分宫城、皇城、内城、外城四重；宫城即紫禁城（今故宫），规模宏大；平面呈凸字形，由北起钟鼓楼、南到永定门的中轴线纵贯，从宫城到外城沿中轴线对称展开，布局均衡、完整和谐，突出皇权居中的传统都城规划思想。</p>
+      <p>（3）变化：明中期王守仁提出"心即理""知行合一""致良知"的心学主张，强调内心良知与实践；明末清初思想界活跃，黄宗羲激烈反对君主专制、顾炎武区分"亡国"与"亡天下"强调社会责任、王夫之提出朴素唯物主义并主张社会进化发展。背景：明朝中后期商品经济发展、市民阶层壮大，社会矛盾尖锐；明末清初社会动荡、政权更替促使思想家反思君主专制与制度弊端；前代思想积累与西学传入也提供了思想资源。这些变化反映了明清社会转型时期的思想活跃，对近代思想有启发意义。<span class="tag-value">历史解释</span></p>
+    </div>
+    <button class="ans-btn" onclick="toggleAnswer('ans-p4-mat2');trackMatQ('mat2')">📝 查看答案</button>
+  </div>
+</div>
+
+<!-- ============ page5 知识结构图 ============ -->
+<div class="page-slide" id="page5">
+  <div class="slide-header">
+    <div class="module-num">模块五</div>
+    <div class="module-title">知识结构图</div>
+  </div>
+  <div class="kg-wrap-simple">
+    <div class="kg-title">📊 知识结构 · 因果链</div>
+    <div class="kg-hint-banner">
+      <span class="hint-icon">💡</span>
+      <span>知识结构图已生成。点击下方</span>
+      <span class="hint-click">各节点</span>
+      <span>查看详细解析与考点说明</span>
+    </div>
+    <div class="kg-chain">
+      <div class="kg-node left c1 pulse" onclick="toggleKgDetail(this)">
+        <span class="kg-expand-badge"><span class="badge-arrow">▶</span> 点击展开</span>
+        <span class="kg-icon">🔬</span><strong>科技：集大成巨著</strong>
+        <p>本草纲目、农政全书、天工开物、徐霞客游记</p>
+        <div class="kg-detail"><p>李时珍《本草纲目》约190万字、记药1800多种，是世界医药史上的药物学巨著；徐光启《农政全书》60卷约70万字，是重要的农业科学巨著；宋应星《天工开物》分18类总结农业和手工业生产技术，被誉为"中国17世纪的工艺百科全书"；徐霞客《徐霞客游记》对喀斯特地貌的考察居当时世界先进水平，既是地理学巨著也是文学名著。共同特点：系统总结、规模宏大、注重实用、世界领先。徐光启还与利玛窦合译《几何原本》，推动中西科技交流。</p></div>
+      </div>
+      <div class="kg-arrow">⬇️</div>
+      <div class="kg-node right c2 pulse" onclick="toggleKgDetail(this)">
+        <span class="kg-expand-badge"><span class="badge-arrow">▶</span> 点击展开</span>
+        <span class="kg-icon">🏯</span><strong>建筑：长城与北京城</strong>
+        <p>明长城万余里、北京城凸字形中轴线</p>
+        <div class="kg-detail"><p>明长城东起鸭绿江边、西至嘉峪关、总长万余里，以城墙为主体，由关隘、城台、烽火台组成，沿线设卫所、驻军、屯田、修路，形成完整军事防御体系；今天所见长城主要是明长城。北京城在元大都基础上于1406—1420年营建，清军入关后持续改建，分宫城、皇城、内城、外城，宫城即紫禁城（今故宫）；平面呈凸字形，由北起钟鼓楼、南到永定门的中轴线纵贯，对称展开、布局均衡和谐，体现皇权居中的都城规划思想。</p></div>
+      </div>
+      <div class="kg-arrow">⬇️</div>
+      <div class="kg-node left c3 pulse" onclick="toggleKgDetail(this)">
+        <span class="kg-expand-badge"><span class="badge-arrow">▶</span> 点击展开</span>
+        <span class="kg-icon">💭</span><strong>思想：活跃与批判</strong>
+        <p>王守仁心学、黄宗羲顾炎武王夫之</p>
+        <div class="kg-detail"><p>明中期王守仁认为心是万物主宰，提倡"心即理""知行合一""致良知"。明末清初社会动荡，思想界活跃：黄宗羲激烈反对君主专制，称"天下之大害者，君而已矣"，主张做官"为天下，非为君也；为万民，非为一姓也"；顾炎武区分"亡国"与"亡天下"，提出"保天下者，匹夫之贱与有责焉耳矣"；王夫之是朴素唯物主义思想家，认为社会是发展的、进化的，不能泥古不化、厚古薄今。这些主张批判专制、提倡务实与责任，反映社会转型时期的思想活跃。</p></div>
+      </div>
+      <div class="kg-arrow">⬇️</div>
+      <div class="kg-node right c4 pulse" onclick="toggleKgDetail(this)">
+        <span class="kg-expand-badge"><span class="badge-arrow">▶</span> 点击展开</span>
+        <span class="kg-icon">🎭</span><strong>文艺：小说与戏曲</strong>
+        <p>四大名著、昆曲、京剧</p>
+        <div class="kg-detail"><p>商品经济发展和市民文化繁荣推动小说戏曲发展：元末明初罗贯中《三国演义》、施耐庵《水浒传》，明朝中期吴承恩《西游记》，清朝中期曹雪芹《红楼梦》合称四大名著。昆曲源于苏州昆山一带，明朝万历年间改良成熟、代表作汤显祖《牡丹亭》，清朝前期达到鼎盛，洪昇《长生殿》、孔尚任《桃花扇》为传世之作。1790年徽班进京，徽调吸收昆曲、秦腔、京调、汉调优点，道光年间形成"皮黄戏"，后称"京戏"或"京剧"，角色分生旦净丑、唱念做打结合，成为中华民族传统文化的重要符号。</p></div>
+      </div>
+    </div>
+    <div class="kg-rules-grid">
+      <div class="kg-rule r1">🔵 科技：总结巨著、世界领先</div>
+      <div class="kg-rule r2">🟠 建筑：长城防御、中轴对称</div>
+      <div class="kg-rule r3">🟢 思想：心学批判、务实进化</div>
+      <div class="kg-rule r4">🔴 文艺：四大名著、昆曲京剧</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ page6 结束页 ============ -->
+<div class="page-slide" id="page6">
+  <div class="hero-wrap" style="border-radius:36px; margin:0 -20px 28px;">
+    <div class="hero-unit">第三单元 · 明清时期（至鸦片战争前）：统一多民族封建国家的巩固与发展</div>
+    <h1 style="font-size:22pt;">第21课 · 明清时期的科技与文化</h1>
+    <div class="hero-sub" style="margin-top:14px;">✅ 本课学习完成</div>
+  </div>
+  <section class="recap-section">
+    <h2 class="recap-title">📋 核心要点回顾</h2>
+    <div class="recap-grid">
+      <div class="recap-card">
+        <div class="recap-card-num">一</div>
+        <h3>科技名著</h3>
+        <ul>
+          <li>李时珍<strong>《本草纲目》</strong></li>
+          <li>徐光启<strong>《农政全书》</strong></li>
+          <li>宋应星<strong>《天工开物》</strong></li>
+        </ul>
+      </div>
+      <div class="recap-card">
+        <div class="recap-card-num">二</div>
+        <h3>建筑成就</h3>
+        <ul>
+          <li>明长城：鸭绿江边—<strong>嘉峪关</strong></li>
+          <li>北京城<strong>中轴线</strong>对称</li>
+          <li>宫城即<strong>紫禁城</strong></li>
+        </ul>
+      </div>
+      <div class="recap-card">
+        <div class="recap-card-num">三</div>
+        <h3>思想文艺</h3>
+        <ul>
+          <li>王守仁<strong>知行合一</strong></li>
+          <li><strong>四大名著</strong>、昆曲</li>
+          <li>徽班进京形成<strong>京剧</strong></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <div class="bottom-nav">
+    <div><a href="七下-U3-第20课_明清时期社会经济的发展.html">← 上一课：第20课 明清时期社会经济的发展</a></div>
+    <div><a href="七下导航页.html">🏠 返回导航页</a></div>
+    <div><a href="七下-U3-第22课_我国传统节日的起源与传承.html">下一课：第22课 活动课 我国传统节日的起源与传承 →</a></div>
+  </div>
+  <footer>
+    <p>统编版初中历史 · 七年级下册 · 第三单元</p>
+    <p>基于教材内容整理 · 仅供教学参考使用</p>
+  </footer>
+</div>
+
+<!-- ============ 底部翻页导航 ============ -->
+<div class="pg-nav">
+  <button onclick="prevPage()" id="pgPrev">◀ 上一页</button>
+  <div class="pg-dots" id="pgDots">
+    <span class="pg-dot active" onclick="goPage(0)"></span>
+    <span class="pg-dot" onclick="goPage(1)"></span>
+    <span class="pg-dot" onclick="goPage(2)"></span>
+    <span class="pg-dot" onclick="goPage(3)"></span>
+    <span class="pg-dot" onclick="goPage(4)"></span>
+    <span class="pg-dot" onclick="goPage(5)"></span>
+    <span class="pg-dot" onclick="goPage(6)"></span>
+  </div>
+  <span class="pg-counter" id="pgCounter">1/7</span>
+  <button onclick="nextPage()" id="pgNext">下一页 ▶</button>
+</div>
+
+<script>
+/* ===== 6.1 分页导航 ===== */
+var totalPages = 7;
+var currentPage = 0;
+var pgDots = document.querySelectorAll('.pg-dot');
+var pgCounter = document.getElementById('pgCounter');
+var pgPrev = document.getElementById('pgPrev');
+var pgNext = document.getElementById('pgNext');
+
+function goPage(n) {
+  if (n < 0 || n >= totalPages) return;
+  document.getElementById('page' + currentPage).classList.remove('active');
+  pgDots[currentPage].classList.remove('active');
+  currentPage = n;
+  document.getElementById('page' + currentPage).classList.add('active');
+  pgDots[currentPage].classList.add('active');
+  pgCounter.textContent = (currentPage + 1) + '/' + totalPages;
+  pgPrev.disabled = (currentPage === 0);
+  pgNext.disabled = (currentPage === totalPages - 1);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function nextPage() { if (currentPage < totalPages - 1) goPage(currentPage + 1); }
+function prevPage() { if (currentPage > 0) goPage(currentPage - 1); }
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); nextPage(); }
+  else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); prevPage(); }
+  else if (e.key === 'Home') { e.preventDefault(); goPage(0); }
+  else if (e.key === 'End') { e.preventDefault(); goPage(totalPages - 1); }
+});
+pgPrev.disabled = true;
+
+/* ===== 6.2 闯关进度追踪 ===== */
+var stageDone = { sort:false, fill:false, match:false, map:false, flips:false };
+function updateStageProgress() {
+  var stages = ['sort','fill','match','map','flips'];
+  var done = 0;
+  stages.forEach(function(s) { if (stageDone[s]) done++; });
+  var pct = Math.round(done / 5 * 100);
+  var bar = document.getElementById('stageProgressBar');
+  var lbl = document.getElementById('stageProgressLabel');
+  if (bar) bar.style.width = pct + '%';
+  if (lbl) {
+    if (done >= 5) lbl.textContent = '🏆 全部闯关完成！';
+    else lbl.textContent = done + '/5 关完成';
+  }
+}
+
+/* ===== 6.3 学习目标标记 ===== */
+var targetsDone = 0;
+function toggleTarget(el) {
+  el.classList.toggle('done');
+  targetsDone = document.querySelectorAll('.target-item.done').length;
+  if (targetsDone >= 4) document.getElementById('targetsDone').classList.add('show');
+  else document.getElementById('targetsDone').classList.remove('show');
+}
+
+/* ===== 6.4 标签页与手风琴 ===== */
+function switchTabV2(tabId) {
+  document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
+  document.querySelectorAll('.tab-panel').forEach(function(p) { p.classList.remove('active'); });
+  document.getElementById(tabId).classList.add('active');
+  var btns = document.querySelectorAll('.tab-btn');
+  for (var i = 0; i < btns.length; i++) {
+    if (btns[i].getAttribute('onclick').indexOf(tabId) >= 0) { btns[i].classList.add('active'); break; }
+  }
+}
+function toggleAccGrp(id) { var grp = document.getElementById(id); if (grp) grp.classList.toggle('open'); }
+function markMastered(grpId, btn) { btn.classList.add('done'); btn.textContent = '✅ 已掌握'; }
+
+/* ===== 6.5 答案显隐 + 选择题计分 ===== */
+function toggleAnswer(id) {
+  var el = document.getElementById(id);
+  if (el) {
+    el.classList.toggle('show');
+    var btn = el.previousElementSibling;
+    while (btn && btn.tagName !== 'BUTTON') { btn = btn.previousElementSibling; }
+    if (btn && btn.classList.contains('ans-btn')) {
+      btn.textContent = el.classList.contains('show') ? '隐藏答案' : (btn.getAttribute('data-orig') || '显示答案');
+    }
+  }
+}
+var correctAnswers = { q1:'C', q2:'A', q3:'B', q4:'D', q5:'D' };
+var mcDone = {};
+var matDone = {};
+var score = 0;
+function updateScore() { document.getElementById('scoreVal').textContent = score; }
+function optClick(el, opt, qid) {
+  if (mcDone[qid]) return;
+  var correct = correctAnswers[qid];
+  var opts = el.parentElement.querySelectorAll('label');
+  opts.forEach(function(o) {
+    o.classList.add('disabled');
+    var oText = o.textContent.trim().charAt(0);
+    if (oText === correct) { o.classList.add('correct'); }
+    else if (o === el) { o.classList.add('wrong'); }
+  });
+  mcDone[qid] = true;
+  if (opt === correct) score++;
+  updateScore();
+}
+function trackMatQ(id) {
+  if (matDone[id]) return;
+  matDone[id] = true; score++; updateScore();
+}
+function resetQuiz() {
+  mcDone = {}; matDone = {}; score = 0; updateScore();
+  document.querySelectorAll('.exercise').forEach(function(ex) {
+    ex.querySelectorAll('label').forEach(function(l) { l.classList.remove('disabled','correct','wrong'); });
+    ex.querySelectorAll('.a').forEach(function(a) { a.classList.remove('show'); });
+  });
+}
+
+/* ===== 6.6 栏目筛选 ===== */
+function filterCol(cat, chip) {
+  document.querySelectorAll('.filter-chip').forEach(function(c) { c.classList.remove('active'); });
+  chip.classList.add('active');
+  document.querySelectorAll('.col-box').forEach(function(box) {
+    if (cat === 'all' || box.getAttribute('data-cat') === cat) { box.classList.remove('filtered-out'); }
+    else { box.classList.add('filtered-out'); }
+  });
+}
+function toggleColBox(header) { header.parentElement.classList.toggle('open'); }
+
+/* ===== 6.7 拖拽排序（IIFE） ===== */
+(function initDragSort() {
+  var items = document.querySelectorAll('#sortPool1 .sort-item');
+  var slots = document.querySelectorAll('#page1 .sort-slot');
+  items.forEach(function(item) {
+    item.addEventListener('dragstart', function(e) {
+      e.dataTransfer.setData('text/plain', item.getAttribute('data-sortkey'));
+      item.classList.add('dragging');
+    });
+    item.addEventListener('dragend', function() { item.classList.remove('dragging'); });
+  });
+  slots.forEach(function(slot) {
+    slot.addEventListener('dragover', function(e) { e.preventDefault(); slot.classList.add('drag-over'); });
+    slot.addEventListener('dragleave', function() { slot.classList.remove('drag-over'); });
+    slot.addEventListener('drop', function(e) {
+      e.preventDefault(); slot.classList.remove('drag-over');
+      var key = e.dataTransfer.getData('text/plain');
+      if (slot.querySelector('.sort-item')) {
+        var old = slot.querySelector('.sort-item');
+        old.classList.remove('placed');
+        document.getElementById('sortPool1').appendChild(old);
+      }
+      var item = document.getElementById('item_' + key);
+      if (item) { slot.appendChild(item); item.classList.add('placed'); slot.classList.add('filled'); }
+    });
+    slot.addEventListener('click', function() {
+      var item = this.querySelector('.sort-item');
+      if (item && !item.classList.contains('dragging')) {
+        item.classList.remove('placed');
+        this.classList.remove('filled');
+        document.getElementById('sortPool1').appendChild(item);
+      }
+    });
+  });
+  var pool = document.getElementById('sortPool1');
+  pool.addEventListener('dragover', function(e) { e.preventDefault(); });
+  pool.addEventListener('drop', function(e) {
+    e.preventDefault();
+    var key = e.dataTransfer.getData('text/plain');
+    var item = document.getElementById('item_' + key);
+    if (item && item.classList.contains('placed')) {
+      item.classList.remove('placed');
+      var parentSlot = item.parentElement;
+      if (parentSlot.classList.contains('sort-slot')) { parentSlot.classList.remove('filled'); }
+      pool.appendChild(item);
+    }
+  });
+})();
+function checkSort() {
+  var correctOrder = ['sanyan','k1406','k1420','wangshouren','kunqu','k1790'];
+  var slots = document.querySelectorAll('#page1 .sort-slot');
+  var result = document.getElementById('sortResult');
+  var allFilled = true;
+  var allCorrect = true;
+  slots.forEach(function(slot, i) {
+    var item = slot.querySelector('.sort-item');
+    if (!item) { allFilled = false; allCorrect = false; return; }
+    if (item.getAttribute('data-sortkey') === correctOrder[i]) {
+      slot.classList.add('correct'); slot.classList.remove('wrong');
+    } else {
+      slot.classList.add('wrong'); slot.classList.remove('correct');
+      allCorrect = false;
+    }
+  });
+  if (!allFilled) {
+    result.textContent = '❌ 请先将所有卡片拖入槽位';
+    result.className = 'sort-result show fail';
+    return;
+  }
+  if (allCorrect) {
+    result.textContent = '✅ 完全正确！';
+    result.className = 'sort-result show pass';
+    stageDone.sort = true;
+    updateStageProgress();
+    document.getElementById('stageSortDone').classList.add('show');
+  } else {
+    result.textContent = '❌ 顺序不对，请重试';
+    result.className = 'sort-result show fail';
+  }
+}
+
+/* ===== 6.8 填空填词 ===== */
+function checkFillBlanks() {
+  var inputs = document.querySelectorAll('#fillBlanks .fill-input');
+  var allCorrect = true;
+  inputs.forEach(function(inp) {
+    var answer = inp.getAttribute('data-answer');
+    var val = inp.value.trim();
+    if (val === answer) { inp.classList.add('correct'); inp.classList.remove('wrong'); }
+    else { inp.classList.add('wrong'); inp.classList.remove('correct'); allCorrect = false; }
+  });
+  var result = document.getElementById('fillResult');
+  if (allCorrect) {
+    result.textContent = '✅ 完全正确！';
+    result.className = 'sort-result show pass';
+    stageDone.fill = true;
+    updateStageProgress();
+    document.getElementById('stageFillDone').classList.add('show');
+  } else {
+    result.textContent = '❌ 有错误，请检查';
+    result.className = 'sort-result show fail';
+  }
+}
+
+/* ===== 6.9 连线匹配（左 selectMatch，右 pairMatch） ===== */
+var selectedLeft = null;
+var matchedPairs = [];
+function selectMatch(el) {
+  if (el.classList.contains('matched')) return;
+  document.querySelectorAll('.match-left.selected').forEach(function(e) { e.classList.remove('selected'); });
+  el.classList.add('selected');
+  selectedLeft = el;
+}
+function pairMatch(el) {
+  if (!selectedLeft) return;
+  if (el.classList.contains('matched')) return;
+  var leftCat = selectedLeft.getAttribute('data-match');
+  var rightCat = el.getAttribute('data-match');
+  if (leftCat === rightCat) {
+    selectedLeft.classList.add('matched');
+    selectedLeft.classList.remove('selected');
+    el.classList.add('matched');
+    matchedPairs.push(leftCat);
+    selectedLeft = null;
+    if (matchedPairs.length >= 5) {
+      document.getElementById('matchResult').textContent = '✅ 全部配对正确！';
+      document.getElementById('matchResult').className = 'sort-result show pass';
+      stageDone.match = true;
+      updateStageProgress();
+      document.getElementById('stageMatchDone').classList.add('show');
+    }
+  } else {
+    document.getElementById('matchResult').textContent = '❌ 配对不正确，请重试';
+    document.getElementById('matchResult').className = 'sort-result show fail';
+  }
+}
+
+/* ===== 6.10 地图标注（IIFE） ===== */
+(function initMapMarkers() {
+  var markers = document.querySelectorAll('#mapContainer .map-marker');
+  var found = {};
+  markers.forEach(function(m) {
+    m.addEventListener('click', function() {
+      var pt = m.getAttribute('data-point');
+      if (found[pt]) return;
+      m.setAttribute('fill', 'rgba(39,174,96,0.8)');
+      m.setAttribute('stroke', '#27ae60');
+      found[pt] = true;
+      var checkItems = document.querySelectorAll('#mapChecklist .map-check-item');
+      checkItems.forEach(function(ci) {
+        if (ci.getAttribute('data-point') === pt) ci.classList.add('done');
+      });
+      var allFound = document.querySelectorAll('#mapChecklist .map-check-item.done').length;
+      var total = document.querySelectorAll('#mapChecklist .map-check-item').length;
+      if (allFound >= total) {
+        stageDone.map = true;
+        updateStageProgress();
+        document.getElementById('stageMapDone').classList.add('show');
+      }
+    });
+    m.style.cursor = 'pointer';
+  });
+})();
+
+/* ===== 6.11 翻转卡 ===== */
+function flipCard(el) {
+  el.classList.toggle('flipped');
+  var total = document.querySelectorAll('.flash-card').length;
+  var flipped = document.querySelectorAll('.flash-card.flipped').length;
+  if (total > 0 && flipped >= total) {
+    stageDone.flips = true;
+    updateStageProgress();
+    var doneEl = document.getElementById('stageFlipsDone');
+    if (doneEl) doneEl.classList.add('show');
+  }
+}
+
+/* ===== 6.12 知识结构图展开 ===== */
+function toggleKgDetail(node) {
+  node.classList.toggle('expanded');
+  var badge = node.querySelector('.kg-expand-badge');
+  if (badge) {
+    var arrow = badge.querySelector('.badge-arrow');
+    if (node.classList.contains('expanded')) {
+      if (arrow) arrow.textContent = '▼';
+      badge.childNodes[badge.childNodes.length-1].textContent = ' 收起详情';
+    } else {
+      if (arrow) arrow.textContent = '▶';
+      badge.childNodes[badge.childNodes.length-1].textContent = ' 点击展开';
+    }
+  }
+}
+
+/* ===== 6.13 deep-card 折叠 IIFE（v2.1.1 修复版） ===== */
+(function(){
+  var cards = document.querySelectorAll('.deep-card');
+  cards.forEach(function(card){
+    var hd = card.querySelector('.deep-card-hd');
+    var bd = card.querySelector('.deep-card-bd');
+    if (hd && bd) {
+      hd.removeAttribute('onclick');
+      hd.addEventListener('click', function(e) {
+        e.stopPropagation();
+        bd.classList.toggle('show');
+        hd.classList.toggle('active');
+      });
+    }
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>七下 第17课 明朝的灭亡和清朝的建立</title>
+<style>
+/* ========== CSS 变量（11个，v2.1.1 强制） ========== */
+:root {
+  --primary: #7c6cf0;
+  --primary-dark: #3d2b8c;
+  --primary-light: #b3a8ff;
+  --bg: #f5f3ff;
+  --bg-card: #faf8ff;
+  --border: #dcd4f5;
+  --green: #27ae60;
+  --red: #e74c3c;
+  --orange: #f39c12;
+  --blue: #3498db;
+  --purple: #8e44ad;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: "SimHei","Microsoft YaHei","PingFang SC",sans-serif;
+  font-size: 14pt;
+  background: var(--bg);
+  color: #333;
+  line-height: 1.75;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 20px 80px;
+  overflow-x: hidden;
+}
+
+/* ========== 分页幻灯片系统 ========== */
+.page-slide { display: none; min-height: calc(100vh - 80px); padding-top: 10px; animation: slideIn 0.35s ease; }
+.page-slide.active { display: block; }
+@keyframes slideIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+.slide-header { text-align: center; padding: 14px 0 10px; margin-bottom: 16px; border-bottom: 2px solid var(--border); }
+.slide-header .module-num { font-size: 12pt; color: var(--primary); font-weight: 700; letter-spacing: 2px; }
+.slide-header .module-title { font-size: 18pt; color: var(--primary-dark); font-weight: 700; margin-top: 4px; }
+
+/* ========== 底部翻页导航 ========== */
+.pg-nav {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 9999;
+  background: #fff; box-shadow: 0 -2px 16px rgba(124,108,240,0.12);
+  display: flex; align-items: center; justify-content: center; gap: 14px;
+  padding: 8px 16px; height: 52px;
+}
+.pg-nav button {
+  background: var(--primary); color: #fff; border: none; border-radius: 18px;
+  padding: 6px 16px; font-size: 13pt; cursor: pointer; transition: all 0.2s; white-space: nowrap;
+}
+.pg-nav button:hover { background: #5a4ac7; transform: scale(1.05); }
+.pg-nav button:disabled { background: #ccc; cursor: not-allowed; transform: none; }
+.pg-nav .pg-dots { display: flex; gap: 8px; align-items: center; }
+.pg-nav .pg-dot { width: 12px; height: 12px; border-radius: 50%; background: #dcd4f5; cursor: pointer; transition: all 0.25s; }
+.pg-nav .pg-dot.active { background: var(--primary); transform: scale(1.3); }
+.pg-nav .pg-dot:hover:not(.active) { background: var(--primary-light); }
+.pg-nav .pg-counter { font-size: 13pt; font-weight: 700; color: var(--primary-dark); min-width: 40px; text-align: center; }
+
+/* ========== 封面页 ========== */
+.hero-wrap { background: linear-gradient(135deg,#3d2b8c,#5a4ac7,#7c6cf0); padding: 36px 20px 30px; text-align: center; color: #fff; border-radius: 0 0 36px 36px; box-shadow: 0 6px 30px rgba(61,43,140,0.20); margin: 0 -20px 28px; }
+.hero-wrap .hero-unit { font-size: 13pt; opacity: 0.82; letter-spacing: 2px; font-weight: 300; margin-bottom: 10px; }
+.hero-wrap h1 { font-size: 26pt; margin: 10px 0 8px; font-weight: 700; letter-spacing: 3px; color: #fff; }
+.hero-wrap .hero-sub { font-size: 14pt; opacity: 0.85; letter-spacing: 2px; font-weight: 300; }
+.learn-target { background: linear-gradient(135deg, #f0edff, #e0daff); border-radius: 12px; padding: 20px 24px; margin-bottom: 24px; border: 1px solid var(--border); }
+.learn-target h3 { color: var(--primary-dark); font-size: 16pt; margin-bottom: 12px; }
+.learn-target .target-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; }
+.learn-target .target-item { font-size: 13.5pt; padding: 6px 8px; border-bottom: 1px dashed var(--border); cursor: pointer; transition: all 0.2s; border-radius: 6px; }
+.learn-target .target-item:hover { background: rgba(124,108,240,0.08); }
+.learn-target .target-item.done { opacity: 0.45; text-decoration: line-through; color: #999; background: rgba(39,174,96,0.06); }
+.start-btn { display: block; margin: 20px auto 10px; background: linear-gradient(135deg, #7c6cf0, #5a4ac7); color: #fff; border: none; border-radius: 24px; padding: 12px 36px; font-size: 16pt; font-weight: 700; cursor: pointer; transition: all 0.25s; box-shadow: 0 4px 14px rgba(124,108,240,0.30); }
+.start-btn:hover { transform: scale(1.05); box-shadow: 0 6px 20px rgba(124,108,240,0.40); }
+
+/* ========== 标签页 ========== */
+.tab-bar { display: flex; gap: 0; margin-bottom: 0; border-radius: 12px 12px 0 0; overflow: hidden; }
+.tab-btn { flex: 1; padding: 14px 8px; font-size: 14pt; font-weight: 700; border: none; cursor: pointer; text-align: center; transition: all 0.25s; background: #e8e0ff; color: #5a4ac7; letter-spacing: 1px; }
+.tab-btn.active { background: linear-gradient(135deg, #7c6cf0, #5a4ac7); color: #fff; }
+.tab-btn:hover:not(.active) { background: #d5cef0; }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* ========== 闯关进度条 ========== */
+.stage-progress-wrap { background: #e8e0ff; border-radius: 10px; padding: 10px 14px; margin-bottom: 16px; }
+.stage-progress-bar-bg { background: #fff; border-radius: 6px; height: 8px; overflow: hidden; margin: 6px 0; }
+.stage-progress-bar-fill { background: linear-gradient(90deg,#7c6cf0,#5a4ac7); height: 100%; border-radius: 6px; transition: width 0.5s ease; width: 0%; }
+.stage-progress-text { display: flex; justify-content: space-between; font-size: 11pt; color: #888; }
+.stage-progress-text strong { color: var(--primary-dark); }
+.challenge-title { text-align: center; font-size: 14pt; font-weight: 700; color: var(--primary-dark); margin: 10px 0; padding: 8px; background: #f0edff; border-radius: 10px; }
+
+/* ========== 知识卡片组件 ========== */
+.timeline-bar { background: #f0edff; border-radius: 8px; padding: 8px 16px; font-size: 12pt; color: #5a4ac7; text-align: center; margin-bottom: 12px; letter-spacing: 1px; }
+.kp-card { background: var(--bg-card); border-left: 4px solid var(--primary); border-radius: 0 10px 10px 0; padding: 18px 22px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(124,108,240,0.08); }
+.kp-card h3 { color: var(--primary-dark); font-size: 16pt; margin-bottom: 10px; }
+.kp-card ul { padding-left: 22px; } .kp-card li { margin: 6px 0; font-size: 14pt; }
+.link-bar { border: 2px dashed #d5cef0; border-radius: 10px; padding: 12px 16px; margin-top: 14px; background: #faf8ff; font-size: 13pt; color: #5a4ac7; }
+.kwd { background: #ffeb3b; padding: 1px 4px; border-radius: 3px; }
+.tag-zhongkao { background: #f39c12; color: #fff; border-radius: 12px; padding: 2px 10px; font-size: 11pt; display: inline-block; margin-right: 4px; }
+.tag-value { background: #e74c3c; color: #fff; border-radius: 12px; padding: 2px 10px; font-size: 11pt; display: inline-block; margin-right: 4px; }
+.tag-soc { background: #3498db; color: #fff; border-radius: 12px; padding: 2px 10px; font-size: 11pt; display: inline-block; margin-right: 4px; }
+
+/* ========== 手风琴 + deep-card ========== */
+.acc-group { margin-bottom: 16px; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+.acc-group-hd { display: flex; justify-content: space-between; align-items: center; padding: 16px 22px; cursor: pointer; user-select: none; transition: all 0.25s; }
+.acc-group-hd.pt1 { background: linear-gradient(135deg, #3498db, #5dade2); }
+.acc-group-hd.pt2 { background: linear-gradient(135deg, #e67e22, #f0ad4e); }
+.acc-group-hd.pt3 { background: linear-gradient(135deg, #8e44ad, #a569bd); }
+.acc-group-hd h3 { color: #fff; font-size: 15pt; margin: 0; }
+.acc-group-hd .acc-arrow { color: #fff; font-size: 18pt; transition: transform 0.3s; }
+.acc-group.open .acc-arrow { transform: rotate(180deg); }
+.acc-group-bd { display: none; background: #fff; border: 1px solid #eee; border-top: none; }
+.acc-group.open .acc-group-bd { display: block; }
+.acc-mastered { display: flex; justify-content: flex-end; padding: 10px 22px; background: #faf8ff; border-top: 1px solid #eee; }
+.acc-mastered button { background: var(--green); color: #fff; border: none; border-radius: 16px; padding: 6px 16px; font-size: 12pt; cursor: pointer; transition: all 0.2s; }
+.acc-mastered button:hover { transform: scale(1.05); }
+.acc-mastered button.done { background: #ccc; pointer-events: none; }
+.deep-card { margin: 10px 18px 10px; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
+.deep-card-hd { background: linear-gradient(135deg, #e67e22, #f0ad4e); color: #fff; padding: 10px 16px; font-size: 13.5pt; font-weight: 700; cursor: pointer; user-select: none; }
+.deep-card-bd { display: none; background: #fff; padding: 14px 18px; border: 1px solid #eee; border-top: none; font-size: 13pt; }
+.deep-card-bd.show { display: block; }
+.diff-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13pt; }
+.diff-table th { background: linear-gradient(135deg, #7c6cf0, #5a4ac7); color: #fff; padding: 10px 12px; text-align: center; }
+.diff-table td { padding: 8px 12px; border: 1px solid var(--border); text-align: center; }
+.diff-table tr:nth-child(even) { background: #faf8ff; }
+
+/* ========== Page3 栏目筛选系统 ========== */
+.filter-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+.filter-chip { padding: 6px 14px; border: 2px solid var(--border); border-radius: 20px; background: #fff; font-size: 12pt; cursor: pointer; transition: all 0.2s; font-weight: 600; color: #5a4ac7; }
+.filter-chip:hover { border-color: var(--primary); background: #f0edff; }
+.filter-chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.col-box { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 18px; box-shadow: 0 2px 8px rgba(124,108,240,0.06); transition: all 0.3s; }
+.col-box.filtered-out { display: none; }
+.col-header { background: linear-gradient(135deg, #7c6cf0, #5a4ac7); color: #fff; padding: 10px 20px; font-size: 15pt; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+.col-header .col-toggle { font-size: 16pt; transition: transform 0.3s; }
+.col-box.open .col-toggle { transform: rotate(180deg); }
+.col-body { display: none; padding: 16px 20px; background: #fff; font-size: 13.5pt; }
+.col-box.open .col-body { display: block; }
+
+/* ========== Page4 课堂训练 ========== */
+.score-banner { background: linear-gradient(135deg, #f0edff, #e0daff); border-radius: 12px; padding: 14px 20px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; border: 1px solid var(--border); }
+.score-number { font-size: 22pt; font-weight: 700; color: var(--primary-dark); }
+.score-reset { background: transparent; border: 2px solid var(--primary); color: var(--primary); border-radius: 16px; padding: 4px 14px; font-size: 12pt; cursor: pointer; transition: all 0.2s; }
+.score-reset:hover { background: var(--primary); color: #fff; }
+.exercise { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px; margin-bottom: 18px; }
+.q-text { font-size: 14pt; margin: 10px 0 6px; }
+.options label { display: block; padding: 8px 14px; margin: 4px 0; border: 1px solid var(--border); border-radius: 8px; cursor: pointer; font-size: 14pt; transition: all 0.2s; background: #faf8ff; }
+.options label:hover { background: #f0edff; border-color: var(--primary); }
+.options label.disabled { pointer-events: none; }
+.options label.correct { background: #d4efdf; border-color: var(--green); color: var(--green); font-weight: 700; }
+.options label.wrong { background: #fadbd8; border-color: var(--red); color: var(--red); }
+.source-material { border-left: 4px solid var(--primary); padding: 8px 14px; margin: 8px 0; background: #faf8ff; font-size: 13pt; }
+.source-ref { text-align: right; color: #888; font-size: 10pt; margin-bottom: 8px; }
+
+/* ========== 答案区（通用） ========== */
+.a { display: none; background: #f0edff; border: 1px solid #d5cef0; border-radius: 8px; padding: 12px 16px; margin: 10px 0; font-size: 14pt; }
+.a.show { display: block; }
+.ans-btn { background: var(--primary); color: #fff; border: none; border-radius: 20px; padding: 6px 18px; font-size: 12pt; cursor: pointer; margin: 6px 0; transition: all 0.2s; }
+.ans-btn:hover { transform: scale(1.05); background: #5a4ac7; }
+
+/* ========== Page5 知识结构图 ========== */
+.kg-wrap-simple { background: #fff; border-radius: 14px; padding: 24px; max-width: 700px; margin: 0 auto; box-shadow: 0 2px 12px rgba(124,108,240,0.08); }
+.kg-title { text-align: center; font-size: 17pt; font-weight: 700; color: var(--primary-dark); margin-bottom: 20px; }
+.kg-chain { display: flex; flex-direction: column; align-items: center; }
+.kg-node { width: 90%; border-radius: 12px; padding: 16px 20px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.06); cursor: pointer; transition: all 0.3s; position: relative; }
+.kg-node:hover { transform: scale(1.03); box-shadow: 0 4px 20px rgba(124,108,240,0.25); }
+.kg-node:active { transform: scale(0.98); }
+.kg-node.left { align-self: flex-start; } .kg-node.right { align-self: flex-end; }
+.kg-node.c1 { background: #e8e0ff; border: 2px solid #7c6cf0; }
+.kg-node.c2 { background: #fff3e0; border: 2px solid #f0ad4e; }
+.kg-node.c3 { background: #e0f2e9; border: 2px solid #27ae60; }
+.kg-node.c4 { background: #fdecea; border: 2px solid #e74c3c; }
+.kg-node strong { display: block; font-size: 14pt; margin: 6px 0; }
+.kg-node p { font-size: 12pt; color: #555; margin: 4px 0; }
+.kg-icon { font-size: 22pt; }
+.kg-arrow { font-size: 20pt; color: var(--primary); margin: 4px 0; }
+@keyframes kgPulse { 0%, 100% { box-shadow: 0 2px 8px rgba(0,0,0,0.06); } 50% { box-shadow: 0 2px 20px rgba(124,108,240,0.18); } }
+.kg-node.pulse { animation: kgPulse 3s ease-in-out infinite; }
+.kg-expand-badge { position: absolute; top: -10px; right: -8px; background: var(--primary); color: #fff; font-size: 11pt; font-weight: 600; padding: 3px 10px 3px 8px; border-radius: 12px; box-shadow: 0 2px 8px rgba(124,108,240,0.35); white-space: nowrap; transition: all 0.3s; z-index: 2; }
+.kg-expand-badge .badge-arrow { display: inline-block; margin-right: 3px; transition: transform 0.3s; }
+.kg-node.expanded .kg-expand-badge { background: #27ae60; box-shadow: 0 2px 8px rgba(39,174,96,0.35); }
+.kg-node.expanded .kg-expand-badge .badge-arrow { transform: rotate(180deg); }
+.kg-detail { max-height: 0; overflow: hidden; font-size: 12pt; color: #666; margin-top: 0; padding-top: 0; border-top: none; transition: all 0.4s ease; }
+.kg-node.expanded .kg-detail { max-height: 300px; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #ddd; }
+.kg-node.expanded { animation: none; }
+.kg-hint-banner { background: linear-gradient(135deg, #e8e0ff, #f3e8ff); border: 1.5px dashed var(--primary); border-radius: 10px; padding: 10px 18px; margin-bottom: 18px; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 13pt; font-weight: 600; color: var(--primary-dark); }
+.kg-hint-banner .hint-click { display: inline-block; background: var(--primary); color: #fff; padding: 2px 10px; border-radius: 10px; font-size: 12pt; margin: 0 4px; }
+.kg-rules-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+.kg-rule { padding: 10px 14px; border-radius: 10px; font-size: 12.5pt; text-align: center; font-weight: 600; }
+.kg-rule.r1 { background: #e8e0ff; color: #5a4ac7; }
+.kg-rule.r2 { background: #fff3e0; color: #e67e22; }
+.kg-rule.r3 { background: #e0f2e9; color: #27ae60; }
+.kg-rule.r4 { background: #fdecea; color: #e74c3c; }
+
+/* ========== 五关交互组件 ========== */
+/* ① 拖拽排序 */
+.sort-pool { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; justify-content: center; }
+.sort-item { padding: 8px 16px; background: #fff; border: 2px solid var(--primary); border-radius: 10px; cursor: grab; font-weight: 700; font-size: 13pt; color: #5a4ac7; user-select: none; transition: all 0.2s; }
+.sort-item:active { cursor: grabbing; }
+.sort-item.dragging { opacity: 0.35; }
+.sort-item.placed { background: #e0daff; cursor: default; pointer-events: none; opacity: 0.6; }
+.sort-slots { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; justify-content: center; }
+.sort-slot { min-width: 90px; min-height: 46px; border: 2px dashed #dcd4f5; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 12pt; transition: all 0.2s; background: #faf8ff; position: relative; }
+.sort-slot.filled { border-style: solid; background: #f0edff; }
+.sort-slot.correct { border-color: var(--green); background: #d4efdf; }
+.sort-slot.wrong { border-color: var(--red); background: #fadbd8; }
+.sort-slot .slot-label { position: absolute; top: -20px; font-size: 10pt; color: #999; white-space: nowrap; }
+.sort-check-btn { display: block; margin: 10px auto; }
+.sort-result { display: none; text-align: center; padding: 8px; border-radius: 8px; margin-top: 8px; font-weight: 700; font-size: 13pt; }
+.sort-result.show { display: block; }
+.sort-result.pass { background: #d4efdf; color: var(--green); border: 1px solid var(--green); }
+.sort-result.fail { background: #fadbd8; color: var(--red); border: 1px solid var(--red); }
+/* ② 填空填词 */
+.fill-blank-wrap { margin: 14px 0; }
+.fill-blank-row { display: flex; align-items: center; margin: 8px 0; font-size: 13pt; flex-wrap: wrap; gap: 6px; }
+.fill-input { width: 110px; padding: 8px 12px; border: 2px solid #dcd4f5; border-radius: 8px; font-size: 13pt; text-align: center; transition: all 0.2s; background: #faf8ff; }
+.fill-input:focus { border-color: var(--primary); outline: none; box-shadow: 0 0 0 3px rgba(124,108,240,0.15); }
+.fill-input.correct { border-color: var(--green); background: #d4efdf; color: var(--green); font-weight: 700; }
+.fill-input.wrong { border-color: var(--red); background: #fadbd8; color: var(--red); }
+/* ③ 连线匹配 */
+.match-area { background: #faf8ff; border-radius: 12px; padding: 16px; margin: 12px 0; border: 1px solid var(--border); }
+.match-cols { display: flex; gap: 30px; justify-content: center; flex-wrap: wrap; }
+.match-col { display: flex; flex-direction: column; gap: 8px; min-width: 110px; }
+.match-col-label { text-align: center; font-weight: 700; font-size: 12pt; color: var(--primary-dark); margin-bottom: 4px; }
+.match-item { padding: 10px 14px; border-radius: 10px; font-size: 12pt; cursor: pointer; transition: all 0.2s; border: 2px solid #dcd4f5; background: #fff; text-align: center; }
+.match-item.selected { border-color: var(--primary); background: #f0edff; box-shadow: 0 0 0 3px rgba(124,108,240,0.2); }
+.match-item.matched { border-color: var(--green); background: #d4efdf; color: var(--green); cursor: default; opacity: 0.75; }
+/* ④ SVG 地图标注 */
+.map-zone { position: relative; width: 100%; max-width: 520px; margin: 14px auto; background: #faf8ff; border: 2px solid var(--border); border-radius: 14px; padding: 16px; text-align: center; }
+.map-instruction { font-size: 11pt; color: #888; margin-bottom: 8px; }
+.map-marker { cursor: pointer; transition: all 0.2s; }
+.map-marker:hover { filter: brightness(0.9); }
+.map-checklist { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 10px; }
+.map-check-item { font-size: 11pt; padding: 4px 10px; border-radius: 8px; background: #fff; border: 1px solid var(--border); transition: all 0.2s; }
+.map-check-item.done { background: #d4efdf; border-color: var(--green); color: var(--green); }
+/* ⑤ 翻转卡 */
+.flash-section { margin: 18px 0; }
+.flash-section-title { text-align: center; font-size: 13pt; color: var(--primary-dark); margin-bottom: 10px; font-weight: 700; }
+.flash-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; }
+.flash-card { perspective: 700px; height: 140px; cursor: pointer; }
+.flash-inner { position: relative; width: 100%; height: 100%; transition: transform 0.5s; transform-style: preserve-3d; }
+.flash-card.flipped .flash-inner { transform: rotateY(180deg); }
+.flash-front, .flash-back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 12px; display: flex; align-items: center; justify-content: center; padding: 10px; font-size: 11pt; text-align: center; }
+.flash-front { background: linear-gradient(135deg,#7c6cf0,#5a4ac7); color: #fff; font-weight: 700; }
+.flash-back { background: #fff; color: #333; transform: rotateY(180deg); border: 2px solid var(--primary); font-size: 10.5pt; line-height: 1.5; }
+/* 关卡通过动画 */
+.stage-done { display: none; background: linear-gradient(135deg,#d4efdf,#a9dfbf); border: 2px solid var(--green); border-radius: 14px; padding: 14px 18px; margin: 12px 0; text-align: center; font-size: 14pt; font-weight: 700; color: var(--green); animation: fadeInUp 0.4s ease; }
+.stage-done.show { display: block; }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ========== 结束页 ========== */
+.recap-section { margin-bottom: 24px; }
+.recap-title { text-align: center; font-size: 17pt; font-weight: 700; color: var(--primary-dark); margin-bottom: 16px; }
+.recap-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.recap-card { background: #fff; border-radius: 14px; padding: 20px 16px 14px; border: 1px solid var(--border); box-shadow: 0 3px 12px rgba(124,108,240,0.08); position: relative; text-align: left; }
+.recap-card-num { position: absolute; top: -12px; left: 16px; width: 28px; height: 28px; border-radius: 50%; background: var(--primary); color: #fff; font-size: 14pt; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.recap-card h3 { font-size: 14pt; font-weight: 700; color: var(--primary-dark); margin: 4px 0 10px; padding-bottom: 8px; border-bottom: 2px solid var(--primary-light); }
+.recap-card ul { list-style: none; padding: 0; }
+.recap-card ul li { font-size: 12.5pt; line-height: 1.7; padding: 4px 0 4px 18px; position: relative; color: #444; }
+.recap-card ul li::before { content: '▸'; position: absolute; left: 0; top: 4px; color: var(--primary); font-size: 10pt; }
+.recap-card ul li strong { color: var(--primary-dark); }
+.bottom-nav { display: flex; justify-content: space-between; align-items: center; background: #fff; padding: 14px 20px; margin: 20px 0; border-radius: 12px; box-shadow: 0 2px 10px rgba(124,108,240,0.08); font-size: 12pt; }
+.bottom-nav a { color: #5a4ac7; text-decoration: none; }
+.bottom-nav .nav-center { font-weight: 700; color: var(--primary-dark); }
+footer { text-align: center; padding: 20px 0 10px; border-top: 2px solid var(--border); margin-top: 24px; font-size: 12pt; color: #999; }
+footer p { margin: 4px 0; }
+
+/* ========== 响应式 ========== */
+@media (max-width: 680px) {
+  .recap-grid { grid-template-columns: 1fr; }
+  .flash-grid { grid-template-columns: 1fr 1fr; }
+  .learn-target .target-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+
+<body>
+
+<!-- ============ page0 封面 ============ -->
+<div class="page-slide active" id="page0">
+  <div class="hero-wrap">
+    <div class="hero-unit">第三单元 · 明清时期（至鸦片战争前）：统一多民族封建国家的巩固与发展</div>
+    <h1>第17课 · 明朝的灭亡和清朝的建立</h1>
+    <div class="hero-sub">统编版初中历史  七年级下册</div>
+  </div>
+  <div class="learn-target" id="learnTargets">
+    <h3>🎯 学习目标（点击标记已了解 → 闯关解锁知识要点）</h3>
+    <div class="target-grid">
+      <div class="target-item" onclick="toggleTarget(this)" data-id="t1">🕐 <strong>时空观念：</strong>知道明朝中后期政治腐败、张居正改革（万历初年）、李自成起义与明朝灭亡（1644）、满洲兴起（1616后金、1635满洲、1636大清）与清军入关（1644）等史事的时间与空间</div>
+      <div class="target-item" onclick="toggleTarget(this)" data-id="t2">📜 <strong>史料实证：</strong>依据"一条鞭法"内容、明末歌谣、人物扫描与《明史》评价等史料，说明明亡原因与农民起义的诉求</div>
+      <div class="target-item" onclick="toggleTarget(this)" data-id="t3">🔍 <strong>历史解释：</strong>理解政治腐败导致明朝灭亡、李自成"均田免粮"反映农民愿望、清军入关后清朝巩固统治的因果关系</div>
+      <div class="target-item" onclick="toggleTarget(this)" data-id="t4">❤️ <strong>家国情怀：</strong>感悟顾宪成"家事国事天下事，事事关心"的担当与张居正"勇于任事"的精神，认识统一多民族国家巩固发展的历史趋势</div>
+    </div>
+    <div class="stage-done" id="targetsDone">✅ 学习目标已全部了解，可以开始学习！</div>
+  </div>
+  <button class="start-btn" onclick="goPage(1)">📖 开始学习 →</button>
+</div>
+
+<!-- ============ page1 知识要点 + 五关闯关 ============ -->
+<div class="page-slide" id="page1">
+  <div class="slide-header">
+    <div class="module-num">模块一</div>
+    <div class="module-title">知识要点 · 闯关解锁</div>
+  </div>
+  <div class="stage-progress-wrap">
+    <div class="stage-progress-text">
+      <span>🏆 学习进度</span><strong id="stageProgressLabel">0/5 关完成</strong>
+    </div>
+    <div class="stage-progress-bar-bg">
+      <div class="stage-progress-bar-fill" id="stageProgressBar" style="width:0%"></div>
+    </div>
+  </div>
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTabV2('tab1')">一、政治腐败与张居正改革</button>
+    <button class="tab-btn" onclick="switchTabV2('tab2')">二、李自成起义推翻明朝</button>
+    <button class="tab-btn" onclick="switchTabV2('tab3')">三、满洲兴起与清朝建立</button>
+  </div>
+
+  <!-- ===== Tab1：政治腐败与张居正改革 + ①拖拽排序 + 翻转卡 ===== -->
+  <div class="kp-card tab-panel active" id="tab1">
+    <div class="timeline-bar">明朝中后期 政治腐败、土地兼并　→　万历初年 张居正推行一条鞭法　→　张居正去世后 改革举措大多废止　→　明朝加速走向衰亡</div>
+    <h3>一、政治腐败与张居正改革</h3>
+    <ul>
+      <li><span class="kwd">政治腐败</span>：明朝中后期，社会经济虽有明显的发展，但政治日益腐败。皇帝多沉迷享乐，<span class="kwd">重用宦官，疏于朝政</span>。当时统治集团内部钩心斗角，结党营私，纷争不已。</li>
+      <li><span class="kwd">相关史事</span>：明武宗将政事交给宦官<span class="kwd">刘瑾</span>处理，自己在宫中纵情享乐，还到处游玩，甚至公开抢掠民女。明熹宗爱好木工，成年累月沉迷制作木器，朝政全都交给宦官<span class="kwd">魏忠贤</span>。魏忠贤权倾朝野，人称"九千岁"。</li>
+      <li><span class="kwd">社会危机</span>：朝政的混乱，造成中央对社会的控制力不断下降，法纪松弛，各级官吏贪赃枉法，对民众百般盘剥。皇族、宦官、官僚、地主等<span class="kwd">疯狂兼并土地</span>，肆意侵占民田，致使大量农民流离失所。</li>
+      <li><span class="kwd">张居正改革</span>：万历初年，内阁首辅<span class="kwd">张居正</span>在清丈田亩的基础上，将田赋、徭役及其他杂税合并，计入田亩，用银两收税，称为"<span class="kwd">一条鞭法</span>"。一条鞭法简化了税收手续，减少了地方官吏渔利百姓的行为，政府税收增加，取得了积极成效。</li>
+      <li><span class="kwd">改革结局</span>：张居正还整顿吏治、巩固边防，政治局面为之一新。<span class="kwd">张居正去世后，明朝的改革举措大多废止</span>。</li>
+    </ul>
+    <div class="link-bar">📌 <strong>中考常考：</strong>明朝中后期政治腐败的表现（皇帝沉迷享乐、重用宦官、宦官专权）；土地兼并导致农民流离失所；张居正改革的核心内容是"一条鞭法"（合并田赋、徭役及杂税，计入田亩，用银两收税），作用是简化手续、减少渔利、增加税收；改革因触动既得利益而人亡政息。<span class="tag-zhongkao">中考链接</span></div>
+
+    <!-- ① 拖拽排序 -->
+    <div class="challenge-title">🎮 挑战一：请将明朝灭亡与清朝建立的大事按时间顺序拖入槽位</div>
+    <div class="sort-pool" id="sortPool1">
+      <span class="sort-item" draggable="true" data-sortkey="kJiangli" id="item_kJiangli">万历初年 张居正推行一条鞭法</span>
+      <span class="sort-item" draggable="true" data-sortkey="kHoujin" id="item_kHoujin">1616年 努尔哈赤建立后金</span>
+      <span class="sort-item" draggable="true" data-sortkey="kManzhou" id="item_kManzhou">1635年 皇太极定族称为满洲</span>
+      <span class="sort-item" draggable="true" data-sortkey="kDaqing" id="item_kDaqing">1636年 皇太极改国号为大清</span>
+      <span class="sort-item" draggable="true" data-sortkey="kDashun" id="item_kDashun">1644年 李自成建大顺、攻入北京，明朝灭亡</span>
+      <span class="sort-item" draggable="true" data-sortkey="kQingguan" id="item_kQingguan">1644年 清军入关，清朝定都北京</span>
+    </div>
+    <div class="sort-slots">
+      <div class="sort-slot" data-slot="0"><span class="slot-label">第1步</span></div>
+      <div class="sort-slot" data-slot="1"><span class="slot-label">第2步</span></div>
+      <div class="sort-slot" data-slot="2"><span class="slot-label">第3步</span></div>
+      <div class="sort-slot" data-slot="3"><span class="slot-label">第4步</span></div>
+      <div class="sort-slot" data-slot="4"><span class="slot-label">第5步</span></div>
+      <div class="sort-slot" data-slot="5"><span class="slot-label">第6步</span></div>
+    </div>
+    <button class="ans-btn sort-check-btn" onclick="checkSort()">✅ 提交排序</button>
+    <div class="sort-result" id="sortResult"></div>
+    <div class="stage-done" id="stageSortDone">🎉 第①关通过！时序逻辑已掌握</div>
+
+    <!-- 翻转卡 -->
+    <div class="flash-section">
+      <div class="flash-section-title">🧠 核心概念翻转卡（点击翻面）</div>
+      <div class="flash-grid">
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">政治腐败的表现</div><div class="flash-back">明朝中后期政治日益腐败：皇帝多沉迷享乐、重用宦官、疏于朝政（明武宗宠刘瑾、明熹宗宠魏忠贤，魏忠贤人称"九千岁"）；统治集团内部钩心斗角、结党营私；法纪松弛、官吏贪赃枉法；皇族、宦官、官僚、地主疯狂兼并土地，农民流离失所。这是明朝灭亡的根本原因。<span class="tag-zhongkao">中考链接</span></div></div></div>
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">一条鞭法</div><div class="flash-back">万历初年内阁首辅张居正在清丈田亩基础上，将田赋、徭役及其他杂税合并，计入田亩，用银两收税，称为"一条鞭法"。它简化了税收手续，减少了地方官吏渔利百姓的行为，政府税收增加，取得积极成效。张居正还整顿吏治、巩固边防，政治局面为之一新；但他去世后改革举措大多废止。<span class="tag-value">历史解释</span></div></div></div>
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">张居正与东林书院</div><div class="flash-back">张居正，湖北荆州人，12岁中秀才、16岁中举人、23岁中进士，官至内阁首辅。《明史》评价他"通识时变，勇于任事"，政令"虽万里外，朝下而夕奉行"。万历年间顾宪成等人在无锡东林书院讲学，撰写"风声雨声读书声，声声入耳；家事国事天下事，事事关心"的对联，针砭时弊、提倡实学，体现士人的责任担当。<span class="tag-value">家国情怀</span></div></div></div>
+      </div>
+    </div>
+    <div class="stage-done" id="stageFlipsDone">🎉 第⑤关通过！概念翻转卡已全部查看</div>
+  </div>
+
+  <!-- ===== Tab2：李自成起义 + ②填空 + 翻转卡 ===== -->
+  <div class="kp-card tab-panel" id="tab2">
+    <div class="timeline-bar">明朝末年 政治腐败、灾荒连年　→　陕西北部起义　→　李自成提出"均田免粮"　→　1644 西安建大顺、攻入北京，明亡</div>
+    <h3>二、李自成起义推翻明朝</h3>
+    <ul>
+      <li><span class="kwd">起义背景</span>：明朝末年，政治腐败越发严重，国家财政危机深重，朝廷不断加派赋税，民众不堪重负，怨声载道，阶级矛盾异常尖锐。陕西北部一带连年大旱，庄稼颗粒无收，饥民遍野，官府不顾民众死活，催征如故。广大农民再也无法忍受下去，纷纷起义。在各支农民起义军中，<span class="kwd">李自成、张献忠</span>的队伍发展迅速，成为起义的主力军。</li>
+      <li><span class="kwd">人物扫描</span>：李自成，陕西米脂人，出身于农民家庭，童年给地主放羊，长大后当过驿卒。陕西爆发农民起义后，他投奔起义军，因英勇善战被称为"闯将"，后成为起义队伍的领袖。他承袭闯王名号，人称"李闯王"。针对明朝土地集中和赋税沉重的情况，李自成主张平均土地，免去纳粮，反映了农民的平均主义思想和反对封建压迫的愿望。</li>
+      <li><span class="kwd">均田免粮</span>：李自成提出"<span class="kwd">均田免粮</span>"的口号，得到广大农民的热烈拥护，队伍很快发展到数十万人。李自成规定了<span class="kwd">严明的军纪</span>，不许妄杀一人，不得侵占民房，严禁抢掠，还向贫苦民众发放钱粮。起义军英勇作战，纵横于河南、湖广等十余省。</li>
+      <li><span class="kwd">推翻明朝</span>：<span class="kwd">1644年，李自成在西安建立政权，国号大顺</span>。接着，李自成挥师北上，直抵北京城下，不到两天就攻进城内，<span class="kwd">崇祯帝在绝望中自缢，明朝灭亡</span>。</li>
+    </ul>
+    <div class="link-bar">📌 <strong>中考常考：</strong>李自成起义的原因（政治腐败、加派赋税、连年灾荒）；"均田免粮"口号反映农民要求土地、免除赋税的愿望，因而得到热烈拥护；李自成（李闯王）严明军纪；1644年在西安建立大顺政权、攻入北京，崇祯帝自缢，明朝灭亡。<span class="tag-zhongkao">中考链接</span></div>
+
+    <!-- ② 填空填词 -->
+    <div class="challenge-title">🎮 挑战二：填写下列关键词（李自成起义与明亡）</div>
+    <div class="fill-blank-wrap" id="fillBlanks">
+      <div class="fill-blank-row">1. 明熹宗爱好木工，朝政全都交给宦官 <input type="text" class="fill-input" data-answer="魏忠贤" placeholder="填人名"> ，他权倾朝野，人称"九千岁"。</div>
+      <div class="fill-blank-row">2. 万历初年，内阁首辅张居正将田赋、徭役及其他杂税合并，计入田亩，用银两收税，称为" <input type="text" class="fill-input" data-answer="一条鞭法" placeholder="填改革名"> "。</div>
+      <div class="fill-blank-row">3. 李自成提出" <input type="text" class="fill-input" data-answer="均田免粮" placeholder="填口号"> "的口号，得到广大农民的热烈拥护。</div>
+      <div class="fill-blank-row">4. 1644年，李自成在 <input type="text" class="fill-input" data-answer="西安" placeholder="填地名"> 建立政权，国号大顺。</div>
+      <div class="fill-blank-row">5. 驻守山海关的明军将领 <input type="text" class="fill-input" data-answer="吴三桂" placeholder="填人名"> 降清，引清军入关。</div>
+    </div>
+    <button class="ans-btn" onclick="checkFillBlanks()" style="display:block;margin:10px auto;">✅ 提交答案</button>
+    <div class="sort-result" id="fillResult"></div>
+    <div class="stage-done" id="stageFillDone">🎉 第②关通过！关键词已掌握</div>
+
+    <!-- 翻转卡 -->
+    <div class="flash-section">
+      <div class="flash-section-title">🧠 核心概念翻转卡（点击翻面）</div>
+      <div class="flash-grid">
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">起义爆发的原因</div><div class="flash-back">明朝末年政治腐败越发严重，国家财政危机深重，朝廷不断加派赋税，民众不堪重负、怨声载道，阶级矛盾异常尖锐；陕西北部连年大旱，庄稼颗粒无收，饥民遍野，官府仍催征如故。广大农民再也无法忍受，纷纷起义。李自成、张献忠队伍发展迅速，成为主力军。<span class="tag-value">唯物史观</span></div></div></div>
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">"均田免粮"口号</div><div class="flash-back">李自成针对明朝土地集中和赋税沉重的情况，主张平均土地、免去纳粮，提出"均田免粮"口号，反映农民的平均主义思想和反对封建压迫的愿望，因而得到广大农民热烈拥护，队伍迅速发展到数十万人。他还规定严明军纪：不许妄杀一人、不得侵占民房、严禁抢掠，并向贫苦民众发放钱粮。<span class="tag-zhongkao">中考链接</span></div></div></div>
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">明朝灭亡</div><div class="flash-back">起义军英勇作战，纵横于河南、湖广等十余省。1644年，李自成在西安建立政权，国号大顺；接着挥师北上，直抵北京城下，不到两天就攻进城内，崇祯帝在绝望中自缢，明朝灭亡。明朝灭亡是政治腐败、土地兼并、赋税沉重、灾荒连年与农民起义共同作用的结果。<span class="tag-value">历史解释</span></div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Tab3：满洲兴起与清朝建立 + ③连线 + ④地图 + 翻转卡 ===== -->
+  <div class="kp-card tab-panel" id="tab3">
+    <div class="timeline-bar">1616 努尔哈赤建后金　→　1635 定族称满洲　→　1636 改国号大清　→　1644 清军入关、定都北京　→　逐步建立对全国的统治</div>
+    <h3>三、满洲兴起和清军入关</h3>
+    <ul>
+      <li><span class="kwd">满洲兴起</span>：明朝后期，我国东北地区的女真人不断发展壮大。<span class="kwd">1616年，努尔哈赤基本统一了女真各部，建立政权，国号大金，史称后金</span>。努尔哈赤率军与明朝交战，接连取胜，严重威胁明朝东北。</li>
+      <li><span class="kwd">改族称与国号</span>：努尔哈赤死后，皇太极继位，继续进攻明朝。<span class="kwd">1635年，皇太极定族称为满洲；次年，改国号为大清</span>。</li>
+      <li><span class="kwd">清军入关</span>：明朝灭亡后，正当李自成力图推进全国统一的时候，驻守山海关的明军将领<span class="kwd">吴三桂降清，引清军入关</span>，并与清军联合夹击李自成的军队。李自成在山海关交战失利，退回北京，随即离京西行，转战各地，最后失败。</li>
+    </ul>
+    <h3>四、清朝对全国的统治</h3>
+    <ul>
+      <li><span class="kwd">定都北京</span>：<span class="kwd">1644年，清朝统治者进入北京，以北京为都城</span>。清军随后南下，陆续消灭了明朝政权的残余势力和各地反清的力量，逐步建立起对全国的统治。</li>
+      <li><span class="kwd">巩固统治</span>：清朝在此后的统治中沿袭中原历代王朝的做法，进一步<span class="kwd">加强中央集权</span>，维护政治上的大一统；在思想文化方面<span class="kwd">推崇儒家学说</span>，继承历代文化传统。清朝在政治上和思想上巩固了统治。</li>
+    </ul>
+    <div class="link-bar">📌 <strong>中考常考：</strong>1616年努尔哈赤建立后金；1635年皇太极定族称为满洲、1636年改国号为大清；1644年吴三桂降清引清军入关，李自成山海关战败；清朝以北京为都城，加强中央集权、推崇儒家学说巩固统治。注意区分"后金—满洲—大清"的名称演变。<span class="tag-zhongkao">中考链接</span></div>
+
+    <!-- ③ 连线匹配 -->
+    <div class="challenge-title">🎮 挑战三：将左侧人物与右侧对应的史事配对（先点左，再点右）</div>
+    <div class="match-area">
+      <div class="match-cols">
+        <div class="match-col match-left">
+          <div class="match-col-label">人物</div>
+          <div class="match-item match-left" data-match="a" onclick="selectMatch(this)">张居正</div>
+          <div class="match-item match-left" data-match="b" onclick="selectMatch(this)">李自成</div>
+          <div class="match-item match-left" data-match="c" onclick="selectMatch(this)">努尔哈赤</div>
+          <div class="match-item match-left" data-match="d" onclick="selectMatch(this)">皇太极</div>
+          <div class="match-item match-left" data-match="e" onclick="selectMatch(this)">吴三桂</div>
+        </div>
+        <div class="match-col match-right">
+          <div class="match-col-label">史事</div>
+          <div class="match-item match-right" data-match="d" onclick="pairMatch(this)">1635年定族称为满洲，次年改国号为大清</div>
+          <div class="match-item match-right" data-match="a" onclick="pairMatch(this)">万历初年推行一条鞭法，整顿吏治、巩固边防</div>
+          <div class="match-item match-right" data-match="c" onclick="pairMatch(this)">1616年基本统一女真各部，建立政权，国号大金</div>
+          <div class="match-item match-right" data-match="e" onclick="pairMatch(this)">驻守山海关，降清并引清军入关夹击起义军</div>
+          <div class="match-item match-right" data-match="b" onclick="pairMatch(this)">提出"均田免粮"，1644年建大顺、攻入北京</div>
+        </div>
+      </div>
+      <div class="sort-result" id="matchResult"></div>
+    </div>
+    <div class="stage-done" id="stageMatchDone">🎉 第③关通过！人物与史事对应正确</div>
+
+    <!-- ④ 地图标注 -->
+    <div class="challenge-title">🎮 挑战四：在明末农民起义与清军入关形势图上依次点击标注五处地点</div>
+    <div class="map-zone">
+      <div class="map-instruction">点击下方圆点，完成陕北、西安、北京、山海关、盛京（沈阳）五处地点的标注（由起义爆发到清军入关的空间线索）</div>
+      <svg id="mapContainer" viewBox="0 0 400 300" width="100%" style="max-width:400px;">
+        <rect x="0" y="0" width="400" height="300" fill="#f0edff" rx="12"/>
+        <path d="M 30 210 Q 160 190 270 165 T 390 120" stroke="#b3a8ff" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <path d="M 60 100 Q 180 70 330 60" stroke="#d6ceff" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <text x="200" y="32" font-size="14" fill="#5a4ac7" text-anchor="middle">明末农民起义与清军入关形势示意图</text>
+        <text x="30" y="285" font-size="12" fill="#5a4ac7">西（陕甘）</text>
+        <text x="300" y="285" font-size="12" fill="#5a4ac7">东（辽东）</text>
+        <circle class="map-marker" data-point="pt-shenbei" cx="85" cy="150" r="12" fill="#fff" stroke="#7c6cf0" stroke-width="3"/>
+        <circle class="map-marker" data-point="pt-xian" cx="125" cy="195" r="12" fill="#fff" stroke="#7c6cf0" stroke-width="3"/>
+        <circle class="map-marker" data-point="pt-beijing" cx="272" cy="140" r="12" fill="#fff" stroke="#7c6cf0" stroke-width="3"/>
+        <circle class="map-marker" data-point="pt-shanhaiguan" cx="312" cy="118" r="12" fill="#fff" stroke="#7c6cf0" stroke-width="3"/>
+        <circle class="map-marker" data-point="pt-shenyang" cx="350" cy="75" r="12" fill="#fff" stroke="#7c6cf0" stroke-width="3"/>
+      </svg>
+      <div class="map-checklist" id="mapChecklist">
+        <span class="map-check-item" data-point="pt-shenbei">陕北（起义爆发地）</span>
+        <span class="map-check-item" data-point="pt-xian">西安（大顺政权建立地）</span>
+        <span class="map-check-item" data-point="pt-beijing">北京（明朝灭亡、清朝定都）</span>
+        <span class="map-check-item" data-point="pt-shanhaiguan">山海关（吴三桂降清、清军入关）</span>
+        <span class="map-check-item" data-point="pt-shenyang">盛京（后金都城，今沈阳）</span>
+      </div>
+    </div>
+    <div class="stage-done" id="stageMapDone">🎉 第④关通过！空间定位已掌握</div>
+
+    <!-- 翻转卡 -->
+    <div class="flash-section">
+      <div class="flash-section-title">🧠 核心概念翻转卡（点击翻面）</div>
+      <div class="flash-grid">
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">满洲兴起</div><div class="flash-back">明朝后期东北女真人不断发展壮大。1616年努尔哈赤基本统一女真各部、建立政权，国号大金，史称后金，接连取胜严重威胁明朝东北。努尔哈赤死后皇太极继位，1635年定族称为满洲，次年改国号为大清。<span class="tag-zhongkao">中考链接</span></div></div></div>
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">清军入关</div><div class="flash-back">明朝灭亡后，李自成力图推进全国统一，驻守山海关的明军将领吴三桂降清，引清军入关，并与清军联合夹击李自成军队。李自成在山海关交战失利，退回北京，随即离京西行转战各地，最后失败。1644年清朝统治者进入北京，以北京为都城。<span class="tag-value">时空观念</span></div></div></div>
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">八旗制度与清朝统治</div><div class="flash-back">努尔哈赤统一女真过程中建立八旗制度，把所属各部编为八个旗，将生产、行政、军事三种职能结合，兵民合一、军政一体，旗人"出则为兵，入则为民"，推动女真经济发展和军事实力增强。清朝沿袭中原历代王朝做法，加强中央集权、推崇儒家学说，在政治上和思想上巩固了统治。<span class="tag-value">唯物史观</span></div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ page2 重难点解析 ============ -->
+<div class="page-slide" id="page2">
+  <div class="slide-header">
+    <div class="module-num">模块二</div>
+    <div class="module-title">重难点解析</div>
+  </div>
+
+  <!-- 组1 -->
+  <div class="acc-group open" id="acc1">
+    <div class="acc-group-hd pt1" onclick="toggleAccGrp('acc1')">
+      <h3>重点一 · 政治腐败与张居正改革</h3>
+      <span class="acc-arrow">▼</span>
+    </div>
+    <div class="acc-group-bd">
+      <div class="deep-card">
+        <div class="deep-card-hd">【基础理解】政治腐败的表现与后果</div>
+        <div class="deep-card-bd show">明朝中后期社会经济虽有发展，但政治日益腐败：皇帝多沉迷享乐、重用宦官、疏于朝政（明武宗将政事交给宦官刘瑾，明熹宗沉迷木工、朝政交给宦官魏忠贤，魏忠贤权倾朝野人称"九千岁"）；统治集团内部钩心斗角、结党营私。朝政混乱使中央对社会的控制力不断下降，法纪松弛，各级官吏贪赃枉法、百般盘剥民众；皇族、宦官、官僚、地主疯狂兼并土地、肆意侵占民田，大量农民流离失所。这是明末社会危机与农民起义的根本原因。</div>
+      </div>
+      <div class="deep-card">
+        <div class="deep-card-hd">【联系拓展】一条鞭法的内容与作用</div>
+        <div class="deep-card-bd">万历初年内阁首辅张居正在清丈田亩的基础上，将田赋、徭役及其他杂税合并，计入田亩，用银两收税，称为"一条鞭法"。作用：简化税收手续，减少地方官吏渔利百姓的行为，政府税收增加，取得积极成效；张居正还整顿吏治、巩固边防，政治局面为之一新。但他去世后改革举措大多废止，说明改革会触动既得利益、需要强有力的权力支撑，明朝丧失了最后一次自我革新的机会。<span class="tag-value">历史解释</span></div>
+      </div>
+      <div class="deep-card">
+        <div class="deep-card-hd">【素养提升】中考典型例题</div>
+        <div class="deep-card-bd">
+          <p><span class="tag-zhongkao">中考链接</span><strong>例题：</strong>万历初年，内阁首辅张居正推行的赋税改革是（　）A.均田免粮 B.一条鞭法 C.摊丁入亩 D.两税法</p>
+          <p>🎯 <strong>答案：B。</strong>张居正将田赋、徭役及其他杂税合并，计入田亩，用银两收税，称为"一条鞭法"。解题关键：把"一条鞭法"（张居正，明中后期赋税改革）与"均田免粮"（李自成，明末农民起义口号）、"摊丁入亩"（清朝雍正时期）区分开，注意各自的时间与主体。</p>
+        </div>
+      </div>
+      <div class="acc-mastered"><button onclick="markMastered('acc1',this)">✅ 我已掌握</button></div>
+    </div>
+  </div>
+
+  <!-- 组2 -->
+  <div class="acc-group" id="acc2">
+    <div class="acc-group-hd pt2" onclick="toggleAccGrp('acc2')">
+      <h3>重点二 · 李自成起义与明朝灭亡</h3>
+      <span class="acc-arrow">▼</span>
+    </div>
+    <div class="acc-group-bd">
+      <div class="deep-card">
+        <div class="deep-card-hd">【基础理解】起义背景与"均田免粮"</div>
+        <div class="deep-card-bd">明朝末年政治腐败越发严重，国家财政危机深重，朝廷不断加派赋税，民众不堪重负、怨声载道，阶级矛盾异常尖锐；陕西北部连年大旱、庄稼颗粒无收、饥民遍野，官府仍催征如故，广大农民纷纷起义。李自成、张献忠队伍成为主力。李自成针对土地集中和赋税沉重，主张平均土地、免去纳粮，提出"均田免粮"口号，反映农民的平均主义思想和反对封建压迫的愿望，得到热烈拥护。他还规定严明军纪、发放钱粮，队伍迅速发展到数十万人。</div>
+      </div>
+      <div class="deep-card">
+        <div class="deep-card-hd">【联系拓展】明末歌谣中的民心所向</div>
+        <div class="deep-card-bd">明末歌谣唱道："杀牛羊，备酒浆，开了城门迎闯王，闯王来时不纳粮……早早开门拜闯王，管教大小都欢悦。"这反映广大民众对李自成起义军热烈欢迎、积极支持的态度。原因：李自成提出"均田免粮"满足了农民对土地和减免赋税的迫切愿望；严明军纪、不妄杀、不侵占民房、严禁抢掠并赈济贫苦，与明朝官吏的贪赃盘剥形成鲜明对比。得民心者得天下，这正是起义军迅速壮大的关键。<span class="tag-value">唯物史观</span></div>
+      </div>
+      <div class="deep-card">
+        <div class="deep-card-hd">【素养提升】中考典型例题</div>
+        <div class="deep-card-bd">
+          <p><span class="tag-zhongkao">中考链接</span><strong>例题：</strong>1644年，在西安建立政权、国号大顺并攻入北京导致明朝灭亡的是（　）A.张献忠 B.皇太极 C.李自成 D.吴三桂</p>
+          <p>🎯 <strong>答案：C。</strong>1644年李自成在西安建立大顺政权，随后挥师北上攻入北京，崇祯帝自缢，明朝灭亡。解题关键：牢记"李自成—均田免粮—1644—西安大顺—攻入北京—明亡"这一核心知识链，注意与张献忠、皇太极、吴三桂区分。</p>
+        </div>
+      </div>
+      <div class="acc-mastered"><button onclick="markMastered('acc2',this)">✅ 我已掌握</button></div>
+    </div>
+  </div>
+
+  <!-- 组3 -->
+  <div class="acc-group" id="acc3">
+    <div class="acc-group-hd pt3" onclick="toggleAccGrp('acc3')">
+      <h3>难点 · 满洲兴起、清军入关与清朝统治</h3>
+      <span class="acc-arrow">▼</span>
+    </div>
+    <div class="acc-group-bd">
+      <div class="deep-card">
+        <div class="deep-card-hd">【基础理解】从后金到大清</div>
+        <div class="deep-card-bd">明朝后期东北女真人不断发展壮大。1616年努尔哈赤基本统一女真各部、建立政权，国号大金，史称后金，接连取胜严重威胁明朝东北。努尔哈赤死后皇太极继位，1635年定族称为满洲，次年改国号为大清。要注意名称演变的时序：后金（1616，努尔哈赤）→满洲（1635，族称，皇太极）→大清（1636，国号，皇太极）。八旗制度把生产、行政、军事三种职能结合，兵民合一、军政一体，推动女真经济发展和军事实力增强。</div>
+      </div>
+      <div class="deep-card">
+        <div class="deep-card-hd">【联系拓展】清军入关与王朝更替</div>
+        <div class="deep-card-bd">明朝灭亡后，李自成力图推进全国统一，驻守山海关的明军将领吴三桂降清、引清军入关，并与清军联合夹击李自成军队，李自成山海关战败、退回北京后离京西行转战各地最终失败。1644年清朝统治者进入北京、以北京为都城，清军随后南下陆续消灭明朝残余势力和各地反清力量，逐步建立对全国的统治。清朝沿袭中原历代王朝做法，加强中央集权、推崇儒家学说、继承历代文化传统，在政治上和思想上巩固统治。这一过程中，明朝的腐败与清朝的兴起形成鲜明对照，体现统一多民族国家在王朝更替中延续发展。<span class="tag-value">唯物史观</span></div>
+      </div>
+      <div class="deep-card">
+        <div class="deep-card-hd">【素养提升】中考典型例题</div>
+        <div class="deep-card-bd">
+          <p><span class="tag-zhongkao">中考链接</span><strong>例题：</strong>1635年定族称为满洲、次年改国号为大清的是（　）A.皇太极 B.努尔哈赤 C.顺治帝 D.康熙帝</p>
+          <p>🎯 <strong>答案：A。</strong>皇太极继努尔哈赤之后，1635年定族称为满洲，1636年改国号为大清。努尔哈赤的贡献是1616年统一女真建立后金；顺治帝是清入关后的皇帝；康熙帝是清朝前期的皇帝。解题关键：把"努尔哈赤—后金"与"皇太极—满洲—大清"两组对应关系分清。</p>
+        </div>
+      </div>
+      <div class="acc-mastered"><button onclick="markMastered('acc3',this)">✅ 我已掌握</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ page3 教材栏目解答 ============ -->
+<div class="page-slide" id="page3">
+  <div class="slide-header">
+    <div class="module-num">模块三</div>
+    <div class="module-title">教材栏目解答</div>
+  </div>
+  <div class="filter-bar">
+    <button class="filter-chip active" onclick="filterCol('all',this)">全部</button>
+    <button class="filter-chip" onclick="filterCol('导入',this)">导入</button>
+    <button class="filter-chip" onclick="filterCol('相关史事',this)">相关史事</button>
+    <button class="filter-chip" onclick="filterCol('想一想',this)">想一想</button>
+    <button class="filter-chip" onclick="filterCol('人物扫描',this)">人物扫描</button>
+    <button class="filter-chip" onclick="filterCol('学史崇德',this)">学史崇德</button>
+    <button class="filter-chip" onclick="filterCol('读地图',this)">读地图</button>
+    <button class="filter-chip" onclick="filterCol('材料研读',this)">材料研读</button>
+    <button class="filter-chip" onclick="filterCol('课后活动',this)">课后活动</button>
+    <button class="filter-chip" onclick="filterCol('知识拓展',this)">知识拓展</button>
+  </div>
+
+  <!-- 导入 -->
+  <div class="col-box" data-cat="导入">
+    <div class="col-header" onclick="toggleColBox(this)"><span>📖 导入：为什么说明亡于明神宗</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p>明朝神宗皇帝在位48年，却长期不理朝政，致使不少重要机构无法正常运转。虽然他并不是明朝的最后一位皇帝，但后人常说，明亡于明神宗。人们为什么这样评价他呢？</p>
+      <div class="a" id="ans-p3-import" style="font-size:12pt;"><strong>📝 参考：</strong>明神宗（明神宗1563—1620）在位48年却长期不理朝政，致使不少重要机构无法正常运转，朝政荒废、政治腐败由此加剧。明朝中后期皇帝多沉迷享乐、疏于朝政，重用宦官，统治集团钩心斗角，加上土地兼并、加派赋税和灾荒连年，中央对社会的控制力不断下降，社会矛盾空前尖锐。虽然他不是明朝最后一位皇帝，但明朝走向灭亡的深层根源正是在这一时期埋下的，所以说"明亡于明神宗"。这说明王朝衰亡往往是一个长期积累的过程，由此导入本课：明朝因政治腐败走向灭亡，清朝随之兴起并建立全国统治。<span class="tag-value">历史解释</span></div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-import')">📝 查看解析</button>
+    </div>
+  </div>
+
+  <!-- 相关史事 -->
+  <div class="col-box" data-cat="相关史事">
+    <div class="col-header" onclick="toggleColBox(this)"><span>📖 相关史事：刘瑾与魏忠贤</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p>明武宗将政事交给宦官刘瑾处理，自己在宫中纵情享乐，还到处游玩，甚至公开抢掠民女。明熹宗爱好木工，成年累月沉迷制作木器，朝政全都交给宦官魏忠贤。魏忠贤权倾朝野，人称"九千岁"。</p>
+      <div class="a" id="ans-p3-story1" style="font-size:12pt;"><strong>📝 要点：</strong>这则史事以明武宗宠信刘瑾、明熹宗宠信魏忠贤为例，具体说明明朝中后期"皇帝多沉迷享乐、重用宦官、疏于朝政"的严重程度。皇帝将朝政交给宦官，自己纵情享乐、沉迷木工，导致宦官权倾朝野（魏忠贤甚至被称为"九千岁"），政治日益腐败。这正是正文"政治腐败"论断的史实支撑，也解释了为什么中央对社会的控制力不断下降、法纪松弛、官吏贪赃枉法，为理解明末农民起义的爆发提供了背景。<span class="tag-value">史料实证</span></div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-story1')">📝 查看要点</button>
+    </div>
+  </div>
+
+  <!-- 想一想 -->
+  <div class="col-box" data-cat="想一想">
+    <div class="col-header" onclick="toggleColBox(this)"><span>💡 想一想：为什么称"一条鞭法"</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p><strong>问题：</strong>为什么张居正的经济改革被称为"一条鞭法"？</p>
+      <div class="a" id="ans-p3-think1" style="font-size:12pt;"><strong>📝 参考答案：</strong>"鞭"指税收的"编审"与"鞭打"之意，这里取"一条鞭"即"合而为一、总括一条"的形象说法。张居正改革把原来名目繁多的田赋、徭役及其他杂税合并为一项，计入田亩，统一用银两征收，正如把多条鞭子合成一条，故称"一条鞭法"。其特点是：赋役合并、计亩征银、官收官解。这样做简化了税收手续，减少了地方官吏渔利百姓的机会，也增加了政府税收，取得了积极成效。理解名称的由来，有助于记忆改革"合并赋役、用银收税"的核心内容。<span class="tag-value">历史解释</span></div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-think1')">📝 查看参考答案</button>
+    </div>
+  </div>
+
+  <!-- 人物扫描1 -->
+  <div class="col-box" data-cat="人物扫描">
+    <div class="col-header" onclick="toggleColBox(this)"><span>👤 人物扫描：张居正</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p>张居正，湖北荆州人，12岁考中秀才，16岁中举人，23岁中进士，后官至内阁首辅。面对政治混乱局面，张居正整顿吏治，赏罚分明，使得朝廷的政令"虽万里外，朝下而夕奉行"。《明史》对他的评价是："通识时变，勇于任事。"</p>
+      <div class="a" id="ans-p3-person1" style="font-size:12pt;"><strong>📝 要点：</strong>这则人物扫描介绍了张居正的籍贯、科举经历（12岁中秀才、16岁中举人、23岁中进士）与官职（内阁首辅），突出他"通识时变，勇于任事"的改革家品格。"虽万里外，朝下而夕奉行"说明他整顿吏治、赏罚分明后政令畅通、行政效率高，为推行一条鞭法提供了组织保障。结合正文"张居正还整顿吏治、巩固边防，政治局面为之一新；他去世后改革举措大多废止"，可认识改革者的个人作用与改革的历史局限——改革需要有力的领导者，也需要制度保障。<span class="tag-value">家国情怀</span></div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-person1')">📝 查看要点</button>
+    </div>
+  </div>
+
+  <!-- 学史崇德 -->
+  <div class="col-box" data-cat="学史崇德">
+    <div class="col-header" onclick="toggleColBox(this)"><span>🌟 学史崇德：东林书院的精神</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p>万历年间，顾宪成等人在无锡东林书院讲学。顾宪成撰写了"风声雨声读书声，声声入耳；家事国事天下事，事事关心"的对联，书院以此为宗旨。他们针砭时弊，提倡实学以救世，视天下为己任，体现了士人的责任和担当。</p>
+      <div class="a" id="ans-p3-virtue1" style="font-size:12pt;"><strong>📝 要点：</strong>东林书院的对联"风声雨声读书声，声声入耳；家事国事天下事，事事关心"强调读书人既要认真读书，也要关心国家大事，把个人学习与社会责任结合起来。顾宪成等人针砭时弊、提倡实学以救世、视天下为己任，体现了中国传统士人以天下为己任的责任担当和家国情怀。这与本课主题相呼应：面对明朝政治腐败，有识之士或如张居正勇于改革，或如顾宪成倡导体察时事、关怀天下，都是中华优秀传统文化中责任担当精神的体现。<span class="tag-value">家国情怀</span></div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-virtue1')">📝 查看要点</button>
+    </div>
+  </div>
+
+  <!-- 人物扫描2 -->
+  <div class="col-box" data-cat="人物扫描">
+    <div class="col-header" onclick="toggleColBox(this)"><span>👤 人物扫描：李自成</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p>李自成，陕西米脂人，出身于农民家庭，童年给地主放羊，长大后当过驿卒。陕西爆发农民起义后，他投奔起义军，因英勇善战被称为"闯将"，后成为起义队伍的领袖。他承袭闯王名号，人称"李闯王"。针对明朝土地集中和赋税沉重的情况，李自成主张平均土地，免去纳粮，反映了农民的平均主义思想和反对封建压迫的愿望。</p>
+      <div class="a" id="ans-p3-person2" style="font-size:12pt;"><strong>📝 要点：</strong>这则人物扫描交代李自成的出身（陕西米脂农民家庭，放羊、当驿卒），说明他来自社会底层，深知农民疾苦；因英勇善战被称为"闯将"、承袭"闯王"名号，成为起义领袖。他针对土地集中和赋税沉重提出"平均土地、免去纳粮"，即"均田免粮"，反映农民的平均主义思想和反对封建压迫的愿望。可见李自成的口号植根于农民的切身诉求，这正是起义能得到广大群众拥护的重要原因。<span class="tag-value">唯物史观</span></div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-person2')">📝 查看要点</button>
+    </div>
+  </div>
+
+  <!-- 读地图 -->
+  <div class="col-box" data-cat="读地图">
+    <div class="col-header" onclick="toggleColBox(this)"><span>🗺️ 读地图：明末农民起义形势图</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p><strong>问题：</strong>1. 指出李自成起义军的进军路线。2. 找出建立大顺政权的地点。</p>
+      <p>图例：起义地点、响应地点、各支农民起义军进攻方向、李自成起义军进攻路线、起义军转战路线、明朝军队阻击地点、重要地点、府、州、关隘等。图中标注延安、西安（1644.2）、洛阳、襄阳、荆州、长沙、北京（1644.4）、山海关等地。</p>
+      <div class="a" id="ans-p3-map1" style="font-size:12pt;"><strong>📝 参考答案：</strong>①进军路线：李自成起义军从陕北（起义爆发地）出发，经延安、西安，东渡黄河进入山西，攻克太原后进逼北京；途中转战河南（洛阳）、湖广（襄阳、荆州、长沙）等十余省，队伍不断壮大；1644年从西安挥师北上，直抵北京城下并攻入北京。②建立大顺政权的地点：西安——1644年李自成在西安建立政权，国号大顺。③山海关是吴三桂降清、引清军入关的关键地点，李自成在此战败后退出北京。读图要把"起义地点—进军路线—重要地点"对应起来，从空间上理解起义规模之大与明朝灭亡的过程。<span class="tag-value">时空观念</span></div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-map1')">📝 查看参考答案</button>
+    </div>
+  </div>
+
+  <!-- 材料研读 -->
+  <div class="col-box" data-cat="材料研读">
+    <div class="col-header" onclick="toggleColBox(this)"><span>📖 材料研读：明末歌谣</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p>杀牛羊，备酒浆，开了城门迎闯王，闯王来时不纳粮。朝求升，暮求合（gě），近来贫汉难存活。早早开门拜闯王，管教大小都欢悦。——明末歌谣</p>
+      <p><strong>问题：</strong>广大民众对李自成起义军的态度如何？为什么？</p>
+      <div class="a" id="ans-p3-material1" style="font-size:12pt;"><strong>📝 参考答案：</strong>态度：广大民众对李自成起义军热烈欢迎、衷心拥护、积极支持——"杀牛羊，备酒浆，开了城门迎闯王""早早开门拜闯王，管教大小都欢悦"，生动表现了百姓开门迎接、欢欣鼓舞的场景。原因：①李自成提出"均田免粮"口号，主张平均土地、免去纳粮，满足农民对土地和减免赋税的迫切愿望（"闯王来时不纳粮"）；②起义军纪律严明，不许妄杀一人、不得侵占民房、严禁抢掠，还向贫苦民众发放钱粮；③明朝官府加派赋税、贪赃盘剥，"近来贫汉难存活"，民不聊生，两相对比，百姓自然拥护起义军。这印证了"得民心者得天下"，也说明农民起义的根源在于封建压迫。<span class="tag-value">唯物史观</span></div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-material1')">📝 查看参考答案</button>
+    </div>
+  </div>
+
+  <!-- 课后活动 -->
+  <div class="col-box" data-cat="课后活动">
+    <div class="col-header" onclick="toggleColBox(this)"><span>✏️ 课后活动</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p>1. 明朝灭亡与下列哪些因素有关？请在□内画"√"。□朝政腐败，宦官擅权　□土地兼并严重　□朝廷征派苛捐杂税　□努尔哈赤统一女真各部　□大规模的农民起义　□吴三桂引清军入关</p>
+      <p>2. 梳理我国历史上农民起义的口号，说说这些口号反映了农民的哪些诉求。</p>
+      <div class="a" id="ans-p3-activity1" style="font-size:12pt;"><strong>📝 第1题参考：</strong>应与明朝灭亡有关的因素打"√"：☑朝政腐败，宦官擅权（根本原因）；☑土地兼并严重（农民流离失所）；☑朝廷征派苛捐杂税（阶级矛盾尖锐）；☑努尔哈赤统一女真各部（外部威胁，牵制明朝力量）；☑大规模的农民起义（李自成攻入北京，直接推翻明朝）；☑吴三桂引清军入关（明朝灭亡后局势恶化，加速清取代明）。说明：明朝灭亡是内部腐败与社会危机为主、外部女真兴起与清军入关等因素共同作用的结果。<span class="tag-value">唯物史观</span></div>
+      <div class="a" id="ans-p3-activity2" style="font-size:12pt;"><strong>📝 第2题参考：</strong>①秦末陈胜、吴广起义："王侯将相宁有种乎"——反映农民要求打破等级特权、追求平等。②东汉黄巾起义："苍天已死，黄天当立"——反映农民要求改变黑暗统治。③北宋王小波、李顺起义："均贫富"——反映农民要求财富均等。④明末李自成起义："均田免粮"——反映农民要求获得土地、免除赋税，反对封建压迫。⑤太平天国运动："有田同耕，有饭同食"——反映农民要求土地与温饱。归纳：这些口号集中反映了农民对土地、温饱、平等与摆脱压迫的诉求，说明土地问题是封建社会农民最关心的核心问题，也体现农民起义的反封建性质。<span class="tag-value">历史解释</span></div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-activity1')">📝 查看第1题</button>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-activity2')">📝 查看第2题</button>
+    </div>
+  </div>
+
+  <!-- 知识拓展 -->
+  <div class="col-box" data-cat="知识拓展">
+    <div class="col-header" onclick="toggleColBox(this)"><span>📚 知识拓展：八旗制度</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p>努尔哈赤在统一女真各部过程中，建立了八旗制度，把所属各部编为八个旗，将生产、行政、军事三种职能结合在一起，兵民合一，军政一体。旗人"出则为兵，入则为民"，平时耕猎，战时出征。八旗制度推动女真经济发展和军事实力增强。清朝建立后，旗人享有政治、军事和经济上的许多特权。清王朝走向衰败时，旗人还享受官俸，但他们早已没有了当年的勇猛善战，而是养尊处优，腐化无能。</p>
+      <div class="a" id="ans-p3-expand1" style="font-size:12pt;"><strong>📝 要点：</strong>八旗制度是努尔哈赤在统一女真过程中创立的军政合一制度，特点是"兵民合一、军政一体"，旗人"出则为兵，入则为民"，平时耕猎、战时出征，把生产、行政、军事三种职能集于一体。积极作用：推动女真经济发展和军事实力增强，为后金—清朝的兴起与入关提供了制度与军事保障。历史演变：清朝建立后旗人享有政治、军事、经济特权；到清王朝衰败时，旗人养尊处优、腐化无能、丧失战斗力，成为清朝衰落的因素之一。可见同一制度在不同历史阶段作用不同，要用历史的、辩证的眼光看待。<span class="tag-value">唯物史观</span></div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-expand1')">📝 查看要点</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ page4 课堂训练 ============ -->
+<div class="page-slide" id="page4">
+  <div class="slide-header">
+    <div class="module-num">模块四</div>
+    <div class="module-title">课堂训练</div>
+  </div>
+  <div class="score-banner">
+    <div>
+      <div style="font-size:11pt;color:#888;">当前得分</div>
+      <div class="score-number" id="scoreVal">0</div>
+    </div>
+    <button class="score-reset" onclick="resetQuiz()">🔄 重新作答</button>
+  </div>
+
+  <!-- 选择题1 -->
+  <div class="exercise" id="q1">
+    <div class="q-text"><strong>1.</strong> 明熹宗爱好木工，将朝政交给宦官处理，此人权倾朝野、人称"九千岁"，他是（　）</div>
+    <div class="options">
+      <label onclick="optClick(this,'A','q1')">A. 魏忠贤</label>
+      <label onclick="optClick(this,'B','q1')">B. 刘瑾</label>
+      <label onclick="optClick(this,'C','q1')">C. 张居正</label>
+      <label onclick="optClick(this,'D','q1')">D. 吴三桂</label>
+    </div>
+    <div class="a" id="ans-p4-q1" style="font-size:14pt;"><strong>答案：A。</strong>明熹宗爱好木工，成年累月沉迷制作木器，朝政全都交给宦官魏忠贤，魏忠贤权倾朝野，人称"九千岁"。刘瑾是明武宗时的宦官；张居正是万历初年内阁首辅；吴三桂是明末驻守山海关的将领。<span class="tag-zhongkao">中考链接</span></div>
+    <button class="ans-btn" onclick="toggleAnswer('ans-p4-q1')">📝 查看解析</button>
+  </div>
+
+  <!-- 选择题2 -->
+  <div class="exercise" id="q2">
+    <div class="q-text"><strong>2.</strong> 万历初年，内阁首辅张居正推行的赋税改革是（　）</div>
+    <div class="options">
+      <label onclick="optClick(this,'A','q2')">A. 均田免粮</label>
+      <label onclick="optClick(this,'B','q2')">B. 一条鞭法</label>
+      <label onclick="optClick(this,'C','q2')">C. 摊丁入亩</label>
+      <label onclick="optClick(this,'D','q2')">D. 两税法</label>
+    </div>
+    <div class="a" id="ans-p4-q2" style="font-size:14pt;"><strong>答案：B。</strong>张居正将田赋、徭役及其他杂税合并，计入田亩，用银两收税，称为"一条鞭法"，简化了税收手续、增加了政府税收。均田免粮是李自成起义口号；摊丁入亩是清朝雍正时期的赋税改革；两税法是唐朝杨炎推行的赋税制度。<span class="tag-value">时空观念</span></div>
+    <button class="ans-btn" onclick="toggleAnswer('ans-p4-q2')">📝 查看解析</button>
+  </div>
+
+  <!-- 选择题3 -->
+  <div class="exercise" id="q3">
+    <div class="q-text"><strong>3.</strong> 李自成起义军提出的口号是（　）</div>
+    <div class="options">
+      <label onclick="optClick(this,'A','q3')">A. 王侯将相宁有种乎</label>
+      <label onclick="optClick(this,'B','q3')">B. 等贵贱，均贫富</label>
+      <label onclick="optClick(this,'C','q3')">C. 均田免粮</label>
+      <label onclick="optClick(this,'D','q3')">D. 替天行道</label>
+    </div>
+    <div class="a" id="ans-p4-q3" style="font-size:14pt;"><strong>答案：C。</strong>李自成针对明朝土地集中和赋税沉重，提出"均田免粮"口号，得到广大农民热烈拥护。"王侯将相宁有种乎"是陈胜吴广起义口号；"等贵贱，均贫富"是北宋农民起义主张；"替天行道"见于《水浒传》及后世起义。<span class="tag-zhongkao">中考链接</span></div>
+    <button class="ans-btn" onclick="toggleAnswer('ans-p4-q3')">📝 查看解析</button>
+  </div>
+
+  <!-- 选择题4 -->
+  <div class="exercise" id="q4">
+    <div class="q-text"><strong>4.</strong> 1644年，在西安建立政权、国号大顺并攻入北京导致明朝灭亡的是（　）</div>
+    <div class="options">
+      <label onclick="optClick(this,'A','q4')">A. 张献忠</label>
+      <label onclick="optClick(this,'B','q4')">B. 皇太极</label>
+      <label onclick="optClick(this,'C','q4')">C. 李自成</label>
+      <label onclick="optClick(this,'D','q4')">D. 吴三桂</label>
+    </div>
+    <div class="a" id="ans-p4-q4" style="font-size:14pt;"><strong>答案：C。</strong>1644年李自成在西安建立政权，国号大顺；随后挥师北上攻入北京，崇祯帝在绝望中自缢，明朝灭亡。张献忠是另一支农民起义领袖；皇太极是后金—大清的君主；吴三桂是降清引清军入关的明将。<span class="tag-value">时空观念</span></div>
+    <button class="ans-btn" onclick="toggleAnswer('ans-p4-q4')">📝 查看解析</button>
+  </div>
+
+  <!-- 选择题5 -->
+  <div class="exercise" id="q5">
+    <div class="q-text"><strong>5.</strong> 1635年定族称为满洲、次年改国号为大清的是（　）</div>
+    <div class="options">
+      <label onclick="optClick(this,'A','q5')">A. 皇太极</label>
+      <label onclick="optClick(this,'B','q5')">B. 努尔哈赤</label>
+      <label onclick="optClick(this,'C','q5')">C. 顺治帝</label>
+      <label onclick="optClick(this,'D','q5')">D. 康熙帝</label>
+    </div>
+    <div class="a" id="ans-p4-q5" style="font-size:14pt;"><strong>答案：A。</strong>皇太极继位后，1635年定族称为满洲，次年（1636年）改国号为大清。努尔哈赤1616年建立的是后金（国号大金）；顺治帝、康熙帝是清朝入关后的皇帝。<span class="tag-value">时空观念</span></div>
+    <button class="ans-btn" onclick="toggleAnswer('ans-p4-q5')">📝 查看解析</button>
+  </div>
+
+  <!-- 材料题1 -->
+  <div class="exercise" id="mq1">
+    <div class="q-text"><strong>材料题1（3则材料对比）</strong> 阅读材料，回答问题：</div>
+    <div class="source-material">材料一：明朝中后期，社会经济虽有明显的发展，但政治日益腐败。皇帝多沉迷享乐，重用宦官，疏于朝政。当时统治集团内部钩心斗角，结党营私，纷争不已。朝政的混乱，造成中央对社会的控制力不断下降，法纪松弛，各级官吏贪赃枉法，对民众百般盘剥。皇族、宦官、官僚、地主等疯狂兼并土地，肆意侵占民田，致使大量农民流离失所。——据教材整理</div>
+    <div class="source-material">材料二：万历初年，内阁首辅张居正在清丈田亩的基础上，将田赋、徭役及其他杂税合并，计入田亩，用银两收税，称为"一条鞭法"。一条鞭法简化了税收手续，减少了地方官吏渔利百姓的行为，政府税收增加，取得了积极成效。——据教材整理</div>
+    <div class="source-material">材料三：张居正还整顿吏治、巩固边防，政治局面为之一新。张居正去世后，明朝的改革举措大多废止。——据教材整理</div>
+    <div class="q-text">（1）据材料一，概括明朝中后期政治腐败的表现及其后果。</div>
+    <div class="q-text">（2）据材料二，指出一条鞭法的内容与积极作用。</div>
+    <div class="q-text">（3）综合三则材料，谈谈张居正改革给后人怎样的启示。</div>
+    <div class="a" id="ans-p4-mat1" style="font-size:14pt;">
+      <p><strong>参考答案：</strong></p>
+      <p>（1）表现：皇帝沉迷享乐、重用宦官、疏于朝政；统治集团钩心斗角、结党营私；法纪松弛、官吏贪赃枉法、盘剥民众。后果：中央对社会的控制力下降，土地兼并严重，大量农民流离失所，社会矛盾尖锐，为明末农民起义埋下根源。</p>
+      <p>（2）内容：在清丈田亩基础上，将田赋、徭役及其他杂税合并，计入田亩，用银两收税。作用：简化税收手续，减少地方官吏渔利百姓的行为，政府税收增加，取得积极成效。</p>
+      <p>（3）启示：改革是解决社会矛盾、推动社会发展的重要途径，顺应时势、勇于任事的改革能取得成效；但改革会触动既得利益，阻力巨大，需要强有力的领导、周密的制度和持续的执行；改革不能因领导者的去留而废止，必须制度化、法治化；今天我们应坚持全面深化改革，以人民利益为出发点。<span class="tag-value">唯物史观</span></p>
+    </div>
+    <button class="ans-btn" onclick="toggleAnswer('ans-p4-mat1');trackMatQ('mat1')">📝 查看答案</button>
+  </div>
+
+  <!-- 材料题2 -->
+  <div class="exercise" id="mq2">
+    <div class="q-text"><strong>材料题2</strong> 阅读材料，回答问题：</div>
+    <div class="source-material">材料一：明朝末年，政治腐败越发严重，国家财政危机深重，朝廷不断加派赋税，民众不堪重负，怨声载道，阶级矛盾异常尖锐。陕西北部一带连年大旱，庄稼颗粒无收，饥民遍野，官府不顾民众死活，催征如故。广大农民再也无法忍受下去，纷纷起义。——据教材整理</div>
+    <div class="source-material">材料二：杀牛羊，备酒浆，开了城门迎闯王，闯王来时不纳粮。朝求升，暮求合（gě），近来贫汉难存活。早早开门拜闯王，管教大小都欢悦。——明末歌谣</div>
+    <div class="source-material">材料三：1644年，清朝统治者进入北京，以北京为都城。清军随后南下，陆续消灭了明朝政权的残余势力和各地反清的力量，逐步建立起对全国的统治。清朝沿袭中原历代王朝的做法，进一步加强中央集权，维护政治上的大一统；在思想文化方面推崇儒家学说，继承历代文化传统。——据教材整理</div>
+    <div class="q-text">（1）据材料一，指出李自成起义爆发的原因。</div>
+    <div class="q-text">（2）材料二反映了民众对起义军怎样的态度？为什么？</div>
+    <div class="q-text">（3）据材料三并结合所学，概括清朝巩固统治的措施。</div>
+    <div class="a" id="ans-p4-mat2" style="font-size:14pt;">
+      <p><strong>参考答案：</strong></p>
+      <p>（1）原因：政治腐败严重、国家财政危机、朝廷不断加派赋税，民众不堪重负；陕西北部连年大旱、庄稼颗粒无收、饥民遍野，官府仍催征如故；阶级矛盾异常尖锐，农民无法忍受纷纷起义。</p>
+      <p>（2）态度：热烈欢迎、衷心拥护（开门迎闯王、欢悦）。原因：李自成提出"均田免粮"口号，满足农民对土地和减免赋税的愿望；军纪严明、不妄杀、不侵占民房、严禁抢掠并发放钱粮；与明朝官府的贪赃盘剥形成鲜明对比，因而深得民心。</p>
+      <p>（3）措施：以北京为都城，清军南下消灭明朝残余势力和反清力量，逐步建立全国统治；沿袭中原历代王朝做法，进一步加强中央集权、维护政治大一统；思想文化上推崇儒家学说、继承历代文化传统，在政治和思想上巩固统治。认识：得民心者得天下，政治清明、关注民生是国家长治久安的基础；统一多民族国家在王朝更替中延续发展。<span class="tag-value">家国情怀</span></p>
+    </div>
+    <button class="ans-btn" onclick="toggleAnswer('ans-p4-mat2');trackMatQ('mat2')">📝 查看答案</button>
+  </div>
+</div>
+
+<!-- ============ page5 知识结构图 ============ -->
+<div class="page-slide" id="page5">
+  <div class="slide-header">
+    <div class="module-num">模块五</div>
+    <div class="module-title">知识结构图</div>
+  </div>
+  <div class="kg-wrap-simple">
+    <div class="kg-title">📊 知识结构 · 因果链</div>
+    <div class="kg-hint-banner">
+      <span class="hint-icon">💡</span>
+      <span>知识结构图已生成。点击下方</span>
+      <span class="hint-click">各节点</span>
+      <span>查看详细解析与考点说明</span>
+    </div>
+    <div class="kg-chain">
+      <div class="kg-node left c1 pulse" onclick="toggleKgDetail(this)">
+        <span class="kg-expand-badge"><span class="badge-arrow">▶</span> 点击展开</span>
+        <span class="kg-icon">🏛️</span><strong>根源：政治腐败</strong>
+        <p>皇帝沉迷享乐、重用宦官；土地兼并、加派赋税</p>
+        <div class="kg-detail"><p>明朝中后期政治日益腐败：皇帝多沉迷享乐、重用宦官、疏于朝政（明武宗宠刘瑾、明熹宗宠魏忠贤），统治集团钩心斗角、结党营私；法纪松弛、官吏贪赃枉法；皇族、宦官、官僚、地主疯狂兼并土地，农民流离失所。中央对社会的控制力不断下降，社会矛盾空前尖锐，这是明朝灭亡的根本原因，也是明末农民起义的深层背景。</p></div>
+      </div>
+      <div class="kg-arrow">⬇️</div>
+      <div class="kg-node right c2 pulse" onclick="toggleKgDetail(this)">
+        <span class="kg-expand-badge"><span class="badge-arrow">▶</span> 点击展开</span>
+        <span class="kg-icon">📜</span><strong>挽救：张居正改革</strong>
+        <p>一条鞭法成效显著，但人亡政息</p>
+        <div class="kg-detail"><p>万历初年内阁首辅张居正推行一条鞭法：清丈田亩基础上将田赋、徭役及杂税合并，计入田亩，用银两收税，简化手续、减少官吏渔利、增加政府税收；还整顿吏治、巩固边防，政治局面为之一新。但他去世后改革大多废止，明朝丧失自我革新的机会，说明改革需要制度保障与持续执行，不能因个人去留而中断。</p></div>
+      </div>
+      <div class="kg-arrow">⬇️</div>
+      <div class="kg-node left c3 pulse" onclick="toggleKgDetail(this)">
+        <span class="kg-expand-badge"><span class="badge-arrow">▶</span> 点击展开</span>
+        <span class="kg-icon">⚔️</span><strong>爆发：李自成起义推翻明朝</strong>
+        <p>"均田免粮"；1644建大顺、攻入北京，明亡</p>
+        <div class="kg-detail"><p>政治腐败、加派赋税、连年灾荒使阶级矛盾尖锐，陕西北部起义爆发。李自成提出"均田免粮"、严明军纪、赈济贫苦，得到农民热烈拥护，队伍迅速壮大。1644年在西安建立大顺政权，随后攻入北京，崇祯帝自缢，明朝灭亡。得民心者得天下，明朝因失去民心而亡，印证了人民群众在历史发展中的重要作用。</p></div>
+      </div>
+      <div class="kg-arrow">⬇️</div>
+      <div class="kg-node right c4 pulse" onclick="toggleKgDetail(this)">
+        <span class="kg-expand-badge"><span class="badge-arrow">▶</span> 点击展开</span>
+        <span class="kg-icon">🏯</span><strong>新局：满洲兴起与清朝统治</strong>
+        <p>1616后金→1635满洲→1636大清→1644入关定都</p>
+        <div class="kg-detail"><p>1616年努尔哈赤统一女真建立后金，1635年皇太极定族称满洲、1636年改国号大清。明朝灭亡后吴三桂降清引清军入关，李自成山海关战败。1644年清朝定都北京，清军南下消灭明朝残余与反清力量，逐步建立全国统治；沿袭中原王朝做法，加强中央集权、推崇儒家学说，在政治和思想上巩固统治。统一多民族国家在王朝更替中延续发展。</p></div>
+      </div>
+    </div>
+    <div class="kg-rules-grid">
+      <div class="kg-rule r1">🔵 根源：政治腐败，社会矛盾尖锐</div>
+      <div class="kg-rule r2">🟠 挽救：张居正一条鞭法，人亡政息</div>
+      <div class="kg-rule r3">🟢 爆发：李自成起义，明朝灭亡</div>
+      <div class="kg-rule r4">🔴 新局：满洲兴起，清朝入关统治</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ page6 结束页 ============ -->
+<div class="page-slide" id="page6">
+  <div class="hero-wrap" style="border-radius:36px; margin:0 -20px 28px;">
+    <div class="hero-unit">第三单元 · 明清时期（至鸦片战争前）：统一多民族封建国家的巩固与发展</div>
+    <h1 style="font-size:22pt;">第17课 · 明朝的灭亡和清朝的建立</h1>
+    <div class="hero-sub" style="margin-top:14px;">✅ 本课学习完成</div>
+  </div>
+  <section class="recap-section">
+    <h2 class="recap-title">📋 核心要点回顾</h2>
+    <div class="recap-grid">
+      <div class="recap-card">
+        <div class="recap-card-num">一</div>
+        <h3>政治腐败与改革</h3>
+        <ul>
+          <li>皇帝沉迷享乐、<strong>重用宦官</strong></li>
+          <li>张居正推行<strong>一条鞭法</strong></li>
+          <li>改革成效显著但<strong>大多废止</strong></li>
+        </ul>
+      </div>
+      <div class="recap-card">
+        <div class="recap-card-num">二</div>
+        <h3>起义与明亡</h3>
+        <ul>
+          <li>李自成"<strong>均田免粮</strong>"</li>
+          <li>1644年西安建<strong>大顺</strong></li>
+          <li>攻入北京，<strong>明朝灭亡</strong></li>
+        </ul>
+      </div>
+      <div class="recap-card">
+        <div class="recap-card-num">三</div>
+        <h3>清朝的建立</h3>
+        <ul>
+          <li>1616后金→1636<strong>大清</strong></li>
+          <li>1644<strong>清军入关</strong>，定都北京</li>
+          <li>加强中央集权，推崇儒学</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <div class="bottom-nav">
+    <div><a href="七下-U3-第16课_明朝的对外关系.html">← 上一课：第16课 明朝的对外关系</a></div>
+    <div><a href="七下导航页.html">🏠 返回导航页</a></div>
+    <div><a href="七下-U3-第18课_清朝的边疆治理.html">下一课：第18课 清朝的边疆治理 →</a></div>
+  </div>
+  <footer>
+    <p>统编版初中历史 · 七年级下册 · 第三单元</p>
+    <p>基于教材内容整理 · 仅供教学参考使用</p>
+  </footer>
+</div>
+
+<!-- ============ 底部翻页导航 ============ -->
+<div class="pg-nav">
+  <button onclick="prevPage()" id="pgPrev">◀ 上一页</button>
+  <div class="pg-dots" id="pgDots">
+    <span class="pg-dot active" onclick="goPage(0)"></span>
+    <span class="pg-dot" onclick="goPage(1)"></span>
+    <span class="pg-dot" onclick="goPage(2)"></span>
+    <span class="pg-dot" onclick="goPage(3)"></span>
+    <span class="pg-dot" onclick="goPage(4)"></span>
+    <span class="pg-dot" onclick="goPage(5)"></span>
+    <span class="pg-dot" onclick="goPage(6)"></span>
+  </div>
+  <span class="pg-counter" id="pgCounter">1/7</span>
+  <button onclick="nextPage()" id="pgNext">下一页 ▶</button>
+</div>
+
+<script>
+/* ===== 6.1 分页导航 ===== */
+var totalPages = 7;
+var currentPage = 0;
+var pgDots = document.querySelectorAll('.pg-dot');
+var pgCounter = document.getElementById('pgCounter');
+var pgPrev = document.getElementById('pgPrev');
+var pgNext = document.getElementById('pgNext');
+
+function goPage(n) {
+  if (n < 0 || n >= totalPages) return;
+  document.getElementById('page' + currentPage).classList.remove('active');
+  pgDots[currentPage].classList.remove('active');
+  currentPage = n;
+  document.getElementById('page' + currentPage).classList.add('active');
+  pgDots[currentPage].classList.add('active');
+  pgCounter.textContent = (currentPage + 1) + '/' + totalPages;
+  pgPrev.disabled = (currentPage === 0);
+  pgNext.disabled = (currentPage === totalPages - 1);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function nextPage() { if (currentPage < totalPages - 1) goPage(currentPage + 1); }
+function prevPage() { if (currentPage > 0) goPage(currentPage - 1); }
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); nextPage(); }
+  else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); prevPage(); }
+  else if (e.key === 'Home') { e.preventDefault(); goPage(0); }
+  else if (e.key === 'End') { e.preventDefault(); goPage(totalPages - 1); }
+});
+pgPrev.disabled = true;
+
+/* ===== 6.2 闯关进度追踪 ===== */
+var stageDone = { sort:false, fill:false, match:false, map:false, flips:false };
+function updateStageProgress() {
+  var stages = ['sort','fill','match','map','flips'];
+  var done = 0;
+  stages.forEach(function(s) { if (stageDone[s]) done++; });
+  var pct = Math.round(done / 5 * 100);
+  var bar = document.getElementById('stageProgressBar');
+  var lbl = document.getElementById('stageProgressLabel');
+  if (bar) bar.style.width = pct + '%';
+  if (lbl) {
+    if (done >= 5) lbl.textContent = '🏆 全部闯关完成！';
+    else lbl.textContent = done + '/5 关完成';
+  }
+}
+
+/* ===== 6.3 学习目标标记 ===== */
+var targetsDone = 0;
+function toggleTarget(el) {
+  el.classList.toggle('done');
+  targetsDone = document.querySelectorAll('.target-item.done').length;
+  if (targetsDone >= 4) document.getElementById('targetsDone').classList.add('show');
+  else document.getElementById('targetsDone').classList.remove('show');
+}
+
+/* ===== 6.4 标签页与手风琴 ===== */
+function switchTabV2(tabId) {
+  document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
+  document.querySelectorAll('.tab-panel').forEach(function(p) { p.classList.remove('active'); });
+  document.getElementById(tabId).classList.add('active');
+  var btns = document.querySelectorAll('.tab-btn');
+  for (var i = 0; i < btns.length; i++) {
+    if (btns[i].getAttribute('onclick').indexOf(tabId) >= 0) { btns[i].classList.add('active'); break; }
+  }
+}
+function toggleAccGrp(id) { var grp = document.getElementById(id); if (grp) grp.classList.toggle('open'); }
+function markMastered(grpId, btn) { btn.classList.add('done'); btn.textContent = '✅ 已掌握'; }
+
+/* ===== 6.5 答案显隐 + 选择题计分 ===== */
+function toggleAnswer(id) {
+  var el = document.getElementById(id);
+  if (el) {
+    el.classList.toggle('show');
+    var btn = el.previousElementSibling;
+    while (btn && btn.tagName !== 'BUTTON') { btn = btn.previousElementSibling; }
+    if (btn && btn.classList.contains('ans-btn')) {
+      btn.textContent = el.classList.contains('show') ? '隐藏答案' : (btn.getAttribute('data-orig') || '显示答案');
+    }
+  }
+}
+var correctAnswers = { q1:'A', q2:'B', q3:'C', q4:'C', q5:'A' };
+var mcDone = {};
+var matDone = {};
+var score = 0;
+function updateScore() { document.getElementById('scoreVal').textContent = score; }
+function optClick(el, opt, qid) {
+  if (mcDone[qid]) return;
+  var correct = correctAnswers[qid];
+  var opts = el.parentElement.querySelectorAll('label');
+  opts.forEach(function(o) {
+    o.classList.add('disabled');
+    var oText = o.textContent.trim().charAt(0);
+    if (oText === correct) { o.classList.add('correct'); }
+    else if (o === el) { o.classList.add('wrong'); }
+  });
+  mcDone[qid] = true;
+  if (opt === correct) score++;
+  updateScore();
+}
+function trackMatQ(id) {
+  if (matDone[id]) return;
+  matDone[id] = true; score++; updateScore();
+}
+function resetQuiz() {
+  mcDone = {}; matDone = {}; score = 0; updateScore();
+  document.querySelectorAll('.exercise').forEach(function(ex) {
+    ex.querySelectorAll('label').forEach(function(l) { l.classList.remove('disabled','correct','wrong'); });
+    ex.querySelectorAll('.a').forEach(function(a) { a.classList.remove('show'); });
+  });
+}
+
+/* ===== 6.6 栏目筛选 ===== */
+function filterCol(cat, chip) {
+  document.querySelectorAll('.filter-chip').forEach(function(c) { c.classList.remove('active'); });
+  chip.classList.add('active');
+  document.querySelectorAll('.col-box').forEach(function(box) {
+    if (cat === 'all' || box.getAttribute('data-cat') === cat) { box.classList.remove('filtered-out'); }
+    else { box.classList.add('filtered-out'); }
+  });
+}
+function toggleColBox(header) { header.parentElement.classList.toggle('open'); }
+
+/* ===== 6.7 拖拽排序（IIFE） ===== */
+(function initDragSort() {
+  var items = document.querySelectorAll('#sortPool1 .sort-item');
+  var slots = document.querySelectorAll('#page1 .sort-slot');
+  items.forEach(function(item) {
+    item.addEventListener('dragstart', function(e) {
+      e.dataTransfer.setData('text/plain', item.getAttribute('data-sortkey'));
+      item.classList.add('dragging');
+    });
+    item.addEventListener('dragend', function() { item.classList.remove('dragging'); });
+  });
+  slots.forEach(function(slot) {
+    slot.addEventListener('dragover', function(e) { e.preventDefault(); slot.classList.add('drag-over'); });
+    slot.addEventListener('dragleave', function() { slot.classList.remove('drag-over'); });
+    slot.addEventListener('drop', function(e) {
+      e.preventDefault(); slot.classList.remove('drag-over');
+      var key = e.dataTransfer.getData('text/plain');
+      if (slot.querySelector('.sort-item')) {
+        var old = slot.querySelector('.sort-item');
+        old.classList.remove('placed');
+        document.getElementById('sortPool1').appendChild(old);
+      }
+      var item = document.getElementById('item_' + key);
+      if (item) { slot.appendChild(item); item.classList.add('placed'); slot.classList.add('filled'); }
+    });
+    slot.addEventListener('click', function() {
+      var item = this.querySelector('.sort-item');
+      if (item && !item.classList.contains('dragging')) {
+        item.classList.remove('placed');
+        this.classList.remove('filled');
+        document.getElementById('sortPool1').appendChild(item);
+      }
+    });
+  });
+  var pool = document.getElementById('sortPool1');
+  pool.addEventListener('dragover', function(e) { e.preventDefault(); });
+  pool.addEventListener('drop', function(e) {
+    e.preventDefault();
+    var key = e.dataTransfer.getData('text/plain');
+    var item = document.getElementById('item_' + key);
+    if (item && item.classList.contains('placed')) {
+      item.classList.remove('placed');
+      var parentSlot = item.parentElement;
+      if (parentSlot.classList.contains('sort-slot')) { parentSlot.classList.remove('filled'); }
+      pool.appendChild(item);
+    }
+  });
+})();
+function checkSort() {
+  var correctOrder = ['kJiangli','kHoujin','kManzhou','kDaqing','kDashun','kQingguan'];
+  var slots = document.querySelectorAll('#page1 .sort-slot');
+  var result = document.getElementById('sortResult');
+  var allFilled = true;
+  var allCorrect = true;
+  slots.forEach(function(slot, i) {
+    var item = slot.querySelector('.sort-item');
+    if (!item) { allFilled = false; allCorrect = false; return; }
+    if (item.getAttribute('data-sortkey') === correctOrder[i]) {
+      slot.classList.add('correct'); slot.classList.remove('wrong');
+    } else {
+      slot.classList.add('wrong'); slot.classList.remove('correct');
+      allCorrect = false;
+    }
+  });
+  if (!allFilled) {
+    result.textContent = '❌ 请先将所有卡片拖入槽位';
+    result.className = 'sort-result show fail';
+    return;
+  }
+  if (allCorrect) {
+    result.textContent = '✅ 完全正确！';
+    result.className = 'sort-result show pass';
+    stageDone.sort = true;
+    updateStageProgress();
+    document.getElementById('stageSortDone').classList.add('show');
+  } else {
+    result.textContent = '❌ 顺序不对，请重试';
+    result.className = 'sort-result show fail';
+  }
+}
+
+/* ===== 6.8 填空填词 ===== */
+function checkFillBlanks() {
+  var inputs = document.querySelectorAll('#fillBlanks .fill-input');
+  var allCorrect = true;
+  inputs.forEach(function(inp) {
+    var answer = inp.getAttribute('data-answer');
+    var val = inp.value.trim();
+    if (val === answer) { inp.classList.add('correct'); inp.classList.remove('wrong'); }
+    else { inp.classList.add('wrong'); inp.classList.remove('correct'); allCorrect = false; }
+  });
+  var result = document.getElementById('fillResult');
+  if (allCorrect) {
+    result.textContent = '✅ 完全正确！';
+    result.className = 'sort-result show pass';
+    stageDone.fill = true;
+    updateStageProgress();
+    document.getElementById('stageFillDone').classList.add('show');
+  } else {
+    result.textContent = '❌ 有错误，请检查';
+    result.className = 'sort-result show fail';
+  }
+}
+
+/* ===== 6.9 连线匹配（左 selectMatch，右 pairMatch） ===== */
+var selectedLeft = null;
+var matchedPairs = [];
+function selectMatch(el) {
+  if (el.classList.contains('matched')) return;
+  document.querySelectorAll('.match-left.selected').forEach(function(e) { e.classList.remove('selected'); });
+  el.classList.add('selected');
+  selectedLeft = el;
+}
+function pairMatch(el) {
+  if (!selectedLeft) return;
+  if (el.classList.contains('matched')) return;
+  var leftCat = selectedLeft.getAttribute('data-match');
+  var rightCat = el.getAttribute('data-match');
+  if (leftCat === rightCat) {
+    selectedLeft.classList.add('matched');
+    selectedLeft.classList.remove('selected');
+    el.classList.add('matched');
+    matchedPairs.push(leftCat);
+    selectedLeft = null;
+    if (matchedPairs.length >= 5) {
+      document.getElementById('matchResult').textContent = '✅ 全部配对正确！';
+      document.getElementById('matchResult').className = 'sort-result show pass';
+      stageDone.match = true;
+      updateStageProgress();
+      document.getElementById('stageMatchDone').classList.add('show');
+    }
+  } else {
+    document.getElementById('matchResult').textContent = '❌ 配对不正确，请重试';
+    document.getElementById('matchResult').className = 'sort-result show fail';
+  }
+}
+
+/* ===== 6.10 地图标注（IIFE） ===== */
+(function initMapMarkers() {
+  var markers = document.querySelectorAll('#mapContainer .map-marker');
+  var found = {};
+  markers.forEach(function(m) {
+    m.addEventListener('click', function() {
+      var pt = m.getAttribute('data-point');
+      if (found[pt]) return;
+      m.setAttribute('fill', 'rgba(39,174,96,0.8)');
+      m.setAttribute('stroke', '#27ae60');
+      found[pt] = true;
+      var checkItems = document.querySelectorAll('#mapChecklist .map-check-item');
+      checkItems.forEach(function(ci) {
+        if (ci.getAttribute('data-point') === pt) ci.classList.add('done');
+      });
+      var allFound = document.querySelectorAll('#mapChecklist .map-check-item.done').length;
+      var total = document.querySelectorAll('#mapChecklist .map-check-item').length;
+      if (allFound >= total) {
+        stageDone.map = true;
+        updateStageProgress();
+        document.getElementById('stageMapDone').classList.add('show');
+      }
+    });
+    m.style.cursor = 'pointer';
+  });
+})();
+
+/* ===== 6.11 翻转卡 ===== */
+function flipCard(el) {
+  el.classList.toggle('flipped');
+  var total = document.querySelectorAll('.flash-card').length;
+  var flipped = document.querySelectorAll('.flash-card.flipped').length;
+  if (total > 0 && flipped >= total) {
+    stageDone.flips = true;
+    updateStageProgress();
+    var doneEl = document.getElementById('stageFlipsDone');
+    if (doneEl) doneEl.classList.add('show');
+  }
+}
+
+/* ===== 6.12 知识结构图展开 ===== */
+function toggleKgDetail(node) {
+  node.classList.toggle('expanded');
+  var badge = node.querySelector('.kg-expand-badge');
+  if (badge) {
+    var arrow = badge.querySelector('.badge-arrow');
+    if (node.classList.contains('expanded')) {
+      if (arrow) arrow.textContent = '▼';
+      badge.childNodes[badge.childNodes.length-1].textContent = ' 收起详情';
+    } else {
+      if (arrow) arrow.textContent = '▶';
+      badge.childNodes[badge.childNodes.length-1].textContent = ' 点击展开';
+    }
+  }
+}
+
+/* ===== 6.13 deep-card 折叠 IIFE（v2.1.1 修复版） ===== */
+(function(){
+  var cards = document.querySelectorAll('.deep-card');
+  cards.forEach(function(card){
+    var hd = card.querySelector('.deep-card-hd');
+    var bd = card.querySelector('.deep-card-bd');
+    if (hd && bd) {
+      hd.removeAttribute('onclick');
+      hd.addEventListener('click', function(e) {
+        e.stopPropagation();
+        bd.classList.toggle('show');
+        hd.classList.toggle('active');
+      });
+    }
+  });
+})();
+</script>
+</body>
+</html>
