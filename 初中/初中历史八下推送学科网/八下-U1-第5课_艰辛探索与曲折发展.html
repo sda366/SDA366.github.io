@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>八下 第5课 艰辛探索与曲折发展</title>
+<style>
+/* ========== CSS 变量（11个，v2.1.2 四关版） ========== */
+:root {
+  --primary: #7c6cf0;
+  --primary-dark: #3d2b8c;
+  --primary-light: #b3a8ff;
+  --bg: #f5f3ff;
+  --bg-card: #faf8ff;
+  --border: #dcd4f5;
+  --green: #27ae60;
+  --red: #e74c3c;
+  --orange: #f39c12;
+  --blue: #3498db;
+  --purple: #8e44ad;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: "SimHei","Microsoft YaHei","PingFang SC",sans-serif;
+  font-size: 14pt;
+  background: var(--bg);
+  color: #333;
+  line-height: 1.75;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 20px 80px;
+  overflow-x: hidden;
+}
+
+/* ========== 分页幻灯片系统 ========== */
+.page-slide { display: none; min-height: calc(100vh - 80px); padding-top: 10px; animation: slideIn 0.35s ease; }
+.page-slide.active { display: block; }
+@keyframes slideIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+.slide-header { text-align: center; padding: 14px 0 10px; margin-bottom: 16px; border-bottom: 2px solid var(--border); }
+.slide-header .module-num { font-size: 12pt; color: var(--primary); font-weight: 700; letter-spacing: 2px; }
+.slide-header .module-title { font-size: 18pt; color: var(--primary-dark); font-weight: 700; margin-top: 4px; }
+
+/* ========== 底部翻页导航 ========== */
+.pg-nav {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 9999;
+  background: #fff; box-shadow: 0 -2px 16px rgba(124,108,240,0.12);
+  display: flex; align-items: center; justify-content: center; gap: 14px;
+  padding: 8px 16px; height: 52px;
+}
+.pg-nav button {
+  background: var(--primary); color: #fff; border: none; border-radius: 18px;
+  padding: 6px 16px; font-size: 13pt; cursor: pointer; transition: all 0.2s; white-space: nowrap;
+}
+.pg-nav button:hover { background: #5a4ac7; transform: scale(1.05); }
+.pg-nav button:disabled { background: #ccc; cursor: not-allowed; transform: none; }
+.pg-nav .pg-dots { display: flex; gap: 8px; align-items: center; }
+.pg-nav .pg-dot { width: 12px; height: 12px; border-radius: 50%; background: #dcd4f5; cursor: pointer; transition: all 0.25s; }
+.pg-nav .pg-dot.active { background: var(--primary); transform: scale(1.3); }
+.pg-nav .pg-dot:hover:not(.active) { background: var(--primary-light); }
+.pg-nav .pg-counter { font-size: 13pt; font-weight: 700; color: var(--primary-dark); min-width: 40px; text-align: center; }
+
+/* ========== 封面页 ========== */
+.hero-wrap { background: linear-gradient(135deg,#3d2b8c,#5a4ac7,#7c6cf0); padding: 36px 20px 30px; text-align: center; color: #fff; border-radius: 0 0 36px 36px; box-shadow: 0 6px 30px rgba(61,43,140,0.20); margin: 0 -20px 28px; }
+.hero-wrap .hero-unit { font-size: 13pt; opacity: 0.82; letter-spacing: 2px; font-weight: 300; margin-bottom: 10px; }
+.hero-wrap h1 { font-size: 26pt; margin: 10px 0 8px; font-weight: 700; letter-spacing: 3px; color: #fff; }
+.hero-wrap .hero-sub { font-size: 14pt; opacity: 0.85; letter-spacing: 2px; font-weight: 300; }
+.learn-target { background: linear-gradient(135deg, #f0edff, #e0daff); border-radius: 12px; padding: 20px 24px; margin-bottom: 24px; border: 1px solid var(--border); }
+.learn-target h3 { color: var(--primary-dark); font-size: 16pt; margin-bottom: 12px; }
+.learn-target .target-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; }
+.learn-target .target-item { font-size: 13.5pt; padding: 6px 8px; border-bottom: 1px dashed var(--border); cursor: pointer; transition: all 0.2s; border-radius: 6px; }
+.learn-target .target-item:hover { background: rgba(124,108,240,0.08); }
+.learn-target .target-item.done { opacity: 0.45; text-decoration: line-through; color: #999; background: rgba(39,174,96,0.06); }
+.start-btn { display: block; margin: 20px auto 10px; background: linear-gradient(135deg, #7c6cf0, #5a4ac7); color: #fff; border: none; border-radius: 24px; padding: 12px 36px; font-size: 16pt; font-weight: 700; cursor: pointer; transition: all 0.25s; box-shadow: 0 4px 14px rgba(124,58,237,0.30); }
+.start-btn:hover { transform: scale(1.05); box-shadow: 0 6px 20px rgba(124,58,237,0.40); }
+
+/* ========== 标签页 ========== */
+.tab-bar { display: flex; gap: 0; margin-bottom: 0; border-radius: 12px 12px 0 0; overflow: hidden; }
+.tab-btn { flex: 1; padding: 14px 8px; font-size: 14pt; font-weight: 700; border: none; cursor: pointer; text-align: center; transition: all 0.25s; background: #e8e0ff; color: #5a4ac7; letter-spacing: 1px; }
+.tab-btn.active { background: linear-gradient(135deg, #7c6cf0, #5a4ac7); color: #fff; }
+.tab-btn:hover:not(.active) { background: #d5cef0; }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* ========== 闯关进度条 ========== */
+.stage-progress-wrap { background: #e8e0ff; border-radius: 10px; padding: 10px 14px; margin-bottom: 16px; }
+.stage-progress-bar-bg { background: #fff; border-radius: 6px; height: 8px; overflow: hidden; margin: 6px 0; }
+.stage-progress-bar-fill { background: linear-gradient(90deg,#7c6cf0,#5a4ac7); height: 100%; border-radius: 6px; transition: width 0.5s ease; width: 0%; }
+.stage-progress-text { display: flex; justify-content: space-between; font-size: 11pt; color: #888; }
+.stage-progress-text strong { color: var(--primary-dark); }
+.challenge-title { text-align: center; font-size: 14pt; font-weight: 700; color: var(--primary-dark); margin: 10px 0; padding: 8px; background: #f0edff; border-radius: 10px; }
+
+/* ========== 知识卡片组件 ========== */
+.timeline-bar { background: #f0edff; border-radius: 8px; padding: 8px 16px; font-size: 12pt; color: #5a4ac7; text-align: center; margin-bottom: 12px; letter-spacing: 1px; }
+.kp-card { background: var(--bg-card); border-left: 4px solid var(--primary); border-radius: 0 10px 10px 0; padding: 18px 22px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(124,108,240,0.08); }
+.kp-card h3 { color: var(--primary-dark); font-size: 16pt; margin-bottom: 10px; }
+.kp-card ul { padding-left: 22px; } .kp-card li { margin: 6px 0; font-size: 14pt; }
+.link-bar { border: 2px dashed #d5cef0; border-radius: 10px; padding: 12px 16px; margin-top: 14px; background: #faf8ff; font-size: 13pt; color: #5a4ac7; }
+.kwd { background: #ffeb3b; padding: 1px 4px; border-radius: 3px; }
+.tag-zhongkao { background: #f39c12; color: #fff; border-radius: 12px; padding: 2px 10px; font-size: 11pt; display: inline-block; margin-right: 4px; }
+.tag-value { background: #e74c3c; color: #fff; border-radius: 12px; padding: 2px 10px; font-size: 11pt; display: inline-block; margin-right: 4px; }
+.tag-soc { background: #3498db; color: #fff; border-radius: 12px; padding: 2px 10px; font-size: 11pt; display: inline-block; margin-right: 4px; }
+
+/* ========== 手风琴 + deep-card ========== */
+.acc-group { margin-bottom: 16px; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+.acc-group-hd { display: flex; justify-content: space-between; align-items: center; padding: 16px 22px; cursor: pointer; user-select: none; transition: all 0.25s; }
+.acc-group-hd.pt1 { background: linear-gradient(135deg, #3498db, #5dade2); }
+.acc-group-hd.pt2 { background: linear-gradient(135deg, #e67e22, #f0ad4e); }
+.acc-group-hd.pt3 { background: linear-gradient(135deg, #8e44ad, #a569bd); }
+.acc-group-hd h3 { color: #fff; font-size: 15pt; margin: 0; }
+.acc-group-hd .acc-arrow { color: #fff; font-size: 18pt; transition: transform 0.3s; }
+.acc-group.open .acc-arrow { transform: rotate(180deg); }
+.acc-group-bd { display: none; background: #fff; border: 1px solid #eee; border-top: none; }
+.acc-group.open .acc-group-bd { display: block; }
+.acc-mastered { display: flex; justify-content: flex-end; padding: 10px 22px; background: #faf8ff; border-top: 1px solid #eee; }
+.acc-mastered button { background: var(--green); color: #fff; border: none; border-radius: 16px; padding: 6px 16px; font-size: 12pt; cursor: pointer; transition: all 0.2s; }
+.acc-mastered button:hover { transform: scale(1.05); }
+.acc-mastered button.done { background: #ccc; pointer-events: none; }
+.deep-card { margin: 10px 18px 10px; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
+.deep-card-hd { background: linear-gradient(135deg, #e67e22, #f0ad4e); color: #fff; padding: 10px 16px; font-size: 13.5pt; font-weight: 700; cursor: pointer; user-select: none; }
+.deep-card-bd { display: none; background: #fff; padding: 14px 18px; border: 1px solid #eee; border-top: none; font-size: 13pt; }
+.deep-card-bd.show { display: block; }
+.deep-card-bd p { margin: 6px 0; }
+.diff-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13pt; }
+.diff-table th { background: linear-gradient(135deg, #7c6cf0, #5a4ac7); color: #fff; padding: 10px 12px; text-align: center; }
+.diff-table td { padding: 8px 12px; border: 1px solid var(--border); text-align: center; }
+.diff-table tr:nth-child(even) { background: #faf8ff; }
+
+/* ========== Page3 栏目筛选系统 ========== */
+.filter-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+.filter-chip { padding: 6px 14px; border: 2px solid var(--border); border-radius: 20px; background: #fff; font-size: 12pt; cursor: pointer; transition: all 0.2s; font-weight: 600; color: #5a4ac7; }
+.filter-chip:hover { border-color: var(--primary); background: #f0edff; }
+.filter-chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.col-box { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 18px; box-shadow: 0 2px 8px rgba(124,108,240,0.06); transition: all 0.3s; }
+.col-box.filtered-out { display: none; }
+.col-header { background: linear-gradient(135deg, #7c6cf0, #5a4ac7); color: #fff; padding: 10px 20px; font-size: 15pt; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+.col-header .col-toggle { font-size: 16pt; transition: transform 0.3s; }
+.col-box.open .col-toggle { transform: rotate(180deg); }
+.col-body { display: none; padding: 16px 20px; background: #fff; font-size: 13.5pt; }
+.col-box.open .col-body { display: block; }
+.col-body p { margin: 6px 0; }
+
+/* ========== Page4 课堂训练 ========== */
+.score-banner { background: linear-gradient(135deg, #f0edff, #e0daff); border-radius: 12px; padding: 14px 20px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; border: 1px solid var(--border); }
+.score-number { font-size: 22pt; font-weight: 700; color: var(--primary-dark); }
+.score-reset { background: transparent; border: 2px solid var(--primary); color: var(--primary); border-radius: 16px; padding: 4px 14px; font-size: 12pt; cursor: pointer; transition: all 0.2s; }
+.score-reset:hover { background: var(--primary); color: #fff; }
+.exercise { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px; margin-bottom: 18px; }
+.q-text { font-size: 14pt; margin: 10px 0 6px; }
+.options label { display: block; padding: 8px 14px; margin: 4px 0; border: 1px solid var(--border); border-radius: 8px; cursor: pointer; font-size: 14pt; transition: all 0.2s; background: #faf8ff; }
+.options label:hover { background: #f0edff; border-color: var(--primary); }
+.options label.disabled { pointer-events: none; }
+.options label.correct { background: #d4efdf; border-color: var(--green); color: var(--green); font-weight: 700; }
+.options label.wrong { background: #fadbd8; border-color: var(--red); color: var(--red); }
+.source-material { border-left: 4px solid var(--primary); padding: 8px 14px; margin: 8px 0; background: #faf8ff; font-size: 13pt; }
+.source-ref { text-align: right; color: #888; font-size: 10pt; margin-bottom: 8px; }
+
+/* ========== 答案区（通用） ========== */
+.a { display: none; background: #f0edff; border: 1px solid #d5cef0; border-radius: 8px; padding: 12px 16px; margin: 10px 0; font-size: 14pt; }
+.a.show { display: block; }
+.a p { margin: 5px 0; }
+.ans-btn { background: var(--primary); color: #fff; border: none; border-radius: 20px; padding: 6px 18px; font-size: 12pt; cursor: pointer; margin: 6px 0; transition: all 0.2s; }
+.ans-btn:hover { transform: scale(1.05); background: #5a4ac7; }
+
+/* ========== Page5 知识结构图 ========== */
+.kg-wrap-simple { background: #fff; border-radius: 14px; padding: 24px; max-width: 700px; margin: 0 auto; box-shadow: 0 2px 12px rgba(124,108,240,0.08); }
+.kg-title { text-align: center; font-size: 17pt; font-weight: 700; color: var(--primary-dark); margin-bottom: 20px; }
+.kg-chain { display: flex; flex-direction: column; align-items: center; }
+.kg-node { width: 90%; border-radius: 12px; padding: 16px 20px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.06); cursor: pointer; transition: all 0.3s; position: relative; }
+.kg-node:hover { transform: scale(1.03); box-shadow: 0 4px 20px rgba(124,108,240,0.25); }
+.kg-node:active { transform: scale(0.98); }
+.kg-node.left { align-self: flex-start; } .kg-node.right { align-self: flex-end; }
+.kg-node.c1 { background: #e8e0ff; border: 2px solid #7c6cf0; }
+.kg-node.c2 { background: #fff3e0; border: 2px solid #f0ad4e; }
+.kg-node.c3 { background: #e0f2e9; border: 2px solid #27ae60; }
+.kg-node.c4 { background: #fdecea; border: 2px solid #e74c3c; }
+.kg-node strong { display: block; font-size: 14pt; margin: 6px 0; }
+.kg-node p { font-size: 12pt; color: #555; margin: 4px 0; }
+.kg-icon { font-size: 22pt; }
+.kg-arrow { font-size: 20pt; color: var(--primary); margin: 4px 0; }
+@keyframes kgPulse { 0%, 100% { box-shadow: 0 2px 8px rgba(0,0,0,0.06); } 50% { box-shadow: 0 2px 20px rgba(124,108,240,0.18); } }
+.kg-node.pulse { animation: kgPulse 3s ease-in-out infinite; }
+.kg-expand-badge { position: absolute; top: -10px; right: -8px; background: var(--primary); color: #fff; font-size: 11pt; font-weight: 600; padding: 3px 10px 3px 8px; border-radius: 12px; box-shadow: 0 2px 8px rgba(124,108,240,0.35); white-space: nowrap; transition: all 0.3s; z-index: 2; }
+.kg-expand-badge .badge-arrow { display: inline-block; margin-right: 3px; transition: transform 0.3s; }
+.kg-node.expanded .kg-expand-badge { background: #27ae60; box-shadow: 0 2px 8px rgba(39,174,96,0.35); }
+.kg-node.expanded .kg-expand-badge .badge-arrow { transform: rotate(180deg); }
+.kg-detail { max-height: 0; overflow: hidden; font-size: 12pt; color: #666; margin-top: 0; padding-top: 0; border-top: none; transition: all 0.4s ease; }
+.kg-node.expanded .kg-detail { max-height: 300px; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #ddd; }
+.kg-node.expanded { animation: none; }
+.kg-hint-banner { background: linear-gradient(135deg, #e8e0ff, #f3e8ff); border: 1.5px dashed var(--primary); border-radius: 10px; padding: 10px 18px; margin-bottom: 18px; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 13pt; font-weight: 600; color: var(--primary-dark); }
+.kg-hint-banner .hint-click { display: inline-block; background: var(--primary); color: #fff; padding: 2px 10px; border-radius: 10px; font-size: 12pt; margin: 0 4px; }
+.kg-rules-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+.kg-rule { padding: 10px 14px; border-radius: 10px; font-size: 12.5pt; text-align: center; font-weight: 600; }
+.kg-rule.r1 { background: #e8e0ff; color: #5a4ac7; }
+.kg-rule.r2 { background: #fff3e0; color: #e67e22; }
+.kg-rule.r3 { background: #e0f2e9; color: #27ae60; }
+.kg-rule.r4 { background: #fdecea; color: #e74c3c; }
+
+/* ========== 四关交互组件 ========== */
+/* ① 拖拽排序 */
+.sort-pool { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; justify-content: center; }
+.sort-item { padding: 8px 16px; background: #fff; border: 2px solid var(--primary); border-radius: 10px; cursor: grab; font-weight: 700; font-size: 13pt; color: #5a4ac7; user-select: none; transition: all 0.2s; }
+.sort-item:active { cursor: grabbing; }
+.sort-item.dragging { opacity: 0.35; }
+.sort-item.placed { background: #e0daff; cursor: default; pointer-events: none; opacity: 0.6; }
+.sort-slots { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; justify-content: center; }
+.sort-slot { min-width: 90px; min-height: 46px; border: 2px dashed #dcd4f5; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 12pt; transition: all 0.2s; background: #faf8ff; position: relative; }
+.sort-slot.filled { border-style: solid; background: #f0edff; }
+.sort-slot.correct { border-color: var(--green); background: #d4efdf; }
+.sort-slot.wrong { border-color: var(--red); background: #fadbd8; }
+.sort-slot .slot-label { position: absolute; top: -20px; font-size: 10pt; color: #999; white-space: nowrap; }
+.sort-check-btn { display: block; margin: 10px auto; }
+.sort-result { display: none; text-align: center; padding: 8px; border-radius: 8px; margin-top: 8px; font-weight: 700; font-size: 13pt; }
+.sort-result.show { display: block; }
+.sort-result.pass { background: #d4efdf; color: var(--green); border: 1px solid var(--green); }
+.sort-result.fail { background: #fadbd8; color: var(--red); border: 1px solid var(--red); }
+/* ② 填空填词 */
+.fill-blank-wrap { margin: 14px 0; }
+.fill-blank-row { display: flex; align-items: center; margin: 8px 0; font-size: 13pt; flex-wrap: wrap; gap: 6px; }
+.fill-input { width: 110px; padding: 8px 12px; border: 2px solid #dcd4f5; border-radius: 8px; font-size: 13pt; text-align: center; transition: all 0.2s; background: #faf8ff; }
+.fill-input:focus { border-color: var(--primary); outline: none; box-shadow: 0 0 0 3px rgba(124,108,240,0.15); }
+.fill-input.correct { border-color: var(--green); background: #d4efdf; color: var(--green); font-weight: 700; }
+.fill-input.wrong { border-color: var(--red); background: #fadbd8; color: var(--red); }
+/* ③ 连线匹配 */
+.match-area { background: #faf8ff; border-radius: 12px; padding: 16px; margin: 12px 0; border: 1px solid var(--border); }
+.match-cols { display: flex; gap: 30px; justify-content: center; flex-wrap: wrap; }
+.match-col { display: flex; flex-direction: column; gap: 8px; min-width: 110px; }
+.match-col-label { text-align: center; font-weight: 700; font-size: 12pt; color: var(--primary-dark); margin-bottom: 4px; }
+.match-item { padding: 10px 14px; border-radius: 10px; font-size: 12pt; cursor: pointer; transition: all 0.2s; border: 2px solid #dcd4f5; background: #fff; text-align: center; }
+.match-item.selected { border-color: var(--primary); background: #f0edff; box-shadow: 0 0 0 3px rgba(124,108,240,0.2); }
+.match-item.matched { border-color: var(--green); background: #d4efdf; color: var(--green); cursor: default; opacity: 0.75; }
+/* ④ 翻转卡 */
+.flash-section { margin: 18px 0; }
+.flash-section-title { text-align: center; font-size: 13pt; color: var(--primary-dark); margin-bottom: 10px; font-weight: 700; }
+.flash-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; }
+.flash-card { perspective: 700px; height: 140px; cursor: pointer; }
+.flash-inner { position: relative; width: 100%; height: 100%; transition: transform 0.5s; transform-style: preserve-3d; }
+.flash-card.flipped .flash-inner { transform: rotateY(180deg); }
+.flash-front, .flash-back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 12px; display: flex; align-items: center; justify-content: center; padding: 10px; font-size: 11pt; text-align: center; }
+.flash-front { background: linear-gradient(135deg,#7c6cf0,#5a4ac7); color: #fff; font-weight: 700; }
+.flash-back { background: #fff; color: #333; transform: rotateY(180deg); border: 2px solid var(--primary); font-size: 10.5pt; line-height: 1.5; }
+/* 关卡通过动画 */
+.stage-done { display: none; background: linear-gradient(135deg,#d4efdf,#a9dfbf); border: 2px solid var(--green); border-radius: 14px; padding: 14px 18px; margin: 12px 0; text-align: center; font-size: 14pt; font-weight: 700; color: var(--green); animation: fadeInUp 0.4s ease; }
+.stage-done.show { display: block; }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ========== 结束页 ========== */
+.recap-section { margin-bottom: 24px; }
+.recap-title { text-align: center; font-size: 17pt; font-weight: 700; color: var(--primary-dark); margin-bottom: 16px; }
+.recap-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.recap-card { background: #fff; border-radius: 14px; padding: 20px 16px 14px; border: 1px solid var(--border); box-shadow: 0 3px 12px rgba(124,108,240,0.08); position: relative; text-align: left; }
+.recap-card-num { position: absolute; top: -12px; left: 16px; width: 28px; height: 28px; border-radius: 50%; background: var(--primary); color: #fff; font-size: 14pt; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.recap-card h3 { font-size: 14pt; font-weight: 700; color: var(--primary-dark); margin: 4px 0 10px; padding-bottom: 8px; border-bottom: 2px solid var(--primary-light); }
+.recap-card ul { list-style: none; padding: 0; }
+.recap-card ul li { font-size: 12.5pt; line-height: 1.7; padding: 4px 0 4px 18px; position: relative; color: #444; }
+.recap-card ul li::before { content: '\25B8'; position: absolute; left: 0; top: 4px; color: var(--primary); font-size: 10pt; }
+.recap-card ul li strong { color: var(--primary-dark); }
+.bottom-nav { display: flex; justify-content: space-between; align-items: center; background: #fff; padding: 14px 20px; margin: 20px 0; border-radius: 12px; box-shadow: 0 2px 10px rgba(124,108,240,0.08); font-size: 12pt; }
+.bottom-nav a { color: #5a4ac7; text-decoration: none; }
+.bottom-nav a.disabled { color: #a89fc4; pointer-events: none; cursor: default; }
+.bottom-nav .nav-center { font-weight: 700; color: var(--primary-dark); }
+footer { text-align: center; padding: 20px 0 10px; border-top: 2px solid var(--border); margin-top: 24px; font-size: 12pt; color: #999; }
+footer p { margin: 4px 0; }
+
+/* ========== 响应式 ========== */
+@media (max-width: 680px) {
+  .recap-grid { grid-template-columns: 1fr; }
+  .flash-grid { grid-template-columns: 1fr 1fr; }
+  .learn-target .target-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============ page0 封面 ============ -->
+<div class="page-slide active" id="page0">
+  <div class="hero-wrap">
+    <div class="hero-unit">第二单元 · 社会主义建设道路的探索</div>
+    <h1>第5课 · 艰辛探索与曲折发展</h1>
+    <div class="hero-sub">统编版初中历史　八年级下册</div>
+  </div>
+  <div class="learn-target" id="learnTargets">
+    <h3>🎯 学习目标（点击标记已了解 → 闯关解锁知识要点）</h3>
+    <div class="target-grid">
+      <div class="target-item" onclick="toggleTarget(this)" data-id="t1">🕐 <strong>时空观念：</strong>识记1956年《论十大关系》与中共八大、1958年总路线及"大跃进"和人民公社化运动、1961年八字方针、1964年"四个现代化"、1966—1976年"文化大革命"等时间节点</div>
+      <div class="target-item" onclick="toggleTarget(this)" data-id="t2">📜 <strong>史料实证：</strong>依据中共八大关于我国社会主要矛盾的决议、"双百"方针手迹与相关史事材料，说明探索的良好开端与艰辛曲折</div>
+      <div class="target-item" onclick="toggleTarget(this)" data-id="t3">🔍 <strong>历史解释：</strong>理解"良好开端"与"曲折失误"的辩证关系，分析"文化大革命"的严重危害及主要教训，认识探索中国社会主义建设道路的艰巨性</div>
+      <div class="target-item" onclick="toggleTarget(this)" data-id="t4">❤️ <strong>家国情怀：</strong>感悟老一辈革命家和广大人民群众在极端困难条件下坚持斗争、艰苦奋斗的精神，理解"历史总是在跌宕起伏的曲折过程中前进的"</div>
+    </div>
+    <div class="stage-done" id="targetsDone">✅ 学习目标已全部了解，可以开始学习！</div>
+  </div>
+  <button class="start-btn" onclick="goPage(1)">📖 开始学习 →</button>
+</div>
+
+<!-- ============ page1 知识要点 + 四关闯关 ============ -->
+<div class="page-slide" id="page1">
+  <div class="slide-header">
+    <div class="module-num">模块一</div>
+    <div class="module-title">知识要点 · 闯关解锁</div>
+  </div>
+  <div class="stage-progress-wrap">
+    <div class="stage-progress-text">
+      <span>🏆 学习进度</span><strong id="stageProgressLabel">0/4 关完成</strong>
+    </div>
+    <div class="stage-progress-bar-bg">
+      <div class="stage-progress-bar-fill" id="stageProgressBar" style="width:0%"></div>
+    </div>
+  </div>
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTabV2('tab1')">一、毛泽东思想的丰富和发展</button>
+    <button class="tab-btn" onclick="switchTabV2('tab2')">二、社会主义建设道路的艰辛探索</button>
+    <button class="tab-btn" onclick="switchTabV2('tab3')">三、"文化大革命"</button>
+  </div>
+
+  <!-- ===== Tab1：毛泽东思想的丰富和发展 + ①拖拽排序 + 翻转卡 ===== -->
+  <div class="kp-card tab-panel active" id="tab1">
+    <div class="timeline-bar">1956年 "双百"方针与《论十大关系》　→　1956年 中共八大（良好开端）　→　1957年 《关于正确处理人民内部矛盾的问题》</div>
+    <h3>一、毛泽东思想的丰富和发展</h3>
+    <ul>
+      <li><span class="kwd">课文导入 · "双百"方针</span>："百花齐放，百家争鸣"八个字为毛泽东亲笔题写。<span class="kwd">1956年4月28日</span>，毛泽东在中共中央政治局扩大会议上的讲话中提出："艺术问题上的百花齐放，学术问题上的百家争鸣，我看应该成为我们的方针。""双百"方针是<span class="kwd">繁荣我国社会主义文化事业的基本方针</span>，在全面的大规模的社会主义建设开始后，毛泽东还想有怎样的丰富和发展呢？（配图：毛泽东关于"双百"方针的手迹）</li>
+      <li><span class="kwd">"第二次结合"</span>：为了总结社会主义革命和建设的经验，准备中共八大的召开，毛泽东进行了大量调查研究。他提出要从中国出发，把<span class="kwd">马克思列宁主义的基本原理同中国具体实际进行"第二次结合"</span>，找出在中国进行社会主义建设的正确道路。</li>
+      <li><span class="kwd">《论十大关系》</span>：<span class="kwd">1956年</span>，毛泽东作《论十大关系》报告，既总结我国经验、研究我国建设发展的问题，又借鉴苏联经验和教训，提出了当前国家和社会中必须处理好的<span class="kwd">十个方面的关系</span>。报告确定的一个基本方针，就是<span class="kwd">要把国内外一切积极因素全部调动起来，把我国建设成为一个强大的社会主义国家</span>。这是毛泽东关于<span class="kwd">怎样建设社会主义的根本指导思想</span>。</li>
+      <li><span class="kwd">《关于正确处理人民内部矛盾的问题》</span>：<span class="kwd">1957年</span>，毛泽东发表《关于正确处理人民内部矛盾的问题》，把<span class="kwd">正确处理人民内部矛盾作为国家政治生活的主题</span>，形成了一套系统的学说。这在<span class="kwd">马克思主义发展史上具有开创意义</span>，至今仍发挥着积极的指导作用。（配图：1957年毛泽东在最高国务会议上作"如何处理人民内部的矛盾"的讲话，正式发表时题为《关于正确处理人民内部矛盾的问题》）</li>
+      <li><span class="kwd">中共八大</span>：<span class="kwd">1956年</span>，中国共产党第八次全国代表大会在北京举行。根据社会主义制度已经在我国建立起来的新形势，大会正确分析了国内的主要矛盾，指出党和人民的主要任务是<span class="kwd">集中力量把我国尽快从落后的农业国变为先进的工业国</span>。大会提出<span class="kwd">既反保守又反冒进，在综合平衡中稳步前进</span>的经济建设方针，进行了探索适合中国国情的社会主义建设道路的重要尝试。中共八大以后，我国开始全面的大规模的社会主义建设。</li>
+      <li><span class="kwd">良好开端</span>：以<span class="kwd">《论十大关系》和中共八大为标志</span>，中国共产党对中国社会主义建设道路的探索有了<span class="kwd">良好开端</span>。</li>
+    </ul>
+    <div class="link-bar">📌 <strong>易错点：</strong>中共八大指出党和人民的主要任务是<strong>集中力量发展社会生产力、把落后的农业国变为先进的工业国</strong>，而不是"以阶级斗争为纲"；"良好开端"的标志是<strong>《论十大关系》和中共八大</strong>，不要与1958年总路线混淆。<span class="tag-soc">历史解释</span></div>
+
+    <!-- ① 拖拽排序 -->
+    <div class="challenge-title">🎮 挑战一：请将本课社会主义建设道路探索的重大史事按时间与逻辑顺序拖入槽位</div>
+    <div class="sort-pool" id="sortPool1">
+      <span class="sort-item" draggable="true" data-sortkey="kcult" id="item_kcult">1966年夏"文化大革命"全面发动</span>
+      <span class="sort-item" draggable="true" data-sortkey="kshi" id="item_kshi">1956年毛泽东作《论十大关系》报告</span>
+      <span class="sort-item" draggable="true" data-sortkey="kleap" id="item_kleap">1958年提出总路线，掀起"大跃进"和人民公社化运动</span>
+      <span class="sort-item" draggable="true" data-sortkey="k4mod" id="item_k4mod">1964年底周恩来提出实现"四个现代化"的历史任务</span>
+      <span class="sort-item" draggable="true" data-sortkey="k8da" id="item_k8da">1956年中共八大举行，探索有良好开端</span>
+      <span class="sort-item" draggable="true" data-sortkey="k8char" id="item_k8char">1961年1月决定实行"调整、巩固、充实、提高"八字方针</span>
+    </div>
+    <div class="sort-slots">
+      <div class="sort-slot" data-slot="0"><span class="slot-label">第1步</span></div>
+      <div class="sort-slot" data-slot="1"><span class="slot-label">第2步</span></div>
+      <div class="sort-slot" data-slot="2"><span class="slot-label">第3步</span></div>
+      <div class="sort-slot" data-slot="3"><span class="slot-label">第4步</span></div>
+      <div class="sort-slot" data-slot="4"><span class="slot-label">第5步</span></div>
+      <div class="sort-slot" data-slot="5"><span class="slot-label">第6步</span></div>
+    </div>
+    <button class="ans-btn sort-check-btn" onclick="checkSort()">✅ 提交排序</button>
+    <div class="sort-result" id="sortResult"></div>
+    <div class="stage-done" id="stageSortDone">🎉 第①关通过！艰辛探索的时序已掌握</div>
+
+    <!-- 翻转卡 -->
+    <div class="flash-section">
+      <div class="flash-section-title">🧠 核心概念翻转卡（点击翻面）</div>
+      <div class="flash-grid">
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">《论十大关系》</div><div class="flash-back">1956年毛泽东作报告，既总结我国经验又借鉴苏联教训，提出国家和社会必须处理好的十个方面关系。基本方针：把国内外一切积极因素全部调动起来，把我国建设成为强大的社会主义国家，是关于怎样建设社会主义的根本指导思想。</div></div></div>
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">1957年重要论述</div><div class="flash-back">毛泽东发表《关于正确处理人民内部矛盾的问题》，把正确处理人民内部矛盾作为国家政治生活的主题，形成一套系统的学说，在马克思主义发展史上具有开创意义，至今仍发挥着积极的指导作用。</div></div></div>
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">中共八大（1956年）</div><div class="flash-back">正确分析国内主要矛盾（人民对建立先进工业国的要求同落后农业国现实之间、对经济文化迅速发展的需要同当前经济文化不能满足需要之间），主要任务是尽快从落后的农业国变为先进的工业国；提出既反保守又反冒进、在综合平衡中稳步前进的方针。与《论十大关系》共同标志探索的良好开端。</div></div></div>
+      </div>
+    </div>
+    <div class="stage-done" id="stageFlipsDone">🎉 第④关通过！概念翻转卡已全部查看</div>
+  </div>
+
+  <!-- ===== Tab2：社会主义建设道路的艰辛探索 + ②填空 + 翻转卡 ===== -->
+  <div class="kp-card tab-panel" id="tab2">
+    <div class="timeline-bar">1958年 总路线与"大跃进"　→　1961年 八字方针　→　1964年底 "四个现代化"　→　1965年 调整基本完成</div>
+    <h3>二、社会主义建设道路的艰辛探索</h3>
+    <ul>
+      <li><span class="kwd">总路线</span>：<span class="kwd">1958年</span>，中共八大二次会议提出<span class="kwd">"鼓足干劲、力争上游、多快好省地建设社会主义"</span>的总路线。总路线反映了人民群众迫切要求改变我国经济落后状况的愿望，但<span class="kwd">急于求成，忽视了客观的经济规律</span>。</li>
+      <li><span class="kwd">"大跃进"和人民公社化运动</span>：随后，全国掀起了<span class="kwd">"大跃进"和人民公社化运动</span>，加上当时<span class="kwd">自然灾害严重</span>等因素，<span class="kwd">1959年至1961年</span>，我国的国民经济发生<span class="kwd">严重困难</span>。</li>
+      <li><span class="kwd">"七千人大会"</span>：<span class="kwd">1962年1月11日至2月7日</span>，中共中央在北京召开扩大的中央工作会议，参加会议的中央、各省市自治区党委、地委、县委、重要厂矿党委及军队负责干部共<span class="kwd">7118人</span>，这是中国共产党成立以来举行的<span class="kwd">规模最大的一次工作会议</span>，史称<span class="kwd">"七千人大会"</span>。会议初步总结了"大跃进"以来的经验教训，统一认识，会议对缺点和错误比较实事求是，对发扬民主和自我批评的精神、增强党的凝聚力、在动员全党全国各族人民团结奋斗战胜困难方面起了积极作用。</li>
+      <li><span class="kwd">八字方针</span>：<span class="kwd">1961年1月</span>，中共中央决定对国民经济实行<span class="kwd">"调整、巩固、充实、提高"</span>的八字方针。到<span class="kwd">1965年</span>，调整任务基本完成，工农业生产得到恢复和发展，呈现出<span class="kwd">物价稳定、市场繁荣</span>的新景象。</li>
+      <li><span class="kwd">"四个现代化"</span>：<span class="kwd">1964年底</span>，<span class="kwd">周恩来</span>在<span class="kwd">三届全国人大一次会议</span>上郑重提出实现<span class="kwd">"四个现代化"</span>的历史任务，即在不太长的历史时期内，把我国建设成为一个具有<span class="kwd">现代农业、现代工业、现代国防和现代科学技术</span>的社会主义强国。从此，"四个现代化"成为全国各族人民的奋斗目标。</li>
+    </ul>
+    <div class="link-bar">📌 <strong>中考常考：</strong>1958年总路线反映群众愿望但<strong>忽视客观经济规律</strong>；1959—1961年困难由"大跃进"、人民公社化运动加自然灾害等造成；<strong>1961年八字方针</strong>与<strong>1965年调整基本完成</strong>要按时间区分，<strong>"四个现代化"由周恩来于1964年底提出</strong>。<span class="tag-zhongkao">中考链接</span></div>
+
+    <!-- ② 填空填词 -->
+    <div class="challenge-title">🎮 挑战二：填写艰辛探索时期的关键词</div>
+    <div class="fill-blank-wrap" id="fillBlanks">
+      <div class="fill-blank-row">1. 1958年总路线提出后，全国掀起了"大跃进"和 <input type="text" class="fill-input" data-answer="人民公社化" placeholder="填运动名称"> 运动。</div>
+      <div class="fill-blank-row">2. 1961年1月，中共中央决定对国民经济实行" <input type="text" class="fill-input" data-answer="调整" placeholder="填八字首词"> 、巩固、充实、提高"的八字方针。</div>
+      <div class="fill-blank-row">3. 1962年1月11日至2月7日召开的扩大的中央工作会议，共7118人参加，史称" <input type="text" class="fill-input" data-answer="七千人大会" placeholder="填会议名称"> "。</div>
+      <div class="fill-blank-row">4. 1964年底，周恩来在三届全国人大一次会议上郑重提出实现" <input type="text" class="fill-input" data-answer="四个现代化" placeholder="填奋斗目标"> "的历史任务。</div>
+      <div class="fill-blank-row">5. 到 <input type="text" class="fill-input" data-answer="1965" placeholder="填年份"> 年，调整任务基本完成，工农业生产得到恢复和发展，呈现物价稳定、市场繁荣的新景象。</div>
+    </div>
+    <button class="ans-btn" onclick="checkFillBlanks()" style="display:block;margin:10px auto;">✅ 提交答案</button>
+    <div class="sort-result" id="fillResult"></div>
+    <div class="stage-done" id="stageFillDone">🎉 第②关通过！关键词已掌握</div>
+
+    <!-- 翻转卡 -->
+    <div class="flash-section">
+      <div class="flash-section-title">🧠 核心概念翻转卡（点击翻面）</div>
+      <div class="flash-grid">
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">1958年总路线与"大跃进"</div><div class="flash-back">中共八大二次会议提出"鼓足干劲、力争上游、多快好省地建设社会主义"总路线，反映群众迫切要求改变经济落后状况的愿望，但急于求成、忽视客观经济规律。随后掀起"大跃进"和人民公社化运动，加自然灾害等因素，1959—1961年国民经济发生严重困难。</div></div></div>
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">八字方针与"七千人大会"</div><div class="flash-back">1961年1月中共中央决定实行"调整、巩固、充实、提高"八字方针；1962年1月11日至2月7日召开扩大的中央工作会议（7118人，党成立以来规模最大），初步总结"大跃进"以来经验教训。到1965年调整任务基本完成，物价稳定、市场繁荣。</div></div></div>
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">"四个现代化"</div><div class="flash-back">1964年底周恩来在三届全国人大一次会议上郑重提出：在不太长的历史时期内，把我国建设成为具有现代农业、现代工业、现代国防和现代科学技术的社会主义强国。从此成为全国各族人民的奋斗目标。</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Tab3："文化大革命" + ③连线 + 翻转卡 ===== -->
+  <div class="kp-card tab-panel" id="tab3">
+    <div class="timeline-bar">1966年夏 全面发动　→　1971年 "九一三事件"　→　1975年 全面整顿　→　1976年10月 粉碎"四人帮"</div>
+    <h3>三、"文化大革命"</h3>
+    <ul>
+      <li><span class="kwd">发动原因与开始</span>：20世纪60年代中期，毛泽东认为党和国家面临着<span class="kwd">资本主义复辟的危险</span>。为此，他强调<span class="kwd">"以阶级斗争为纲"</span>，想通过发动"文化大革命"来防止资本主义复辟。<span class="kwd">1966年夏</span>，"文化大革命"全面发动起来。</li>
+      <li><span class="kwd">严重危害</span>：<span class="kwd">陈伯达、江青、康生、张春桥</span>等人组成的<span class="kwd">中央文革小组</span>成为"文化大革命"的实际指挥部，他们趁机煽动<span class="kwd">"打倒一切、全面内战"</span>，许多地方出现造反派组织打、砸、抢事件，学校停课、工厂停工"闹革命"。一些党政机关受到冲击，大批各级领导干部和知识分子遭到批判和揪斗，<span class="kwd">民主与法制受到践踏，社会和生产秩序陷于混乱</span>。国家主席<span class="kwd">刘少奇</span>被诬蔑为"叛徒、内奸、工贼"，遭受了残酷迫害，成为<span class="kwd">"文化大革命"中最大的冤案</span>（注：1959年4月，刘少奇担任中华人民共和国主席）。</li>
+      <li><span class="kwd">抵制与斗争</span>：面对全国动乱，老一辈革命家对"文化大革命"的严重忧虑和愤怒，对江青等人的倒行逆施进行<span class="kwd">针锋相对的斗争</span>，但遭到了压制和打击。在极端困难的条件下，<span class="kwd">周恩来和许多干部坚持党和国家的日常工作</span>，尽量减少"文化大革命"造成的损失。</li>
+      <li><span class="kwd">"九一三事件"</span>："文化大革命"开始后，在<span class="kwd">林彪</span>周围形成了一个反革命集团，阴谋策动反革命政变、夺取最高权力。毛泽东、周恩来机智地粉碎了他们的阴谋。<span class="kwd">1971年9月13日</span>，林彪等人乘飞机外逃，在蒙古人民共和国温都尔汗机毁人亡，这就是<span class="kwd">"九一三事件"</span>，林彪反革命集团被粉碎。</li>
+      <li><span class="kwd">"四人帮"与全面整顿</span>："文化大革命"中，<span class="kwd">江青、张春桥、姚文元、王洪文</span>逐渐勾结起来，进行篡党夺权的阴谋活动，毛泽东多次批评他们，说他们是<span class="kwd">"四人帮"</span>。<span class="kwd">1975年初</span>，<span class="kwd">邓小平主持全面整顿工作</span>，形势一度好转。</li>
+      <li><span class="kwd">结束与历史结论</span>：<span class="kwd">1976年9月</span>，毛泽东与世长辞，全国人民无限悲痛。江青反革命集团加紧夺取党和国家最高领导权的阴谋活动。<span class="kwd">10月</span>，<span class="kwd">华国锋、叶剑英</span>等代表中央采取果断措施，将"四人帮"隔离审查，一举粉碎江青反革命集团，<span class="kwd">结束了长达十年之久的"文化大革命"</span>（配图：首都人民欢庆粉碎"四人帮"的伟大胜利）。"文化大革命"给党、国家和各族人民带来<span class="kwd">新中国成立后最严重的挫折，造成了巨大的损失</span>。它的发动，有复杂的社会历史原因：社会主义国家的历史很短，当时我们党对<span class="kwd">什么是社会主义、怎样建设社会主义没有完全搞清楚</span>，因而在探索中走了弯路。人世间没有一帆风顺的事业，<span class="kwd">历史总是在跌宕起伏的曲折过程中前进的</span>。</li>
+    </ul>
+    <div class="link-bar">📌 <strong>概念辨析：</strong>"文化大革命"是<b>一场由领导者错误发动、被反革命集团利用、给党国家和各族人民带来严重灾难的内乱</b>，不是任何意义上的革命或社会进步；<strong>1971年"九一三事件"粉碎的是林彪反革命集团，1976年10月粉碎"四人帮"才标志"文化大革命"结束</strong>，两个节点不可混淆。<span class="tag-value">家国情怀</span></div>
+
+    <!-- ③ 连线匹配 -->
+    <div class="challenge-title">🎮 挑战三：将左侧文献、会议或事件与右侧对应史事配对（先点左，再点右）</div>
+    <div class="match-area">
+      <div class="match-cols">
+        <div class="match-col match-left">
+          <div class="match-col-label">文献 / 会议 / 事件</div>
+          <div class="match-item match-left" data-match="a" onclick="selectMatch(this)">《论十大关系》（1956年）</div>
+          <div class="match-item match-left" data-match="b" onclick="selectMatch(this)">中共八大（1956年）</div>
+          <div class="match-item match-left" data-match="c" onclick="selectMatch(this)">"九一三事件"（1971年）</div>
+          <div class="match-item match-left" data-match="d" onclick="selectMatch(this)">"四五运动"（1976年）</div>
+          <div class="match-item match-left" data-match="e" onclick="selectMatch(this)">1975年全面整顿</div>
+        </div>
+        <div class="match-col match-right">
+          <div class="match-col-label">对应史事 / 意义</div>
+          <div class="match-item match-right" data-match="b" onclick="pairMatch(this)">正确分析国内主要矛盾，标志探索有了良好开端</div>
+          <div class="match-item match-right" data-match="d" onclick="pairMatch(this)">上百万群众在天安门广场悼念周恩来、声讨"四人帮"，为粉碎"四人帮"奠定群众基础</div>
+          <div class="match-item match-right" data-match="a" onclick="pairMatch(this)">把国内外一切积极因素全部调动起来，是关于怎样建设社会主义的根本指导思想</div>
+          <div class="match-item match-right" data-match="e" onclick="pairMatch(this)">邓小平以整顿铁路部门为突破口，当年工农业总产值比上年增长11.9%</div>
+          <div class="match-item match-right" data-match="c" onclick="pairMatch(this)">林彪等人乘飞机外逃，在蒙古温都尔汗机毁人亡，林彪反革命集团被粉碎</div>
+        </div>
+      </div>
+      <div class="sort-result" id="matchResult"></div>
+    </div>
+    <div class="stage-done" id="stageMatchDone">🎉 第③关通过！探索史事对应正确</div>
+
+    <!-- 翻转卡 -->
+    <div class="flash-section">
+      <div class="flash-section-title">🧠 核心概念翻转卡（点击翻面）</div>
+      <div class="flash-grid">
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">"文化大革命"的发动与危害</div><div class="flash-back">20世纪60年代中期毛泽东认为党和国家面临资本主义复辟危险，强调"以阶级斗争为纲"，1966年夏全面发动。中央文革小组煽动"打倒一切、全面内战"，民主与法制受践踏，社会和生产秩序陷于混乱；刘少奇被诬陷迫害，成为"文革"中最大冤案。</div></div></div>
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">"九一三事件"与"四人帮"</div><div class="flash-back">1971年9月13日林彪等人乘飞机外逃，在蒙古温都尔汗机毁人亡，林彪反革命集团被粉碎。江青、张春桥、姚文元、王洪文结成"四人帮"；1976年10月华国锋、叶剑英等代表中央将其隔离审查，结束长达十年之久的"文化大革命"。</div></div></div>
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">1975年全面整顿与"四五运动"</div><div class="flash-back">1975年初邓小平主持全面整顿，以整顿铁路部门为突破口，带动钢铁乃至整个工业整顿，当年是"四五"计划最后一年，工农业总产值比上年增长11.9%，国民经济迅速回升。1976年清明节前后上百万群众在天安门广场悼念周恩来、声讨"四人帮"，4月5日遭镇压，为后来粉碎"四人帮"奠定群众基础。</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ page2 重难点解析 ============ -->
+<div class="page-slide" id="page2">
+  <div class="slide-header">
+    <div class="module-num">模块二</div>
+    <div class="module-title">重难点解析</div>
+  </div>
+
+  <!-- 组1 -->
+  <div class="acc-group open" id="acc1">
+    <div class="acc-group-hd pt1" onclick="toggleAccGrp('acc1')">
+      <h3>重点一 · 《论十大关系》、中共八大与探索的良好开端</h3>
+      <span class="acc-arrow">▼</span>
+    </div>
+    <div class="acc-group-bd">
+      <div class="deep-card">
+        <div class="deep-card-hd">【基础理解】为什么说《论十大关系》和中共八大是良好开端</div>
+        <div class="deep-card-bd">为总结社会主义革命和建设经验、准备中共八大，毛泽东进行了大量调查研究，提出把马克思列宁主义基本原理同中国具体实际进行<strong>"第二次结合"</strong>。<strong>1956年《论十大关系》</strong>既总结我国经验又借鉴苏联教训，提出必须处理好的十个方面关系，确定"把国内外一切积极因素全部调动起来，把我国建设成为一个强大的社会主义国家"的基本方针，是毛泽东关于怎样建设社会主义的<strong>根本指导思想</strong>。<strong>1956年中共八大</strong>根据社会主义制度已在我国建立起来的新形势，正确分析国内主要矛盾，确定主要任务是集中力量尽快把落后的农业国变为先进的工业国，并提出既反保守又反冒进、在综合平衡中稳步前进的经济建设方针。二者都<strong>立足中国国情、遵循经济规律</strong>，故以它们为标志，中国共产党对中国社会主义建设道路的探索有了良好开端。<strong>1957年《关于正确处理人民内部矛盾的问题》</strong>把正确处理人民内部矛盾作为国家政治生活的主题，形成系统学说，又在马克思主义发展史上具有开创意义。</div>
+      </div>
+      <div class="deep-card">
+        <div class="deep-card-hd">【联系拓展】中共八大主要矛盾与后来"以阶级斗争为纲"的对照</div>
+        <div class="deep-card-bd">中共八大决议指出，国内主要矛盾已经是<strong>人民对于建立先进的工业国的要求同落后的农业国的现实之间的矛盾</strong>，已经是<strong>人民对于经济文化迅速发展的需要同当前经济文化不能满足人民需要的状况之间的矛盾</strong>。据此，党和人民的主要任务是<strong>发展生产力、实现工业化</strong>，而非阶级斗争。1958年总路线急于求成、忽视客观经济规律，随后"大跃进"和人民公社化运动造成国民经济严重困难；20世纪60年代中期毛泽东错误估计形势，强调"以阶级斗争为纲"，最终导致"文化大革命"。两相对照可见：<strong>正确认识国情与主要矛盾，是社会主义建设成败的关键</strong>；离开实事求是、脱离客观经济规律就会走弯路。<span class="tag-soc">历史解释</span></div>
+      </div>
+      <div class="deep-card">
+        <div class="deep-card-hd">【素养提升】中考典型例题</div>
+        <div class="deep-card-bd">
+          <p><span class="tag-zhongkao">中考链接</span><strong>例题：</strong>以《论十大关系》和中共八大为标志，中国共产党对中国社会主义建设道路的探索有了良好开端。中共八大指出党和人民的主要任务是（　）A. 集中力量尽快从落后的农业国变为先进的工业国 B. 开展"大跃进"和人民公社化运动 C. 以阶级斗争为纲，防止资本主义复辟 D. 完成对农业、手工业和资本主义工商业的社会主义改造</p>
+          <p>🎯 <strong>答案：A。</strong>1956年中共八大正确分析国内主要矛盾，提出主要任务是集中力量把我国尽快从落后的农业国变为先进的工业国。B是1958年之后的失误；C是20世纪60年代中期"文化大革命"的指导思想；D三大改造在1956年已基本完成，是中共八大召开的历史背景而非任务。<span class="tag-soc">时空观念</span></p>
+        </div>
+      </div>
+      <div class="acc-mastered"><button onclick="markMastered('acc1',this)">✅ 我已掌握</button></div>
+    </div>
+  </div>
+
+  <!-- 组2 -->
+  <div class="acc-group" id="acc2">
+    <div class="acc-group-hd pt2" onclick="toggleAccGrp('acc2')">
+      <h3>重点二 · 从总路线到八字方针：艰辛探索中的失误与纠正</h3>
+      <span class="acc-arrow">▼</span>
+    </div>
+    <div class="acc-group-bd">
+      <div class="deep-card">
+        <div class="deep-card-hd">【基础理解】失误的表现、原因与纠正过程</div>
+        <div class="deep-card-bd"><strong>1958年</strong>中共八大二次会议提出"鼓足干劲、力争上游、多快好省地建设社会主义"总路线，反映群众迫切要求改变经济落后状况的愿望，但<strong>急于求成，忽视了客观的经济规律</strong>；随后全国掀起<strong>"大跃进"和人民公社化运动</strong>，加上自然灾害严重等因素，<strong>1959—1961年</strong>国民经济发生严重困难。纠正过程：<strong>1961年1月</strong>决定实行<strong>"调整、巩固、充实、提高"八字方针</strong>；<strong>1962年</strong>"七千人大会"（7118人）初步总结"大跃进"以来的经验教训、发扬民主与自我批评；到<strong>1965年</strong>调整任务基本完成，工农业生产恢复发展，呈现物价稳定、市场繁荣的新景象。同期<strong>1964年底</strong>周恩来在三届全国人大一次会议上郑重提出实现<strong>"四个现代化"</strong>的历史任务，成为全国各族人民的奋斗目标。</div>
+      </div>
+      <div class="deep-card">
+        <div class="deep-card-hd">【联系拓展】"失误"与"成就"并存的探索十年</div>
+        <div class="deep-card-bd">1956—1966年的十年探索虽然经历"大跃进"和人民公社化运动的严重曲折，但党在领导人民克服困难、调整国民经济的过程中积累了重要经验：从<strong>《论十大关系》到八字方针</strong>，体现了从照搬苏联模式到探索适合中国国情道路的转变；"七千人大会"体现党内民主与实事求是的优良传统；"四个现代化"目标则为国家发展指明方向。结合第二单元导语，这十年与后续成就共同初步建立起独立的比较完整的工业体系和国民经济体系，为新的历史时期开创中国特色社会主义提供了<strong>宝贵经验、理论准备和物质基础</strong>。<span class="tag-soc">唯物史观</span></div>
+      </div>
+      <div class="deep-card">
+        <div class="deep-card-hd">【素养提升】中考典型例题</div>
+        <div class="deep-card-bd">
+          <p><span class="tag-zhongkao">中考链接</span><strong>例题：</strong>1961年1月，中共中央决定对国民经济实行"调整、巩固、充实、提高"的八字方针，这一方针针对的是（　）A. 三大改造中出现的要求过急问题 B. "大跃进"和人民公社化运动等造成的国民经济严重困难 C. 帝国主义对中国的经济封锁 D. "文化大革命"造成的社会动乱</p>
+          <p>🎯 <strong>答案：B。</strong>1958年总路线急于求成、忽视客观经济规律，随后"大跃进"和人民公社化运动加上自然灾害，导致1959—1961年国民经济严重困难，故1961年实行八字方针调整。A是1956年三大改造后期的问题，时间不符；C是外部因素而非八字方针主要针对对象；D"文化大革命"1966年才开始。<span class="tag-soc">历史解释</span></p>
+        </div>
+      </div>
+      <div class="acc-mastered"><button onclick="markMastered('acc2',this)">✅ 我已掌握</button></div>
+    </div>
+  </div>
+
+  <!-- 组3 -->
+  <div class="acc-group" id="acc3">
+    <div class="acc-group-hd pt3" onclick="toggleAccGrp('acc3')">
+      <h3>难点 · "文化大革命"的危害、教训与"在曲折中前进"</h3>
+      <span class="acc-arrow">▼</span>
+    </div>
+    <div class="acc-group-bd">
+      <div class="deep-card">
+        <div class="deep-card-hd">【基础理解】发动、危害、抵制与结束的完整线索</div>
+        <div class="deep-card-bd"><strong>发动</strong>：20世纪60年代中期，毛泽东认为党和国家面临资本主义复辟危险，强调"以阶级斗争为纲"，1966年夏"文化大革命"全面发动。<strong>危害</strong>：中央文革小组煽动"打倒一切、全面内战"，党政机关受冲击，大批干部和知识分子遭批判揪斗，民主与法制受践踏，社会和生产秩序陷于混乱；国家主席刘少奇被诬蔑迫害，成为"文革"中最大冤案。<strong>抵制</strong>：老一辈革命家针锋相对斗争遭压制打击，周恩来和许多干部在极端困难下坚持日常工作；1975年初邓小平主持全面整顿，形势一度好转；1976年清明节前后"四五运动"为粉碎"四人帮"奠定群众基础。<strong>结束</strong>：1971年"九一三事件"粉碎林彪反革命集团；1976年10月华国锋、叶剑英等将"四人帮"隔离审查，结束长达十年之久的"文化大革命"。</div>
+      </div>
+      <div class="deep-card">
+        <div class="deep-card-hd">【联系拓展】怎样理解"历史总是在跌宕起伏的曲折过程中前进的"</div>
+        <div class="deep-card-bd">教材指出，"文化大革命"给党、国家和各族人民带来<strong>新中国成立后最严重的挫折，造成了巨大的损失</strong>；其发动有复杂的社会历史原因——社会主义国家的历史很短，当时我们党对<strong>什么是社会主义、怎样建设社会主义没有完全搞清楚</strong>，因而在探索中走了弯路。但正是在党和人民不断总结教训、坚持斗争中，1975年全面整顿使工农业总产值比上年增长<strong>11.9%</strong>、国民经济迅速回升，"四五运动"奠定群众基础，最终粉碎"四人帮"。从《论十大关系》和中共八大的良好开端，到"大跃进"的失误与八字方针的纠正，再到"文革"的严重挫折与拨乱反正，探索虽迂回曲折，却为新的历史时期开创中国特色社会主义提供了<strong>宝贵经验、理论准备和物质基础</strong>。这正说明历史是在总结教训、不断斗争中前行的。<span class="tag-value">家国情怀</span></div>
+      </div>
+      <div class="deep-card">
+        <div class="deep-card-hd">【素养提升】中考典型例题</div>
+        <div class="deep-card-bd">
+          <p><span class="tag-zhongkao">中考链接</span><strong>例题：</strong>标志长达十年之久的"文化大革命"结束的事件是（　）A. 1971年"九一三事件"林彪反革命集团被粉碎 B. 1975年邓小平主持全面整顿 C. 1976年1月周恩来逝世 D. 1976年10月华国锋、叶剑英等代表中央将"四人帮"隔离审查</p>
+          <p>🎯 <strong>答案：D。</strong>1976年10月粉碎江青反革命集团（"四人帮"），结束了长达十年之久的"文化大革命"。A粉碎的是林彪反革命集团，是"文革"中的一次重大事件而非结束标志；B使形势一度好转；C是全国人民悼念与"四五运动"的缘起。注意区分"两个反革命集团"被粉碎的不同时间与意义。<span class="tag-soc">时空观念</span></p>
+        </div>
+      </div>
+      <div class="acc-mastered"><button onclick="markMastered('acc3',this)">✅ 我已掌握</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ page3 教材栏目解答 ============ -->
+<div class="page-slide" id="page3">
+  <div class="slide-header">
+    <div class="module-num">模块三</div>
+    <div class="module-title">教材栏目解答</div>
+  </div>
+  <div class="filter-bar">
+    <button class="filter-chip active" onclick="filterCol('all',this)">全部</button>
+    <button class="filter-chip" onclick="filterCol('导入',this)">导入</button>
+    <button class="filter-chip" onclick="filterCol('想一想',this)">想一想</button>
+    <button class="filter-chip" onclick="filterCol('材料研读',this)">材料研读</button>
+    <button class="filter-chip" onclick="filterCol('相关史事',this)">相关史事</button>
+    <button class="filter-chip" onclick="filterCol('课后活动',this)">课后活动</button>
+    <button class="filter-chip" onclick="filterCol('知识拓展',this)">知识拓展</button>
+  </div>
+
+  <!-- 导入 -->
+  <div class="col-box" data-cat="导入">
+    <div class="col-header" onclick="toggleColBox(this)"><span>📖 导入："双百"方针手迹与设问</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p>图中"百花齐放，百家争鸣"八个字为毛泽东亲笔题写。1956年4月28日，毛泽东在中共中央政治局扩大会议上的讲话中提出："艺术问题上的百花齐放，学术问题上的百家争鸣，我看应该成为我们的方针。""双百"方针是繁荣我国社会主义文化事业的基本方针，在全面的大规模的社会主义建设开始后，毛泽东还想有怎样的丰富和发展呢？配图：毛泽东关于"双百"方针的手迹；1957年毛泽东在最高国务会议上作"如何处理人民内部的矛盾"的讲话，正式发表时题为《关于正确处理人民内部矛盾的问题》。</p>
+      <div class="a" id="ans-p3-import"><strong>📝 参考：</strong>在全面的大规模社会主义建设开始后，毛泽东围绕"怎样建设社会主义"继续探索：1956年作《论十大关系》报告，把马克思列宁主义基本原理同中国具体实际进行"第二次结合"，提出调动国内外一切积极因素的根本指导思想；1957年发表《关于正确处理人民内部矛盾的问题》，把正确处理人民内部矛盾作为国家政治生活的主题，形成一套系统的学说，在马克思主义发展史上具有开创意义。"双百"方针与这些理论成果共同丰富了毛泽东思想，为中共八大及全面大规模社会主义建设提供了思想基础。<span class="tag-soc">历史解释</span></div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-import')">📝 查看解析</button>
+    </div>
+  </div>
+
+  <!-- 想一想 -->
+  <div class="col-box" data-cat="想一想">
+    <div class="col-header" onclick="toggleColBox(this)"><span>💡 想一想：毛泽东思想在社会主义革命和建设时期的丰富和发展</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p><strong>问题：</strong>在社会主义革命和建设时期，毛泽东思想有哪些丰富和发展？</p>
+      <div class="a" id="ans-p3-think1"><strong>📝 参考答案：</strong>①提出把马克思列宁主义的基本原理同中国具体实际进行<strong>"第二次结合"</strong>，找出在中国进行社会主义建设的正确道路；②1956年作<strong>《论十大关系》</strong>报告，既总结我国经验又借鉴苏联经验和教训，提出必须处理好的十个方面关系，确定把国内外一切积极因素全部调动起来、把我国建设成为强大的社会主义国家的基本方针，成为关于怎样建设社会主义的根本指导思想；③1957年发表<strong>《关于正确处理人民内部矛盾的问题》</strong>，把正确处理人民内部矛盾作为国家政治生活的主题，形成系统学说，在马克思主义发展史上具有开创意义；④推动1956年中共八大正确分析国内主要矛盾、提出既反保守又反冒进、在综合平衡中稳步前进的经济建设方针，为探索适合中国国情的社会主义建设道路作出重要贡献；⑤"百花齐放，百家争鸣"成为繁荣社会主义文化事业的基本方针。<span class="tag-value">家国情怀</span></div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-think1')">📝 查看参考答案</button>
+    </div>
+  </div>
+
+  <!-- 材料研读 -->
+  <div class="col-box" data-cat="材料研读">
+    <div class="col-header" onclick="toggleColBox(this)"><span>📖 材料研读：中共八大关于我国社会主要矛盾的论述</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p>我们国内的主要矛盾，已经是人民对于建立先进的工业国的要求同落后的农业国的现实之间的矛盾，已经是人民对于经济文化迅速发展的需要同当前经济文化不能满足人民需要的状况之间的矛盾。</p>
+      <p class="source-ref">——《中国共产党第八次全国代表大会关于政治报告的决议》（1956年9月27日）</p>
+      <p><strong>问题：</strong>谈谈你对中共八大关于我国社会主要矛盾论述的理解。</p>
+      <div class="a" id="ans-p3-material1"><strong>📝 参考答案：</strong>这一论述是在<strong>社会主义制度已经在我国建立起来</strong>的新形势下作出的，符合当时中国国情：一方面，社会主义改造基本完成、社会主义制度确立，阶级对抗已不再是社会主要矛盾；另一方面，我国仍是落后的农业国，经济文化发展水平不能满足人民迅速增长的需要。因此，矛盾集中体现为"先进的工业国要求同落后农业国现实之间""经济文化迅速发展需要同当前不能满足需要之间"的矛盾。据此，大会提出党和人民的主要任务是<strong>集中力量把我国尽快从落后的农业国变为先进的工业国</strong>，并采取<strong>既反保守又反冒进，在综合平衡中稳步前进</strong>的经济建设方针。这一判断把党和国家的工作重心转到社会主义建设上来，是对适合中国国情的社会主义建设道路的重要探索，因而是"良好开端"的重要依据；后来"以阶级斗争为纲"偏离了这一正确判断，导致严重挫折，更反衬出八大论述的科学性。<span class="tag-soc">史料实证</span></div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-material1')">📝 查看参考答案</button>
+    </div>
+  </div>
+
+  <!-- 相关史事1 -->
+  <div class="col-box" data-cat="相关史事">
+    <div class="col-header" onclick="toggleColBox(this)"><span>📖 相关史事：关于知识分子问题的会议与"向现代科学进军"</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p>根据国内外的新形势和国家建设的新任务，中国共产党还提出一系列新方针。1956年，中共中央在关于知识分子问题的会议上，肯定知识分子在社会主义建设中的地位和作用，指出他们的绝大部分"已经是工人阶级的一部分"，并发出"向现代科学进军"的动员令。会后，国务院成立科学规划委员会，制定科学技术发展远景规划。</p>
+      <div class="a" id="ans-p3-story1"><strong>📝 要点：</strong>在全面大规模社会主义建设展开之际，党正确估量知识分子的阶级属性与重要作用，肯定其绝大部分"已经是工人阶级的一部分"，并发出"向现代科学进军"动员令、成立科学规划委员会制定远景规划，与"双百"方针、《论十大关系》和中共八大相互配套，共同体现党调动一切积极因素、尊重知识与人才、推动科学文化建设以服务社会主义建设的探索。<span class="tag-soc">历史解释</span></div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-story1')">📝 查看要点</button>
+    </div>
+  </div>
+
+  <!-- 相关史事2 -->
+  <div class="col-box" data-cat="相关史事">
+    <div class="col-header" onclick="toggleColBox(this)"><span>📖 相关史事："七千人大会"</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p>1962年1月11日至2月7日，中共中央在北京召开扩大的中央工作会议。参加会议的中央、各省市自治区党委、地委、县委、重要厂矿党委及军队的负责干部，共7118人。这是中国共产党成立以来举行的规模最大的一次工作会议，史称"七千人大会"。会议初步总结了"大跃进"以来的经验教训，统一认识，会议对缺点和错误比较实事求是，会议对发扬民主和自我批评的精神，增强党的凝聚力，在动员全党全国各族人民团结奋斗战胜困难方面起了积极作用。</p>
+      <div class="a" id="ans-p3-story2"><strong>📝 要点：</strong>抓住三个关键信息：<strong>1962年</strong>、<strong>7118人</strong>（党成立以来规模最大的一次工作会议）、<strong>初步总结"大跃进"以来的经验教训</strong>。它处在1961年八字方针实行之后、1965年调整任务基本完成之前，体现了党在困难面前实事求是、发扬民主与自我批评、依靠团结奋斗纠正失误的能力，是理解"在曲折中前进"的重要史实。<span class="tag-soc">史料实证</span></div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-story2')">📝 查看要点</button>
+    </div>
+  </div>
+
+  <!-- 相关史事3 -->
+  <div class="col-box" data-cat="相关史事">
+    <div class="col-header" onclick="toggleColBox(this)"><span>📖 相关史事："四五运动"</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p>1976年1月周恩来逝世后，全国各地群众纷纷举行悼念活动。清明节前后，上百万群众来到天安门广场，在人民英雄纪念碑前献花篮、送花圈、贴传单、作诗词，悼念周恩来，声讨"四人帮"。4月5日，活动遭到"四人帮"的镇压。这就是"四五运动"。这场运动为后来粉碎"四人帮"奠定了群众基础。</p>
+      <p class="source-ref">注：①1959年4月，刘少奇担任中华人民共和国主席。</p>
+      <div class="a" id="ans-p3-story3"><strong>📝 要点：</strong>"四五运动"发生在1976年周恩来逝世后、毛泽东逝世与粉碎"四人帮"之前，上百万群众悼念周恩来、声讨"四人帮"，反映了人民群众对"文化大革命"的强烈不满和对党和国家前途的深切关怀；虽遭"四人帮"镇压，却<strong>为后来粉碎"四人帮"奠定了群众基础</strong>，说明党和人民从未停止抵制错误、捍卫国家稳定。<span class="tag-value">家国情怀</span></div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-story3')">📝 查看要点</button>
+    </div>
+  </div>
+
+  <!-- 课后活动 -->
+  <div class="col-box" data-cat="课后活动">
+    <div class="col-header" onclick="toggleColBox(this)"><span>✏️ 课后活动</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p>1. 为什么说《论十大关系》和中共八大是我国社会主义建设道路探索的良好开端？</p>
+      <p>2. 查阅资料，谈谈你对"四个现代化"的理解。</p>
+      <div class="a" id="ans-p3-activity1"><strong>📝 第1题参考：</strong>①<strong>思想上立足国情</strong>：毛泽东提出把马克思列宁主义基本原理同中国具体实际进行"第二次结合"，《论十大关系》既总结我国经验又借鉴苏联教训，提出处理好十个方面关系，确定把国内外一切积极因素全部调动起来、建设强大社会主义国家的基本方针，是关于怎样建设社会主义的根本指导思想；②<strong>政治上正确判断形势</strong>：1956年中共八大根据社会主义制度已建立的新形势，正确分析国内主要矛盾，指出主要任务是集中力量尽快从落后的农业国变为先进的工业国；③<strong>经济上遵循客观规律</strong>：大会提出既反保守又反冒进、在综合平衡中稳步前进的经济建设方针，进行了探索适合中国国情的社会主义建设道路的重要尝试；④<strong>实践上开启全面建设</strong>：中共八大以后，我国开始全面的大规模的社会主义建设。因此，以《论十大关系》和中共八大为标志，探索有了良好开端。</div>
+      <div class="a" id="ans-p3-activity2"><strong>📝 第2题参考：</strong>1964年底，周恩来在三届全国人大一次会议上郑重提出实现"四个现代化"的历史任务，即在不太长的历史时期内，把我国建设成为一个具有<strong>现代农业、现代工业、现代国防和现代科学技术</strong>的社会主义强国；从此，"四个现代化"成为全国各族人民的奋斗目标。它不仅明确了社会主义建设的方向与总体布局，也把工业、农业、国防、科技协调推进，反映人民群众改变国家落后面貌的迫切愿望；1975年邓小平主持全面整顿、工农业总产值比上年增长11.9%，也是围绕这一目标恢复国民经济的重要努力。查阅资料时可结合"两弹一星"、武汉长江大桥、人工合成结晶牛胰岛素等成就，体会其开创性、奠基性意义与艰苦奋斗的时代精神。<span class="tag-value">家国情怀</span></div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-activity1')">📝 查看第1题</button>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-activity2')">📝 查看第2题</button>
+    </div>
+  </div>
+
+  <!-- 知识拓展 -->
+  <div class="col-box" data-cat="知识拓展">
+    <div class="col-header" onclick="toggleColBox(this)"><span>📚 知识拓展：1975年全面整顿</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p>1975年初，邓小平接替病重的周恩来主持中共中央和国务院日常工作，大刀阔斧地展开了全面整顿。邓小平以整顿铁路部门作为扭转混乱局面的突破口，撤换一批派性严重的坏头头，平反错案，坚决调整领导班子，恢复和健全规章制度。铁路的整顿，带动了钢铁乃至整个工业的整顿，在短时间内就取得明显的经济成效。当年是"四五"计划的最后一年，工农业总产值比上年增长11.9%，大多数产品产量指标基本完成，国民经济迅速回升。</p>
+      <div class="a" id="ans-p3-expand1"><strong>📝 要点：</strong>注意与正文"1975年初，邓小平主持全面整顿工作，形势一度好转"相互印证：整顿以<strong>铁路部门为突破口</strong>，撤换派性严重的坏头头、平反错案、调整领导班子、恢复健全规章制度，进而带动钢铁乃至整个工业整顿；<strong>工农业总产值比上年增长11.9%</strong>，国民经济迅速回升。这说明即使在"文化大革命"的混乱局势下，只要坚持实事求是、恢复正常秩序，经济就能明显好转，也从侧面印证了"四人帮"倒行逆施对国民经济的破坏。<span class="tag-soc">史料实证</span></div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-expand1')">📝 查看要点</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ page4 课堂训练 ============ -->
+<div class="page-slide" id="page4">
+  <div class="slide-header">
+    <div class="module-num">模块四</div>
+    <div class="module-title">课堂训练</div>
+  </div>
+  <div class="score-banner">
+    <div>
+      <div style="font-size:11pt;color:#888;">当前得分</div>
+      <div class="score-number" id="scoreVal">0</div>
+    </div>
+    <button class="score-reset" onclick="resetQuiz()">🔄 重新作答</button>
+  </div>
+
+  <!-- 选择题1 -->
+  <div class="exercise" id="q1">
+    <div class="q-text"><strong>1.</strong> 以《论十大关系》和中共八大为标志，中国共产党对中国社会主义建设道路的探索有了良好开端。中共八大指出党和人民的主要任务是（　）</div>
+    <div class="options">
+      <label onclick="optClick(this,'A','q1')">A. 集中力量完成对农业、手工业和资本主义工商业的社会主义改造</label>
+      <label onclick="optClick(this,'B','q1')">B. 集中力量把我国尽快从落后的农业国变为先进的工业国</label>
+      <label onclick="optClick(this,'C','q1')">C. 掀起"大跃进"和人民公社化运动</label>
+      <label onclick="optClick(this,'D','q1')">D. 以阶级斗争为纲，防止资本主义复辟</label>
+    </div>
+    <div class="a" id="ans-p4-q1"><strong>答案：B。</strong>1956年中共八大根据社会主义制度已在我国建立起来的新形势，正确分析国内主要矛盾，指出党和人民的主要任务是集中力量把我国尽快从落后的农业国变为先进的工业国。A三大改造在1956年已基本完成，是八大召开的背景；C是1958年之后的失误；D是20世纪60年代中期"文化大革命"的指导思想。<span class="tag-zhongkao">中考链接</span></div>
+    <button class="ans-btn" onclick="toggleAnswer('ans-p4-q1')">📝 查看解析</button>
+  </div>
+
+  <!-- 选择题2 -->
+  <div class="exercise" id="q2">
+    <div class="q-text"><strong>2.</strong> 1958年中共八大二次会议提出的社会主义建设总路线，其主要局限是（　）</div>
+    <div class="options">
+      <label onclick="optClick(this,'A','q2')">A. 没有反映人民群众改变经济落后状况的愿望</label>
+      <label onclick="optClick(this,'B','q2')">B. 只强调发展农业而忽视工业建设</label>
+      <label onclick="optClick(this,'C','q2')">C. 急于求成，忽视了客观的经济规律</label>
+      <label onclick="optClick(this,'D','q2')">D. 主张对国民经济实行"调整、巩固、充实、提高"</label>
+    </div>
+    <div class="a" id="ans-p4-q2"><strong>答案：C。</strong>总路线"鼓足干劲、力争上游、多快好省地建设社会主义"反映了人民群众迫切要求改变我国经济落后状况的愿望，但急于求成，忽视了客观的经济规律。A与教材表述相反；B、D均与史实不符，八字方针是1961年提出的纠正措施。<span class="tag-soc">历史解释</span></div>
+    <button class="ans-btn" onclick="toggleAnswer('ans-p4-q2')">📝 查看解析</button>
+  </div>
+
+  <!-- 选择题3 -->
+  <div class="exercise" id="q3">
+    <div class="q-text"><strong>3.</strong> 1961年1月，中共中央决定对国民经济实行的八字方针是（　）</div>
+    <div class="options">
+      <label onclick="optClick(this,'A','q3')">A. 调整、巩固、充实、提高</label>
+      <label onclick="optClick(this,'B','q3')">B. 鼓足干劲、力争上游、多快好省</label>
+      <label onclick="optClick(this,'C','q3')">C. 百花齐放、百家争鸣</label>
+      <label onclick="optClick(this,'D','q3')">D. 独立自主、自力更生</label>
+    </div>
+    <div class="a" id="ans-p4-q3"><strong>答案：A。</strong>为克服1959—1961年国民经济严重困难，1961年1月中共中央决定实行"调整、巩固、充实、提高"的八字方针，到1965年调整任务基本完成。B是1958年总路线，C是1956年"双百"方针，均易与八字方针混淆。<span class="tag-zhongkao">中考链接</span></div>
+    <button class="ans-btn" onclick="toggleAnswer('ans-p4-q3')">📝 查看解析</button>
+  </div>
+
+  <!-- 选择题4 -->
+  <div class="exercise" id="q4">
+    <div class="q-text"><strong>4.</strong> 标志长达十年之久的"文化大革命"结束的历史事件是（　）</div>
+    <div class="options">
+      <label onclick="optClick(this,'A','q4')">A. 1971年"九一三事件"，林彪反革命集团被粉碎</label>
+      <label onclick="optClick(this,'B','q4')">B. 1975年邓小平主持全面整顿，形势一度好转</label>
+      <label onclick="optClick(this,'C','q4')">C. 1976年1月周恩来逝世，群众举行悼念活动</label>
+      <label onclick="optClick(this,'D','q4')">D. 1976年10月华国锋、叶剑英等代表中央将"四人帮"隔离审查</label>
+    </div>
+    <div class="a" id="ans-p4-q4"><strong>答案：D。</strong>1976年10月，华国锋、叶剑英等代表中央采取果断措施，将"四人帮"隔离审查，一举粉碎江青反革命集团，结束了长达十年之久的"文化大革命"。A粉碎的是林彪反革命集团；B使形势一度好转；C引发"四五运动"，均非结束标志。<span class="tag-soc">时空观念</span></div>
+    <button class="ans-btn" onclick="toggleAnswer('ans-p4-q4')">📝 查看解析</button>
+  </div>
+
+  <!-- 选择题5 -->
+  <div class="exercise" id="q5">
+    <div class="q-text"><strong>5.</strong> 下列关于"七千人大会"与1975年全面整顿的表述，<strong>正确</strong>的是（　）</div>
+    <div class="options">
+      <label onclick="optClick(this,'A','q5')">A. "七千人大会"决定发动"文化大革命"</label>
+      <label onclick="optClick(this,'B','q5')">B. "七千人大会"初步总结了"大跃进"以来的经验教训；1975年全面整顿使国民经济迅速回升，当年工农业总产值比上年增长11.9%</label>
+      <label onclick="optClick(this,'C','q5')">C. 1975年全面整顿以"大跃进"为突破口</label>
+      <label onclick="optClick(this,'D','q5')">D. 两者都发生在"文化大革命"结束之后</label>
+    </div>
+    <div class="a" id="ans-p4-q5"><strong>答案：B。</strong>1962年"七千人大会"（7118人）初步总结了"大跃进"以来的经验教训；1975年邓小平主持全面整顿，以整顿铁路部门作为扭转混乱局面的突破口，当年工农业总产值比上年增长11.9%，国民经济迅速回升。A与史实相反；C突破口是铁路部门；D"七千人大会"在"文革"之前、全面整顿在"文革"期间，均不在结束之后。<span class="tag-zhongkao">中考链接</span></div>
+    <button class="ans-btn" onclick="toggleAnswer('ans-p4-q5')">📝 查看解析</button>
+  </div>
+
+  <!-- 材料题1 -->
+  <div class="exercise" id="mq1">
+    <div class="q-text"><strong>材料题1（3则材料对比）</strong> 阅读材料，回答问题：</div>
+    <div class="source-material">材料一：1956年，毛泽东作《论十大关系》报告，既总结我国经验，研究我国建设发展的问题，又借鉴苏联经验和教训，提出了当前国家和社会中必须处理好的十个方面的关系。报告确定的一个基本方针，就是要把国内外一切积极因素全部调动起来，把我国建设成为一个强大的社会主义国家。中共八大根据社会主义制度已经在我国建立起来的新形势，正确分析了国内的主要矛盾，指出党和人民的主要任务是集中力量把我国尽快从落后的农业国变为先进的工业国，并提出既反保守又反冒进，在综合平衡中稳步前进的经济建设方针。——据教材整理</div>
+    <div class="source-material">材料二：1958年，中共八大二次会议提出"鼓足干劲、力争上游、多快好省地建设社会主义"的总路线。总路线反映了人民群众迫切要求改变我国经济落后状况的愿望，但急于求成，忽视了客观的经济规律。随后，全国掀起了"大跃进"和人民公社化运动，加上当时自然灾害严重等因素，1959年至1961年，我国的国民经济发生严重困难。1961年1月，中共中央决定对国民经济实行"调整、巩固、充实、提高"的八字方针。到1965年，调整任务基本完成，工农业生产得到恢复和发展，呈现出物价稳定、市场繁荣的新景象。——据教材整理</div>
+    <div class="source-material">材料三：1964年底，周恩来在三届全国人大一次会议上郑重提出实现"四个现代化"的历史任务，即在不太长的历史时期内，把我国建设成为一个具有现代农业、现代工业、现代国防和现代科学技术的社会主义强国。1975年初，邓小平接替病重的周恩来主持中共中央和国务院日常工作，大刀阔斧地展开了全面整顿……当年是"四五"计划的最后一年，工农业总产值比上年增长11.9%，大多数产品产量指标基本完成，国民经济迅速回升。——据教材整理</div>
+    <div class="q-text">（1）据材料一，概括"良好开端"的主要依据。</div>
+    <div class="q-text">（2）据材料二，分析1959—1961年国民经济发生严重困难的原因，并指出党和国家的纠正措施及成效。</div>
+    <div class="q-text">（3）综合三则材料，运用历史解释，说明社会主义建设探索中"曲折"与"前进"的关系。</div>
+    <div class="a" id="ans-p4-mat1">
+      <p><strong>参考答案：</strong></p>
+      <p>（1）依据：①<strong>立足中国国情、走自己的路</strong>：《论十大关系》既总结我国经验又借鉴苏联教训，提出处理好十个方面关系，确定调动国内外一切积极因素、建设强大社会主义国家的基本方针，是关于怎样建设社会主义的根本指导思想；②<strong>正确分析主要矛盾与主要任务</strong>：中共八大在社会主义制度已建立的新形势下，指出主要任务是集中力量尽快从落后的农业国变为先进的工业国；③<strong>遵循客观经济规律</strong>：提出既反保守又反冒进、在综合平衡中稳步前进的经济建设方针；④以《论十大关系》和中共八大为标志，我国开始全面的大规模的社会主义建设。</p>
+      <p>（2）原因：1958年总路线急于求成、忽视了客观的经济规律；随后掀起"大跃进"和人民公社化运动；加上当时自然灾害严重等因素。纠正措施：1961年1月决定实行"调整、巩固、充实、提高"八字方针；1962年召开"七千人大会"初步总结"大跃进"以来的经验教训、发扬民主与自我批评。成效：到1965年调整任务基本完成，工农业生产得到恢复和发展，呈现物价稳定、市场繁荣的新景象。</p>
+      <p>（3）关系：探索不是一帆风顺的，<strong>"曲折"源于对国情和客观经济规律认识不足</strong>——总路线急于求成、"大跃进"和人民公社化运动使国民经济遭遇严重困难；但<strong>党和人民能够在挫折中总结教训、主动调整、继续前进</strong>——八字方针与"七千人大会"使经济恢复，"四个现代化"目标指明方向，1975年全面整顿使工农业总产值增长11.9%、国民经济迅速回升。可见曲折与前进并非割裂，正是在不断纠正失误、总结经验的过程中，我国初步建立起独立的比较完整的工业体系和国民经济体系，为新的历史时期开创中国特色社会主义提供了宝贵经验、理论准备和物质基础，体现了"历史总是在跌宕起伏的曲折过程中前进的"。<span class="tag-soc">唯物史观</span></p>
+    </div>
+    <button class="ans-btn" onclick="toggleAnswer('ans-p4-mat1');trackMatQ('mat1')">📝 查看答案</button>
+  </div>
+
+  <!-- 材料题2 -->
+  <div class="exercise" id="mq2">
+    <div class="q-text"><strong>材料题2</strong> 阅读材料，回答问题：</div>
+    <div class="source-material">材料一：20世纪60年代中期，毛泽东认为党和国家面临着资本主义复辟的危险，强调"以阶级斗争为纲"，1966年夏"文化大革命"全面发动。陈伯达、江青、康生、张春桥等人组成的中央文革小组成为实际指挥部，煽动"打倒一切、全面内战"，民主与法制受到践踏，社会和生产秩序陷于混乱。国家主席刘少奇被诬蔑为"叛徒、内奸、工贼"，遭受了残酷迫害，成为"文化大革命"中最大的冤案。老一辈革命家进行针锋相对的斗争但遭到压制和打击；周恩来和许多干部在极端困难的条件下坚持党和国家的日常工作。1971年9月13日林彪等人外动机毁人亡；1976年清明节前后上百万群众在天安门广场悼念周恩来、声讨"四人帮"；1976年10月，华国锋、叶剑英等代表中央将"四人帮"隔离审查，结束了长达十年之久的"文化大革命"。——据教材整理</div>
+    <div class="source-material">材料二："文化大革命"给党、国家和各族人民带来新中国成立后最严重的挫折，造成了巨大的损失。它的发动，有复杂的社会历史原因。社会主义国家的历史很短，当时，我们党对什么是社会主义、怎样建设社会主义没有完全搞清楚，因而在探索中走了弯路。人世间没有一帆风顺的事业，历史总是在跌宕起伏的曲折过程中前进的。——据教材整理</div>
+    <div class="q-text">（1）据材料一，概括"文化大革命"造成的严重危害，并列举党和人民群众抵制、斗争的表现。</div>
+    <div class="q-text">（2）据材料二并结合所学，指出"文化大革命"发动的复杂社会历史原因及其主要教训。</div>
+    <div class="q-text">（3）综合两则材料，谈谈你对"历史总是在跌宕起伏的曲折过程中前进的"的理解。</div>
+    <div class="a" id="ans-p4-mat2">
+      <p><strong>参考答案：</strong></p>
+      <p>（1）危害：中央文革小组煽动"打倒一切、全面内战"，许多地方出现打、砸、抢事件，学校停课、工厂停工；党政机关受冲击，大批领导干部和知识分子遭批判揪斗，民主与法制受践踏，社会和生产秩序陷于混乱；刘少奇被诬陷迫害，成为"文化大革命"中最大的冤案；给党、国家和各族人民带来新中国成立后最严重的挫折和巨大损失。抵制与斗争：老一辈革命家对江青等人的倒行逆施进行针锋相对的斗争；周恩来和许多干部在极端困难条件下坚持党和国家的日常工作，尽量减少损失；1975年邓小平主持全面整顿使形势一度好转；1976年"四五运动"为后来粉碎"四人帮"奠定群众基础；华国锋、叶剑英等代表中央采取果断措施粉碎"四人帮"，结束"文化大革命"。</p>
+      <p>（2）原因：毛泽东错误认为党和国家面临资本主义复辟危险，强调"以阶级斗争为纲"；更复杂的社会历史原因是社会主义国家的历史很短，当时我们党对什么是社会主义、怎样建设社会主义没有完全搞清楚，因而在探索中走了弯路，民主与法制不健全也被反革命集团利用。教训：必须<strong>实事求是、一切从国情出发</strong>，正确认识社会主义社会的主要矛盾，坚持以经济建设为中心、遵循客观经济规律；必须健全社会主义民主与法制，坚持集体领导，防止个人崇拜，坚决反对任何形式的"打倒一切、全面内战"；必须警惕野心家、阴谋家篡党夺权。</p>
+      <p>（3）理解：历史发展总趋势是前进的，但道路往往充满曲折。新中国成立后，从《论十大关系》和中共八大的良好开端，到"大跃进"和人民公社化运动的失误、八字方针的纠正，再到"文化大革命"长达十年的严重挫折与最终粉碎"四人帮"，探索始终在成功与失误、前进与迂回中展开。党和人民在每一次挫折后总结教训、坚持斗争、拨乱反正：1965年调整任务基本完成、1975年全面整顿使国民经济回升、1976年结束"文化大革命"，说明我们的党有能力依靠自身力量和人民群众纠正错误。正是在这种跌宕起伏中，我国初步建立起独立的比较完整的工业体系和国民经济体系，为新的历史时期开创中国特色社会主义提供了宝贵经验、理论准备和物质基础，也印证了单元导语"人世间没有一帆风顺的事业"。<span class="tag-value">家国情怀</span></p>
+    </div>
+    <button class="ans-btn" onclick="toggleAnswer('ans-p4-mat2');trackMatQ('mat2')">📝 查看答案</button>
+  </div>
+</div>
+
+<!-- ============ page5 知识结构图 ============ -->
+<div class="page-slide" id="page5">
+  <div class="slide-header">
+    <div class="module-num">模块五</div>
+    <div class="module-title">知识结构图</div>
+  </div>
+  <div class="kg-wrap-simple">
+    <div class="kg-title">📊 知识结构 · 艰辛探索与曲折发展的历史脉络</div>
+    <div class="kg-hint-banner">
+      <span class="hint-icon">💡</span>
+      <span>知识结构图已生成。点击下方</span>
+      <span class="hint-click">各节点</span>
+      <span>查看详细解析与考点说明</span>
+    </div>
+    <div class="kg-chain">
+      <div class="kg-node left c1 pulse" onclick="toggleKgDetail(this)">
+        <span class="kg-expand-badge"><span class="badge-arrow">▶</span> 点击展开</span>
+        <span class="kg-icon">🚩</span><strong>良好开端：思想丰富与中共八大</strong>
+        <p>1956—1957年，"第二次结合"、《论十大关系》、中共八大</p>
+        <div class="kg-detail"><p>"双百"方针（1956.4.28）是繁荣社会主义文化事业的基本方针。毛泽东提出把马克思列宁主义基本原理同中国具体实际进行"第二次结合"；1956年《论十大关系》提出十个方面关系，确定调动国内外一切积极因素、建设强大社会主义国家的基本方针，是关于怎样建设社会主义的根本指导思想；1957年《关于正确处理人民内部矛盾的问题》把正确处理人民内部矛盾作为国家政治生活的主题。1956年中共八大正确分析国内主要矛盾，提出集中力量把我国尽快从落后的农业国变为先进的工业国，既反保守又反冒进、在综合平衡中稳步前进。以《论十大关系》和中共八大为标志，探索有了良好开端。</p></div>
+      </div>
+      <div class="kg-arrow">⬇️</div>
+      <div class="kg-node right c2 pulse" onclick="toggleKgDetail(this)">
+        <span class="kg-expand-badge"><span class="badge-arrow">▶</span> 点击展开</span>
+        <span class="kg-icon">⚠️</span><strong>曲折失误：总路线、"大跃进"与"文革"</strong>
+        <p>1958年急于求成；1966年夏"文化大革命"全面发动</p>
+        <div class="kg-detail"><p>1958年中共八大二次会议总路线急于求成、忽视客观经济规律，随后掀起"大跃进"和人民公社化运动，加自然灾害等因素，1959—1961年国民经济发生严重困难。20世纪60年代中期毛泽东认为党和国家面临资本主义复辟危险，强调"以阶级斗争为纲"，1966年夏"文化大革命"全面发动；中央文革小组煽动"打倒一切、全面内战"，民主与法制受践踏，刘少奇遭残酷迫害成为最大冤案，给党、国家和各族人民带来新中国成立后最严重的挫折。</p></div>
+      </div>
+      <div class="kg-arrow">⬇️</div>
+      <div class="kg-node left c3 pulse" onclick="toggleKgDetail(this)">
+        <span class="kg-expand-badge"><span class="badge-arrow">▶</span> 点击展开</span>
+        <span class="kg-icon">🛠️</span><strong>调整抗争：八字方针、四个现代化与全面整顿</strong>
+        <p>1961年八字方针；1962年七千人大会；1975年全面整顿</p>
+        <div class="kg-detail"><p>1961年1月实行"调整、巩固、充实、提高"八字方针，1962年"七千人大会"（7118人）初步总结"大跃进"以来经验教训，到1965年调整任务基本完成，物价稳定、市场繁荣。1964年底周恩来在三届全国人大一次会议上提出实现"四个现代化"（现代农业、现代工业、现代国防、现代科学技术）。"文革"中老一辈革命家针锋相对斗争，周恩来坚持日常工作；1971年"九一三事件"粉碎林彪反革命集团；1975年邓小平主持全面整顿，以整顿铁路为突破口，工农业总产值比上年增长11.9%；1976年"四五运动"奠定粉碎"四人帮"的群众基础。</p></div>
+      </div>
+      <div class="kg-arrow">⬇️</div>
+      <div class="kg-node right c4 pulse" onclick="toggleKgDetail(this)">
+        <span class="kg-expand-badge"><span class="badge-arrow">▶</span> 点击展开</span>
+        <span class="kg-icon">🌅</span><strong>历史结论：在曲折中前进</strong>
+        <p>1976年10月粉碎"四人帮"，结束十年"文化大革命"</p>
+        <div class="kg-detail"><p>1976年9月毛泽东逝世，10月华国锋、叶剑英等代表中央将"四人帮"隔离审查，结束长达十年之久的"文化大革命"。"文化大革命"带来新中国成立后最严重的挫折和巨大损失，其发动有复杂的社会历史原因：社会主义国家历史很短，当时我们党对什么是社会主义、怎样建设社会主义没有完全搞清楚，因而在探索中走了弯路。但从《论十大关系》和中共八大到八字方针、全面整顿，党和人民不断总结经验、纠正失误，为新的历史时期开创中国特色社会主义提供了宝贵经验、理论准备和物质基础——历史总是在跌宕起伏的曲折过程中前进的。</p></div>
+      </div>
+    </div>
+    <div class="kg-rules-grid">
+      <div class="kg-rule r1">🔵 立场：把马克思主义基本原理同中国具体实际相结合</div>
+      <div class="kg-rule r2">🟠 教训：急于求成忽视经济规律、"以阶级斗争为纲"致严重挫折</div>
+      <div class="kg-rule r3">🟢 坚守：实事求是、民主法制，党和群众在困难中坚持斗争</div>
+      <div class="kg-rule r4">🔴 方向：在跌宕起伏的曲折中前进，为开创中国特色社会主义奠基</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ page6 结束页 ============ -->
+<div class="page-slide" id="page6">
+  <div class="hero-wrap" style="border-radius:36px; margin:0 -20px 28px;">
+    <div class="hero-unit">第二单元 · 社会主义建设道路的探索</div>
+    <h1 style="font-size:22pt;">第5课 · 艰辛探索与曲折发展</h1>
+    <div class="hero-sub" style="margin-top:14px;">✅ 本课学习完成</div>
+  </div>
+  <section class="recap-section">
+    <h2 class="recap-title">📋 核心要点回顾</h2>
+    <div class="recap-grid">
+      <div class="recap-card">
+        <div class="recap-card-num">一</div>
+        <h3>良好开端</h3>
+        <ul>
+          <li>1956年"双百"方针、《论十大关系》</li>
+          <li>提出"第二次结合"与十个方面关系</li>
+          <li>1956年<strong>中共八大</strong>正确分析主要矛盾</li>
+          <li>1957年《关于正确处理人民内部矛盾的问题》</li>
+        </ul>
+      </div>
+      <div class="recap-card">
+        <div class="recap-card-num">二</div>
+        <h3>艰辛探索</h3>
+        <ul>
+          <li>1958年总路线急于求成，掀起"大跃进"、人民公社化运动</li>
+          <li>1959—1961年国民经济严重困难</li>
+          <li>1961年<strong>八字方针</strong>、1962年"七千人大会"</li>
+          <li>1964年底提出<strong>"四个现代化"</strong>，1965年调整完成</li>
+        </ul>
+      </div>
+      <div class="recap-card">
+        <div class="recap-card-num">三</div>
+        <h3>"文化大革命"与教训</h3>
+        <ul>
+          <li>1966年夏全面发动，民主法制受践踏</li>
+          <li>1971年"九一三事件"；1975年全面整顿</li>
+          <li>1976年"四五运动"；10月粉碎"四人帮"</li>
+          <li>最严重挫折，<strong>历史在曲折中前进</strong></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+    <div class="bottom-nav">
+    <div><a href="八下-U1-第4课_独立自主的和平外交.html\">← 上一课：第4课 独立自主的和平外交</a></div>
+    <div><a href="八下导航页.html" class="nav-center">🏠 返回导航页</a></div>
+    <div><a href="八下-U1-第6课_社会主义建设的巨大成就和先锋模范.html\">下一课：第6课 社会主义建设的巨大成就和先锋模范 →</a></div>
+  </div>
+  <footer>
+    <p>统编版初中历史 · 八年级下册 · 第二单元</p>
+    <p>基于教材内容整理 · 仅供教学参考使用</p>
+  </footer>
+</div>
+
+<!-- ============ 底部翻页导航 ============ -->
+<div class="pg-nav">
+  <button onclick="prevPage()" id="pgPrev">◀ 上一页</button>
+  <div class="pg-dots" id="pgDots">
+    <span class="pg-dot active" onclick="goPage(0)"></span>
+    <span class="pg-dot" onclick="goPage(1)"></span>
+    <span class="pg-dot" onclick="goPage(2)"></span>
+    <span class="pg-dot" onclick="goPage(3)"></span>
+    <span class="pg-dot" onclick="goPage(4)"></span>
+    <span class="pg-dot" onclick="goPage(5)"></span>
+    <span class="pg-dot" onclick="goPage(6)"></span>
+  </div>
+  <span class="pg-counter" id="pgCounter">1/7</span>
+  <button onclick="nextPage()" id="pgNext">下一页 ▶</button>
+</div>
+<script>
+/* ===== 6.1 分页导航 ===== */
+var totalPages = 7;
+var currentPage = 0;
+var pgDots = document.querySelectorAll('.pg-dot');
+var pgCounter = document.getElementById('pgCounter');
+var pgPrev = document.getElementById('pgPrev');
+var pgNext = document.getElementById('pgNext');
+
+function goPage(n) {
+  if (n < 0 || n >= totalPages) return;
+  document.getElementById('page' + currentPage).classList.remove('active');
+  pgDots[currentPage].classList.remove('active');
+  currentPage = n;
+  document.getElementById('page' + currentPage).classList.add('active');
+  pgDots[currentPage].classList.add('active');
+  pgCounter.textContent = (currentPage + 1) + '/' + totalPages;
+  pgPrev.disabled = (currentPage === 0);
+  pgNext.disabled = (currentPage === totalPages - 1);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function nextPage() { if (currentPage < totalPages - 1) goPage(currentPage + 1); }
+function prevPage() { if (currentPage > 0) goPage(currentPage - 1); }
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); nextPage(); }
+  else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); prevPage(); }
+  else if (e.key === 'Home') { e.preventDefault(); goPage(0); }
+  else if (e.key === 'End') { e.preventDefault(); goPage(totalPages - 1); }
+});
+pgPrev.disabled = true;
+
+/* ===== 6.2 闯关进度追踪 ===== */
+var stageDone = { sort:false, fill:false, match:false, flips:false };
+function updateStageProgress() {
+  var stages = ['sort','fill','match','flips'];
+  var done = 0;
+  stages.forEach(function(s) { if (stageDone[s]) done++; });
+  var pct = Math.round(done / 4 * 100);
+  var bar = document.getElementById('stageProgressBar');
+  var lbl = document.getElementById('stageProgressLabel');
+  if (bar) bar.style.width = pct + '%';
+  if (lbl) {
+    if (done >= 4) lbl.textContent = '🏆 全部闯关完成！';
+    else lbl.textContent = done + '/4 关完成';
+  }
+}
+
+/* ===== 6.3 学习目标标记 ===== */
+var targetsDone = 0;
+function toggleTarget(el) {
+  el.classList.toggle('done');
+  targetsDone = document.querySelectorAll('.target-item.done').length;
+  if (targetsDone >= 4) document.getElementById('targetsDone').classList.add('show');
+  else document.getElementById('targetsDone').classList.remove('show');
+}
+
+/* ===== 6.4 标签页与手风琴 ===== */
+function switchTabV2(tabId) {
+  document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
+  document.querySelectorAll('.tab-panel').forEach(function(p) { p.classList.remove('active'); });
+  document.getElementById(tabId).classList.add('active');
+  var btns = document.querySelectorAll('.tab-btn');
+  for (var i = 0; i < btns.length; i++) {
+    if (btns[i].getAttribute('onclick').indexOf(tabId) >= 0) { btns[i].classList.add('active'); break; }
+  }
+}
+function toggleAccGrp(id) { var grp = document.getElementById(id); if (grp) grp.classList.toggle('open'); }
+function markMastered(grpId, btn) { btn.classList.add('done'); btn.textContent = '✅ 已掌握'; }
+
+/* ===== 6.5 答案显隐 + 选择题计分 ===== */
+function toggleAnswer(id) {
+  var el = document.getElementById(id);
+  if (el) {
+    el.classList.toggle('show');
+    var btn = el.previousElementSibling;
+    while (btn && btn.tagName !== 'BUTTON') { btn = btn.previousElementSibling; }
+    if (btn && btn.classList.contains('ans-btn')) {
+      btn.textContent = el.classList.contains('show') ? '隐藏答案' : (btn.getAttribute('data-orig') || '显示答案');
+    }
+  }
+}
+var correctAnswers = { q1:'B', q2:'C', q3:'A', q4:'D', q5:'B' };
+var mcDone = {};
+var matDone = {};
+var score = 0;
+function updateScore() { document.getElementById('scoreVal').textContent = score; }
+function optClick(el, opt, qid) {
+  if (mcDone[qid]) return;
+  var correct = correctAnswers[qid];
+  var opts = el.parentElement.querySelectorAll('label');
+  opts.forEach(function(o) {
+    o.classList.add('disabled');
+    var oText = o.textContent.trim().charAt(0);
+    if (oText === correct) { o.classList.add('correct'); }
+    else if (o === el) { o.classList.add('wrong'); }
+  });
+  mcDone[qid] = true;
+  if (opt === correct) score++;
+  updateScore();
+}
+function trackMatQ(id) {
+  if (matDone[id]) return;
+  matDone[id] = true; score++; updateScore();
+}
+function resetQuiz() {
+  mcDone = {}; matDone = {}; score = 0; updateScore();
+  document.querySelectorAll('.exercise').forEach(function(ex) {
+    ex.querySelectorAll('label').forEach(function(l) { l.classList.remove('disabled','correct','wrong'); });
+    ex.querySelectorAll('.a').forEach(function(a) { a.classList.remove('show'); });
+  });
+}
+
+/* ===== 6.6 栏目筛选 ===== */
+function filterCol(cat, chip) {
+  document.querySelectorAll('.filter-chip').forEach(function(c) { c.classList.remove('active'); });
+  chip.classList.add('active');
+  document.querySelectorAll('.col-box').forEach(function(box) {
+    if (cat === 'all' || box.getAttribute('data-cat') === cat) { box.classList.remove('filtered-out'); }
+    else { box.classList.add('filtered-out'); }
+  });
+}
+function toggleColBox(header) { header.parentElement.classList.toggle('open'); }
+
+/* ===== 6.7 拖拽排序（IIFE） ===== */
+(function initDragSort() {
+  var items = document.querySelectorAll('#sortPool1 .sort-item');
+  var slots = document.querySelectorAll('#page1 .sort-slot');
+  items.forEach(function(item) {
+    item.addEventListener('dragstart', function(e) {
+      e.dataTransfer.setData('text/plain', item.getAttribute('data-sortkey'));
+      item.classList.add('dragging');
+    });
+    item.addEventListener('dragend', function() { item.classList.remove('dragging'); });
+  });
+  slots.forEach(function(slot) {
+    slot.addEventListener('dragover', function(e) { e.preventDefault(); slot.classList.add('drag-over'); });
+    slot.addEventListener('dragleave', function() { slot.classList.remove('drag-over'); });
+    slot.addEventListener('drop', function(e) {
+      e.preventDefault(); slot.classList.remove('drag-over');
+      var key = e.dataTransfer.getData('text/plain');
+      if (slot.querySelector('.sort-item')) {
+        var old = slot.querySelector('.sort-item');
+        old.classList.remove('placed');
+        document.getElementById('sortPool1').appendChild(old);
+      }
+      var item = document.getElementById('item_' + key);
+      if (item) { slot.appendChild(item); item.classList.add('placed'); slot.classList.add('filled'); }
+    });
+    slot.addEventListener('click', function() {
+      var item = this.querySelector('.sort-item');
+      if (item && !item.classList.contains('dragging')) {
+        item.classList.remove('placed');
+        this.classList.remove('filled');
+        document.getElementById('sortPool1').appendChild(item);
+      }
+    });
+  });
+  var pool = document.getElementById('sortPool1');
+  pool.addEventListener('dragover', function(e) { e.preventDefault(); });
+  pool.addEventListener('drop', function(e) {
+    e.preventDefault();
+    var key = e.dataTransfer.getData('text/plain');
+    var item = document.getElementById('item_' + key);
+    if (item && item.classList.contains('placed')) {
+      item.classList.remove('placed');
+      var parentSlot = item.parentElement;
+      if (parentSlot.classList.contains('sort-slot')) { parentSlot.classList.remove('filled'); }
+      pool.appendChild(item);
+    }
+  });
+})();
+function checkSort() {
+  var correctOrder = ['kshi','k8da','kleap','k8char','k4mod','kcult'];
+  var slots = document.querySelectorAll('#page1 .sort-slot');
+  var result = document.getElementById('sortResult');
+  var allFilled = true;
+  var allCorrect = true;
+  slots.forEach(function(slot, i) {
+    var item = slot.querySelector('.sort-item');
+    if (!item) { allFilled = false; allCorrect = false; return; }
+    if (item.getAttribute('data-sortkey') === correctOrder[i]) {
+      slot.classList.add('correct'); slot.classList.remove('wrong');
+    } else {
+      slot.classList.add('wrong'); slot.classList.remove('correct');
+      allCorrect = false;
+    }
+  });
+  if (!allFilled) {
+    result.textContent = '❌ 请先将所有卡片拖入槽位';
+    result.className = 'sort-result show fail';
+    return;
+  }
+  if (allCorrect) {
+    result.textContent = '✅ 完全正确！';
+    result.className = 'sort-result show pass';
+    stageDone.sort = true;
+    updateStageProgress();
+    document.getElementById('stageSortDone').classList.add('show');
+  } else {
+    result.textContent = '❌ 顺序不对，请重试';
+    result.className = 'sort-result show fail';
+  }
+}
+
+/* ===== 6.8 填空填词 ===== */
+function checkFillBlanks() {
+  var inputs = document.querySelectorAll('#fillBlanks .fill-input');
+  var allCorrect = true;
+  inputs.forEach(function(inp) {
+    var answer = inp.getAttribute('data-answer');
+    var val = inp.value.trim();
+    if (val === answer) { inp.classList.add('correct'); inp.classList.remove('wrong'); }
+    else { inp.classList.add('wrong'); inp.classList.remove('correct'); allCorrect = false; }
+  });
+  var result = document.getElementById('fillResult');
+  if (allCorrect) {
+    result.textContent = '✅ 完全正确！';
+    result.className = 'sort-result show pass';
+    stageDone.fill = true;
+    updateStageProgress();
+    document.getElementById('stageFillDone').classList.add('show');
+  } else {
+    result.textContent = '❌ 有错误，请检查';
+    result.className = 'sort-result show fail';
+  }
+}
+
+/* ===== 6.9 连线匹配（左 selectMatch，右 pairMatch） ===== */
+var selectedLeft = null;
+var matchedPairs = [];
+function selectMatch(el) {
+  if (el.classList.contains('matched')) return;
+  document.querySelectorAll('.match-left.selected').forEach(function(e) { e.classList.remove('selected'); });
+  el.classList.add('selected');
+  selectedLeft = el;
+}
+function pairMatch(el) {
+  if (!selectedLeft) return;
+  if (el.classList.contains('matched')) return;
+  var leftCat = selectedLeft.getAttribute('data-match');
+  var rightCat = el.getAttribute('data-match');
+  if (leftCat === rightCat) {
+    selectedLeft.classList.add('matched');
+    selectedLeft.classList.remove('selected');
+    el.classList.add('matched');
+    matchedPairs.push(leftCat);
+    selectedLeft = null;
+    if (matchedPairs.length >= 5) {
+      document.getElementById('matchResult').textContent = '✅ 全部配对正确！';
+      document.getElementById('matchResult').className = 'sort-result show pass';
+      stageDone.match = true;
+      updateStageProgress();
+      document.getElementById('stageMatchDone').classList.add('show');
+    }
+  } else {
+    document.getElementById('matchResult').textContent = '❌ 配对不正确，请重试';
+    document.getElementById('matchResult').className = 'sort-result show fail';
+  }
+}
+
+/* ===== 6.11 翻转卡 ===== */
+function flipCard(el) {
+  el.classList.toggle('flipped');
+  var total = document.querySelectorAll('.flash-card').length;
+  var flipped = document.querySelectorAll('.flash-card.flipped').length;
+  if (total > 0 && flipped >= total) {
+    stageDone.flips = true;
+    updateStageProgress();
+    var doneEl = document.getElementById('stageFlipsDone');
+    if (doneEl) doneEl.classList.add('show');
+  }
+}
+
+/* ===== 6.12 知识结构图展开 ===== */
+function toggleKgDetail(node) {
+  node.classList.toggle('expanded');
+  var badge = node.querySelector('.kg-expand-badge');
+  if (badge) {
+    var arrow = badge.querySelector('.badge-arrow');
+    if (node.classList.contains('expanded')) {
+      if (arrow) arrow.textContent = '▼';
+      badge.childNodes[badge.childNodes.length-1].textContent = ' 收起详情';
+    } else {
+      if (arrow) arrow.textContent = '▶';
+      badge.childNodes[badge.childNodes.length-1].textContent = ' 点击展开';
+    }
+  }
+}
+
+/* ===== 6.13 deep-card 折叠 IIFE（v2.1.1 修复版） ===== */
+(function(){
+  var cards = document.querySelectorAll('.deep-card');
+  cards.forEach(function(card){
+    var hd = card.querySelector('.deep-card-hd');
+    var bd = card.querySelector('.deep-card-bd');
+    if (hd && bd) {
+      hd.removeAttribute('onclick');
+      hd.addEventListener('click', function(e) {
+        e.stopPropagation();
+        bd.classList.toggle('show');
+        hd.classList.toggle('active');
+      });
+    }
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>八下 第22课 实现第一个百年奋斗目标</title>
+<style>
+/* ========== CSS 变量（11个，v2.1.2 四关版） ========== */
+:root {
+  --primary: #7c6cf0;
+  --primary-dark: #3d2b8c;
+  --primary-light: #b3a8ff;
+  --bg: #f5f3ff;
+  --bg-card: #faf8ff;
+  --border: #dcd4f5;
+  --green: #27ae60;
+  --red: #e74c3c;
+  --orange: #f39c12;
+  --blue: #3498db;
+  --purple: #8e44ad;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: "SimHei","Microsoft YaHei","PingFang SC",sans-serif;
+  font-size: 14pt;
+  background: var(--bg);
+  color: #333;
+  line-height: 1.75;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 20px 80px;
+  overflow-x: hidden;
+}
+
+/* ========== 分页幻灯片系统 ========== */
+.page-slide { display: none; min-height: calc(100vh - 80px); padding-top: 10px; animation: slideIn 0.35s ease; }
+.page-slide.active { display: block; }
+@keyframes slideIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+.slide-header { text-align: center; padding: 14px 0 10px; margin-bottom: 16px; border-bottom: 2px solid var(--border); }
+.slide-header .module-num { font-size: 12pt; color: var(--primary); font-weight: 700; letter-spacing: 2px; }
+.slide-header .module-title { font-size: 18pt; color: var(--primary-dark); font-weight: 700; margin-top: 4px; }
+
+/* ========== 底部翻页导航 ========== */
+.pg-nav {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 9999;
+  background: #fff; box-shadow: 0 -2px 16px rgba(124,108,240,0.12);
+  display: flex; align-items: center; justify-content: center; gap: 14px;
+  padding: 8px 16px; height: 52px;
+}
+.pg-nav button {
+  background: var(--primary); color: #fff; border: none; border-radius: 18px;
+  padding: 6px 16px; font-size: 13pt; cursor: pointer; transition: all 0.2s; white-space: nowrap;
+}
+.pg-nav button:hover { background: #5a4ac7; transform: scale(1.05); }
+.pg-nav button:disabled { background: #ccc; cursor: not-allowed; transform: none; }
+.pg-nav .pg-dots { display: flex; gap: 8px; align-items: center; }
+.pg-nav .pg-dot { width: 12px; height: 12px; border-radius: 50%; background: #dcd4f5; cursor: pointer; transition: all 0.25s; }
+.pg-nav .pg-dot.active { background: var(--primary); transform: scale(1.3); }
+.pg-nav .pg-dot:hover:not(.active) { background: var(--primary-light); }
+.pg-nav .pg-counter { font-size: 13pt; font-weight: 700; color: var(--primary-dark); min-width: 40px; text-align: center; }
+
+/* ========== 封面页 ========== */
+.hero-wrap { background: linear-gradient(135deg,#3d2b8c,#5a4ac7,#7c6cf0); padding: 36px 20px 30px; text-align: center; color: #fff; border-radius: 0 0 36px 36px; box-shadow: 0 6px 30px rgba(61,43,140,0.20); margin: 0 -20px 28px; }
+.hero-wrap .hero-unit { font-size: 13pt; opacity: 0.82; letter-spacing: 2px; font-weight: 300; margin-bottom: 10px; }
+.hero-wrap h1 { font-size: 26pt; margin: 10px 0 8px; font-weight: 700; letter-spacing: 3px; color: #fff; }
+.hero-wrap .hero-sub { font-size: 14pt; opacity: 0.85; letter-spacing: 2px; font-weight: 300; }
+.learn-target { background: linear-gradient(135deg, #f0edff, #e0daff); border-radius: 12px; padding: 20px 24px; margin-bottom: 24px; border: 1px solid var(--border); }
+.learn-target h3 { color: var(--primary-dark); font-size: 16pt; margin-bottom: 12px; }
+.learn-target .target-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; }
+.learn-target .target-item { font-size: 13.5pt; padding: 6px 8px; border-bottom: 1px dashed var(--border); cursor: pointer; transition: all 0.2s; border-radius: 6px; }
+.learn-target .target-item:hover { background: rgba(124,108,240,0.08); }
+.learn-target .target-item.done { opacity: 0.45; text-decoration: line-through; color: #999; background: rgba(39,174,96,0.06); }
+.start-btn { display: block; margin: 20px auto 10px; background: linear-gradient(135deg, #7c6cf0, #5a4ac7); color: #fff; border: none; border-radius: 24px; padding: 12px 36px; font-size: 16pt; font-weight: 700; cursor: pointer; transition: all 0.25s; box-shadow: 0 4px 14px rgba(124,58,237,0.30); }
+.start-btn:hover { transform: scale(1.05); box-shadow: 0 6px 20px rgba(124,58,237,0.40); }
+
+/* ========== 标签页 ========== */
+.tab-bar { display: flex; gap: 0; margin-bottom: 0; border-radius: 12px 12px 0 0; overflow: hidden; }
+.tab-btn { flex: 1; padding: 14px 8px; font-size: 14pt; font-weight: 700; border: none; cursor: pointer; text-align: center; transition: all 0.25s; background: #e8e0ff; color: #5a4ac7; letter-spacing: 1px; }
+.tab-btn.active { background: linear-gradient(135deg, #7c6cf0, #5a4ac7); color: #fff; }
+.tab-btn:hover:not(.active) { background: #d5cef0; }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* ========== 闯关进度条 ========== */
+.stage-progress-wrap { background: #e8e0ff; border-radius: 10px; padding: 10px 14px; margin-bottom: 16px; }
+.stage-progress-bar-bg { background: #fff; border-radius: 6px; height: 8px; overflow: hidden; margin: 6px 0; }
+.stage-progress-bar-fill { background: linear-gradient(90deg,#7c6cf0,#5a4ac7); height: 100%; border-radius: 6px; transition: width 0.5s ease; width: 0%; }
+.stage-progress-text { display: flex; justify-content: space-between; font-size: 11pt; color: #888; }
+.stage-progress-text strong { color: var(--primary-dark); }
+.challenge-title { text-align: center; font-size: 14pt; font-weight: 700; color: var(--primary-dark); margin: 10px 0; padding: 8px; background: #f0edff; border-radius: 10px; }
+
+/* ========== 知识卡片组件 ========== */
+.timeline-bar { background: #f0edff; border-radius: 8px; padding: 8px 16px; font-size: 12pt; color: #5a4ac7; text-align: center; margin-bottom: 12px; letter-spacing: 1px; }
+.kp-card { background: var(--bg-card); border-left: 4px solid var(--primary); border-radius: 0 10px 10px 0; padding: 18px 22px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(124,108,240,0.08); }
+.kp-card h3 { color: var(--primary-dark); font-size: 16pt; margin-bottom: 10px; }
+.kp-card ul { padding-left: 22px; } .kp-card li { margin: 6px 0; font-size: 14pt; }
+.link-bar { border: 2px dashed #d5cef0; border-radius: 10px; padding: 12px 16px; margin-top: 14px; background: #faf8ff; font-size: 13pt; color: #5a4ac7; }
+.kwd { background: #ffeb3b; padding: 1px 4px; border-radius: 3px; }
+.tag-zhongkao { background: #f39c12; color: #fff; border-radius: 12px; padding: 2px 10px; font-size: 11pt; display: inline-block; margin-right: 4px; }
+.tag-value { background: #e74c3c; color: #fff; border-radius: 12px; padding: 2px 10px; font-size: 11pt; display: inline-block; margin-right: 4px; }
+.tag-soc { background: #3498db; color: #fff; border-radius: 12px; padding: 2px 10px; font-size: 11pt; display: inline-block; margin-right: 4px; }
+
+/* ========== 手风琴 + deep-card ========== */
+.acc-group { margin-bottom: 16px; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+.acc-group-hd { display: flex; justify-content: space-between; align-items: center; padding: 16px 22px; cursor: pointer; user-select: none; transition: all 0.25s; }
+.acc-group-hd.pt1 { background: linear-gradient(135deg, #3498db, #5dade2); }
+.acc-group-hd.pt2 { background: linear-gradient(135deg, #e67e22, #f0ad4e); }
+.acc-group-hd.pt3 { background: linear-gradient(135deg, #8e44ad, #a569bd); }
+.acc-group-hd h3 { color: #fff; font-size: 15pt; margin: 0; }
+.acc-group-hd .acc-arrow { color: #fff; font-size: 18pt; transition: transform 0.3s; }
+.acc-group.open .acc-arrow { transform: rotate(180deg); }
+.acc-group-bd { display: none; background: #fff; border: 1px solid #eee; border-top: none; }
+.acc-group.open .acc-group-bd { display: block; }
+.acc-mastered { display: flex; justify-content: flex-end; padding: 10px 22px; background: #faf8ff; border-top: 1px solid #eee; }
+.acc-mastered button { background: var(--green); color: #fff; border: none; border-radius: 16px; padding: 6px 16px; font-size: 12pt; cursor: pointer; transition: all 0.2s; }
+.acc-mastered button:hover { transform: scale(1.05); }
+.acc-mastered button.done { background: #ccc; pointer-events: none; }
+.deep-card { margin: 10px 18px 10px; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
+.deep-card-hd { background: linear-gradient(135deg, #e67e22, #f0ad4e); color: #fff; padding: 10px 16px; font-size: 13.5pt; font-weight: 700; cursor: pointer; user-select: none; }
+.deep-card-bd { display: none; background: #fff; padding: 14px 18px; border: 1px solid #eee; border-top: none; font-size: 13pt; }
+.deep-card-bd.show { display: block; }
+.deep-card-bd p { margin: 6px 0; }
+.diff-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13pt; }
+.diff-table th { background: linear-gradient(135deg, #7c6cf0, #5a4ac7); color: #fff; padding: 10px 12px; text-align: center; }
+.diff-table td { padding: 8px 12px; border: 1px solid var(--border); text-align: center; }
+.diff-table tr:nth-child(even) { background: #faf8ff; }
+
+/* ========== Page3 栏目筛选系统 ========== */
+.filter-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+.filter-chip { padding: 6px 14px; border: 2px solid var(--border); border-radius: 20px; background: #fff; font-size: 12pt; cursor: pointer; transition: all 0.2s; font-weight: 600; color: #5a4ac7; }
+.filter-chip:hover { border-color: var(--primary); background: #f0edff; }
+.filter-chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.col-box { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 18px; box-shadow: 0 2px 8px rgba(124,108,240,0.06); transition: all 0.3s; }
+.col-box.filtered-out { display: none; }
+.col-header { background: linear-gradient(135deg, #7c6cf0, #5a4ac7); color: #fff; padding: 10px 20px; font-size: 15pt; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+.col-header .col-toggle { font-size: 16pt; transition: transform 0.3s; }
+.col-box.open .col-toggle { transform: rotate(180deg); }
+.col-body { display: none; padding: 16px 20px; background: #fff; font-size: 13.5pt; }
+.col-box.open .col-body { display: block; }
+.col-body p { margin: 6px 0; }
+
+/* ========== Page4 课堂训练 ========== */
+.score-banner { background: linear-gradient(135deg, #f0edff, #e0daff); border-radius: 12px; padding: 14px 20px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; border: 1px solid var(--border); }
+.score-number { font-size: 22pt; font-weight: 700; color: var(--primary-dark); }
+.score-reset { background: transparent; border: 2px solid var(--primary); color: var(--primary); border-radius: 16px; padding: 4px 14px; font-size: 12pt; cursor: pointer; transition: all 0.2s; }
+.score-reset:hover { background: var(--primary); color: #fff; }
+.exercise { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px; margin-bottom: 18px; }
+.q-text { font-size: 14pt; margin: 10px 0 6px; }
+.options label { display: block; padding: 8px 14px; margin: 4px 0; border: 1px solid var(--border); border-radius: 8px; cursor: pointer; font-size: 14pt; transition: all 0.2s; background: #faf8ff; }
+.options label:hover { background: #f0edff; border-color: var(--primary); }
+.options label.disabled { pointer-events: none; }
+.options label.correct { background: #d4efdf; border-color: var(--green); color: var(--green); font-weight: 700; }
+.options label.wrong { background: #fadbd8; border-color: var(--red); color: var(--red); }
+.source-material { border-left: 4px solid var(--primary); padding: 8px 14px; margin: 8px 0; background: #faf8ff; font-size: 13pt; }
+.source-ref { text-align: right; color: #888; font-size: 10pt; margin-bottom: 8px; }
+
+/* ========== 答案区（通用） ========== */
+.a { display: none; background: #f0edff; border: 1px solid #d5cef0; border-radius: 8px; padding: 12px 16px; margin: 10px 0; font-size: 14pt; }
+.a.show { display: block; }
+.a p { margin: 5px 0; }
+.ans-btn { background: var(--primary); color: #fff; border: none; border-radius: 20px; padding: 6px 18px; font-size: 12pt; cursor: pointer; margin: 6px 0; transition: all 0.2s; }
+.ans-btn:hover { transform: scale(1.05); background: #5a4ac7; }
+
+/* ========== Page5 知识结构图 ========== */
+.kg-wrap-simple { background: #fff; border-radius: 14px; padding: 24px; max-width: 700px; margin: 0 auto; box-shadow: 0 2px 12px rgba(124,108,240,0.08); }
+.kg-title { text-align: center; font-size: 17pt; font-weight: 700; color: var(--primary-dark); margin-bottom: 20px; }
+.kg-chain { display: flex; flex-direction: column; align-items: center; }
+.kg-node { width: 90%; border-radius: 12px; padding: 16px 20px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.06); cursor: pointer; transition: all 0.3s; position: relative; }
+.kg-node:hover { transform: scale(1.03); box-shadow: 0 4px 20px rgba(124,108,240,0.25); }
+.kg-node:active { transform: scale(0.98); }
+.kg-node.left { align-self: flex-start; } .kg-node.right { align-self: flex-end; }
+.kg-node.c1 { background: #e8e0ff; border: 2px solid #7c6cf0; }
+.kg-node.c2 { background: #fff3e0; border: 2px solid #f0ad4e; }
+.kg-node.c3 { background: #e0f2e9; border: 2px solid #27ae60; }
+.kg-node.c4 { background: #fdecea; border: 2px solid #e74c3c; }
+.kg-node strong { display: block; font-size: 14pt; margin: 6px 0; }
+.kg-node p { font-size: 12pt; color: #555; margin: 4px 0; }
+.kg-icon { font-size: 22pt; }
+.kg-arrow { font-size: 20pt; color: var(--primary); margin: 4px 0; }
+@keyframes kgPulse { 0%, 100% { box-shadow: 0 2px 8px rgba(0,0,0,0.06); } 50% { box-shadow: 0 2px 20px rgba(124,108,240,0.18); } }
+.kg-node.pulse { animation: kgPulse 3s ease-in-out infinite; }
+.kg-expand-badge { position: absolute; top: -10px; right: -8px; background: var(--primary); color: #fff; font-size: 11pt; font-weight: 600; padding: 3px 10px 3px 8px; border-radius: 12px; box-shadow: 0 2px 8px rgba(124,108,240,0.35); white-space: nowrap; transition: all 0.3s; z-index: 2; }
+.kg-expand-badge .badge-arrow { display: inline-block; margin-right: 3px; transition: transform 0.3s; }
+.kg-node.expanded .kg-expand-badge { background: #27ae60; box-shadow: 0 2px 8px rgba(39,174,96,0.35); }
+.kg-node.expanded .kg-expand-badge .badge-arrow { transform: rotate(180deg); }
+.kg-detail { max-height: 0; overflow: hidden; font-size: 12pt; color: #666; margin-top: 0; padding-top: 0; border-top: none; transition: all 0.4s ease; }
+.kg-node.expanded .kg-detail { max-height: 300px; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #ddd; }
+.kg-node.expanded { animation: none; }
+.kg-hint-banner { background: linear-gradient(135deg, #e8e0ff, #f3e8ff); border: 1.5px dashed var(--primary); border-radius: 10px; padding: 10px 18px; margin-bottom: 18px; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 13pt; font-weight: 600; color: var(--primary-dark); }
+.kg-hint-banner .hint-click { display: inline-block; background: var(--primary); color: #fff; padding: 2px 10px; border-radius: 10px; font-size: 12pt; margin: 0 4px; }
+.kg-rules-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+.kg-rule { padding: 10px 14px; border-radius: 10px; font-size: 12.5pt; text-align: center; font-weight: 600; }
+.kg-rule.r1 { background: #e8e0ff; color: #5a4ac7; }
+.kg-rule.r2 { background: #fff3e0; color: #e67e22; }
+.kg-rule.r3 { background: #e0f2e9; color: #27ae60; }
+.kg-rule.r4 { background: #fdecea; color: #e74c3c; }
+
+/* ========== 四关交互组件 ========== */
+/* ① 拖拽排序 */
+.sort-pool { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; justify-content: center; }
+.sort-item { padding: 8px 16px; background: #fff; border: 2px solid var(--primary); border-radius: 10px; cursor: grab; font-weight: 700; font-size: 13pt; color: #5a4ac7; user-select: none; transition: all 0.2s; }
+.sort-item:active { cursor: grabbing; }
+.sort-item.dragging { opacity: 0.35; }
+.sort-item.placed { background: #e0daff; cursor: default; pointer-events: none; opacity: 0.6; }
+.sort-slots { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; justify-content: center; }
+.sort-slot { min-width: 90px; min-height: 46px; border: 2px dashed #dcd4f5; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 12pt; transition: all 0.2s; background: #faf8ff; position: relative; }
+.sort-slot.filled { border-style: solid; background: #f0edff; }
+.sort-slot.correct { border-color: var(--green); background: #d4efdf; }
+.sort-slot.wrong { border-color: var(--red); background: #fadbd8; }
+.sort-slot .slot-label { position: absolute; top: -20px; font-size: 10pt; color: #999; white-space: nowrap; }
+.sort-check-btn { display: block; margin: 10px auto; }
+.sort-result { display: none; text-align: center; padding: 8px; border-radius: 8px; margin-top: 8px; font-weight: 700; font-size: 13pt; }
+.sort-result.show { display: block; }
+.sort-result.pass { background: #d4efdf; color: var(--green); border: 1px solid var(--green); }
+.sort-result.fail { background: #fadbd8; color: var(--red); border: 1px solid var(--red); }
+/* ② 填空填词 */
+.fill-blank-wrap { margin: 14px 0; }
+.fill-blank-row { display: flex; align-items: center; margin: 8px 0; font-size: 13pt; flex-wrap: wrap; gap: 6px; }
+.fill-input { width: 110px; padding: 8px 12px; border: 2px solid #dcd4f5; border-radius: 8px; font-size: 13pt; text-align: center; transition: all 0.2s; background: #faf8ff; }
+.fill-input:focus { border-color: var(--primary); outline: none; box-shadow: 0 0 0 3px rgba(124,108,240,0.15); }
+.fill-input.correct { border-color: var(--green); background: #d4efdf; color: var(--green); font-weight: 700; }
+.fill-input.wrong { border-color: var(--red); background: #fadbd8; color: var(--red); }
+/* ③ 连线匹配 */
+.match-area { background: #faf8ff; border-radius: 12px; padding: 16px; margin: 12px 0; border: 1px solid var(--border); }
+.match-cols { display: flex; gap: 30px; justify-content: center; flex-wrap: wrap; }
+.match-col { display: flex; flex-direction: column; gap: 8px; min-width: 110px; }
+.match-col-label { text-align: center; font-weight: 700; font-size: 12pt; color: var(--primary-dark); margin-bottom: 4px; }
+.match-item { padding: 10px 14px; border-radius: 10px; font-size: 12pt; cursor: pointer; transition: all 0.2s; border: 2px solid #dcd4f5; background: #fff; text-align: center; }
+.match-item.selected { border-color: var(--primary); background: #f0edff; box-shadow: 0 0 0 3px rgba(124,108,240,0.2); }
+.match-item.matched { border-color: var(--green); background: #d4efdf; color: var(--green); cursor: default; opacity: 0.75; }
+/* ④ 翻转卡 */
+.flash-section { margin: 18px 0; }
+.flash-section-title { text-align: center; font-size: 13pt; color: var(--primary-dark); margin-bottom: 10px; font-weight: 700; }
+.flash-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; }
+.flash-card { perspective: 700px; height: 140px; cursor: pointer; }
+.flash-inner { position: relative; width: 100%; height: 100%; transition: transform 0.5s; transform-style: preserve-3d; }
+.flash-card.flipped .flash-inner { transform: rotateY(180deg); }
+.flash-front, .flash-back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 12px; display: flex; align-items: center; justify-content: center; padding: 10px; font-size: 11pt; text-align: center; }
+.flash-front { background: linear-gradient(135deg,#7c6cf0,#5a4ac7); color: #fff; font-weight: 700; }
+.flash-back { background: #fff; color: #333; transform: rotateY(180deg); border: 2px solid var(--primary); font-size: 10.5pt; line-height: 1.5; }
+/* 关卡通过动画 */
+.stage-done { display: none; background: linear-gradient(135deg,#d4efdf,#a9dfbf); border: 2px solid var(--green); border-radius: 14px; padding: 14px 18px; margin: 12px 0; text-align: center; font-size: 14pt; font-weight: 700; color: var(--green); animation: fadeInUp 0.4s ease; }
+.stage-done.show { display: block; }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ========== 结束页 ========== */
+.recap-section { margin-bottom: 24px; }
+.recap-title { text-align: center; font-size: 17pt; font-weight: 700; color: var(--primary-dark); margin-bottom: 16px; }
+.recap-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.recap-card { background: #fff; border-radius: 14px; padding: 20px 16px 14px; border: 1px solid var(--border); box-shadow: 0 3px 12px rgba(124,108,240,0.08); position: relative; text-align: left; }
+.recap-card-num { position: absolute; top: -12px; left: 16px; width: 28px; height: 28px; border-radius: 50%; background: var(--primary); color: #fff; font-size: 14pt; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.recap-card h3 { font-size: 14pt; font-weight: 700; color: var(--primary-dark); margin: 4px 0 10px; padding-bottom: 8px; border-bottom: 2px solid var(--primary-light); }
+.recap-card ul { list-style: none; padding: 0; }
+.recap-card ul li { font-size: 12.5pt; line-height: 1.7; padding: 4px 0 4px 18px; position: relative; color: #444; }
+.recap-card ul li::before { content: '\25B8'; position: absolute; left: 0; top: 4px; color: var(--primary); font-size: 10pt; }
+.recap-card ul li strong { color: var(--primary-dark); }
+.bottom-nav { display: flex; justify-content: space-between; align-items: center; background: #fff; padding: 14px 20px; margin: 20px 0; border-radius: 12px; box-shadow: 0 2px 10px rgba(124,108,240,0.08); font-size: 12pt; }
+.bottom-nav a { color: #5a4ac7; text-decoration: none; }
+.bottom-nav a.disabled { color: #a89fc4; pointer-events: none; cursor: default; }
+.bottom-nav .nav-center { font-weight: 700; color: var(--primary-dark); }
+footer { text-align: center; padding: 20px 0 10px; border-top: 2px solid var(--border); margin-top: 24px; font-size: 12pt; color: #999; }
+footer p { margin: 4px 0; }
+
+/* ========== 响应式 ========== */
+@media (max-width: 680px) {
+  .recap-grid { grid-template-columns: 1fr; }
+  .flash-grid { grid-template-columns: 1fr 1fr; }
+  .learn-target .target-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<!-- ============ page0 封面 ============ -->
+<div class="page-slide active" id="page0">
+  <div class="hero-wrap">
+    <div class="hero-unit">第七单元 · 全面建设社会主义现代化国家</div>
+    <h1>第22课 · 实现第一个百年奋斗目标</h1>
+    <div class="hero-sub">统编版初中历史　八年级下册</div>
+  </div>
+  <div class="learn-target" id="learnTargets">
+    <h3>🎯 学习目标（点击标记已了解 → 闯关解锁知识要点）</h3>
+    <div class="target-grid">
+      <div class="target-item" onclick="toggleTarget(this)" data-id="t1">🕐 <strong>时空观念：</strong>识记2013年9月上海自贸区挂牌、2020年提出构建新发展格局、2021年7月1日庆祝中国共产党成立100周年大会、2021年11月中共十九届六中全会通过《决议》、2022年北京冬奥会冬残奥会与中共二十大等关键节点</div>
+      <div class="target-item" onclick="toggleTarget(this)" data-id="t2">📜 <strong>史料实证：</strong>依据材料研读关于"坚持独立自主"的论述、相关史事关于自贸区与自贸试验区的统计数据，说明第一个百年奋斗目标实现的历史依据与新时代改革开放的新进展</div>
+      <div class="target-item" onclick="toggleTarget(this)" data-id="t3">🔍 <strong>历史解释：</strong>理解"两个确立"的决定性意义与"十个坚持"历史经验的内在逻辑，把握新发展格局与区域重大战略、全面小康的历史意义、铸牢中华民族共同体意识的内在联系</div>
+      <div class="target-item" onclick="toggleTarget(this)" data-id="t4">❤️ <strong>家国情怀：</strong>感悟"请党放心，强国有我"的青春担当与"各民族像石榴籽一样紧紧抱在一起"的共同体理念，认识第一个百年奋斗目标实现在中华民族复兴史上的里程碑意义</div>
+    </div>
+    <div class="stage-done" id="targetsDone">✅ 学习目标已全部了解，可以开始学习！</div>
+  </div>
+  <button class="start-btn" onclick="goPage(1)">📖 开始学习 →</button>
+</div>
+
+<!-- ============ page1 知识要点 + 四关闯关 ============ -->
+<div class="page-slide" id="page1">
+  <div class="slide-header">
+    <div class="module-num">模块一</div>
+    <div class="module-title">知识要点 · 闯关解锁</div>
+  </div>
+  <div class="stage-progress-wrap">
+    <div class="stage-progress-text">
+      <span>🏆 学习进度</span><strong id="stageProgressLabel">0/4 关完成</strong>
+    </div>
+    <div class="stage-progress-bar-bg">
+      <div class="stage-progress-bar-fill" id="stageProgressBar" style="width:0%"></div>
+    </div>
+  </div>
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTabV2('tab1')">一、中国共产党成立100周年</button>
+    <button class="tab-btn" onclick="switchTabV2('tab2')">二、构建新发展格局</button>
+    <button class="tab-btn" onclick="switchTabV2('tab3')">三、全面建成小康社会</button>
+    <button class="tab-btn" onclick="switchTabV2('tab4')">四、铸牢中华民族共同体意识</button>
+  </div>
+
+  <!-- ===== Tab1：中国共产党成立100周年 + ①拖拽排序 + 翻转卡 ===== -->
+  <div class="kp-card tab-panel active" id="tab1">
+    <div class="timeline-bar">2013年9月 上海自贸区挂牌　→　2020年 构建新发展格局　→　2021年7月1日 七一大会宣告实现第一个百年奋斗目标　→　2021年11月 十九届六中全会通过《决议》　→　2022年 北京冬奥会、中共二十大</div>
+    <h3>一、中国共产党成立100周年</h3>
+    <ul>
+      <li><span class="kwd">课文导入</span>：在中国共产党百年庆典上，由<span class="kwd">1068名共青团员和少先队员代表</span>组成的献词方阵，发出"<span class="kwd">请党放心，强国有我</span>"的铮铮誓言："今天，我们站在天安门广场，紧贴着祖国的心房。今天，我们歌颂人民英雄的荣光，见证如他们所愿的梦想。今天，我们向党致以青春的礼赞，走过百年、风华正茂的中国共产党。"设问：<strong>了解中国共产党百年奋斗的历程与经验吗？</strong>（教材配图按规范不录用原图）</li>
+      <li><span class="kwd">庆祝中国共产党成立100周年大会（2021年7月1日）</span>：在<span class="kwd">天安门广场</span>隆重举行。习近平庄严宣告：经过全党全国各族人民持续奋斗，<span class="kwd">我们实现了第一个百年奋斗目标，在中华大地上全面建成了小康社会，历史性地解决了绝对贫困问题，正在意气风发向着全面建成社会主义现代化强国的第二个百年奋斗目标迈进</span>。</li>
+      <li><span class="kwd">中共十九届六中全会（2021年11月）</span>：通过<span class="kwd">《中共中央关于党的百年奋斗重大成就和历史经验的决议》</span>，全面总结四个历史时期的重大成就和历史经验，重点总结新时代党和国家事业取得的历史性成就、发生的历史性变革和积累的新鲜经验。</li>
+      <li><span class="kwd">"两个确立"</span>：<span class="kwd">确立习近平同志党中央的核心、全党的核心地位，确立习近平新时代中国特色社会主义思想的指导地位</span>，对新时代党和国家事业发展、对推进中华民族伟大复兴历史进程具有<span class="kwd">决定性意义</span>。</li>
+      <li><span class="kwd">理论定位</span>：习近平新时代中国特色社会主义思想是<span class="kwd">当代中国马克思主义、21世纪马克思主义，是中华文化和中国精神的时代精华，实现了马克思主义中国化新的飞跃</span>。</li>
+      <li><span class="kwd">"十个坚持"历史经验（示意图仅文字解析）</span>：<span class="kwd">坚持党的领导、坚持人民至上、坚持理论创新、坚持独立自主、坚持中国道路、坚持胸怀天下、坚持开拓创新、坚持敢于斗争、坚持统一战线、坚持自我革命</span>。其中，<span class="kwd">党的领导是根本保证、人民至上是根本立场、独立自主是根本原则、自我革命是党永葆先进性和纯洁性、始终走在时代前列的根本途径</span>。（教材「中国共产党百年奋斗的历史经验示意图」按规范不录用原图、不自绘、不设图形点击题）</li>
+    </ul>
+    <div class="link-bar">📌 <strong>中考常考：</strong><strong>2021年7月1日</strong>七一大会宣告<strong>实现第一个百年奋斗目标</strong>、<strong>全面建成小康社会</strong>、<strong>历史性解决绝对贫困问题</strong>；<strong>2021年11月中共十九届六中全会</strong>通过<strong>《中共中央关于党的百年奋斗重大成就和历史经验的决议》</strong>，明确<strong>"两个确立"的决定性意义</strong>；"十个坚持"中<strong>党的领导是根本保证、人民至上是根本立场、独立自主是根本原则、自我革命是根本途径</strong>。<span class="tag-zhongkao">中考链接</span></div>
+
+    <!-- ① 拖拽排序 -->
+    <div class="challenge-title">🎮 挑战一：请将本课大事按时间先后拖入槽位</div>
+    <div class="sort-pool" id="sortPool1">
+      <span class="sort-item" draggable="true" data-sortkey="k2022shibada" id="item_k2022shibada">2022年10月 中共二十大召开，擘画全面建设社会主义现代化国家宏伟蓝图</span>
+      <span class="sort-item" draggable="true" data-sortkey="k2020xingge" id="item_k2020xingge">2020年 中共中央提出加快构建新发展格局；6月印发《海南自由贸易港建设总体方案》</span>
+      <span class="sort-item" draggable="true" data-sortkey="k2021qiyi" id="item_k2021qiyi">2021年7月1日 庆祝中国共产党成立100周年大会隆重举行，宣告实现第一个百年奋斗目标</span>
+      <span class="sort-item" draggable="true" data-sortkey="k2021liuzhong" id="item_k2021liuzhong">2021年11月 中共十九届六中全会通过《中共中央关于党的百年奋斗重大成就和历史经验的决议》</span>
+      <span class="sort-item" draggable="true" data-sortkey="k2013shanghai" id="item_k2013shanghai">2013年9月 中国（上海）自由贸易试验区挂牌，开创我国自贸区建设先河</span>
+      <span class="sort-item" draggable="true" data-sortkey="k2022dongao" id="item_k2022dongao">2022年2月至3月 北京冬奥会、冬残奥会成功举办</span>
+    </div>
+    <div class="sort-slots">
+      <div class="sort-slot" data-slot="0"><span class="slot-label">第1步</span></div>
+      <div class="sort-slot" data-slot="1"><span class="slot-label">第2步</span></div>
+      <div class="sort-slot" data-slot="2"><span class="slot-label">第3步</span></div>
+      <div class="sort-slot" data-slot="3"><span class="slot-label">第4步</span></div>
+      <div class="sort-slot" data-slot="4"><span class="slot-label">第5步</span></div>
+      <div class="sort-slot" data-slot="5"><span class="slot-label">第6步</span></div>
+    </div>
+    <button class="ans-btn sort-check-btn" onclick="checkSort()">✅ 提交排序</button>
+    <div class="sort-result" id="sortResult"></div>
+    <div class="stage-done" id="stageSortDone">🎉 第①关通过！本课大事时序已掌握</div>
+
+    <!-- 翻转卡 -->
+    <div class="flash-section">
+      <div class="flash-section-title">🧠 核心概念翻转卡（点击翻面）</div>
+      <div class="flash-grid">
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">七一大会与第一个百年奋斗目标</div><div class="flash-back">2021年7月1日，庆祝中国共产党成立100周年大会在天安门广场隆重举行。习近平庄严宣告：经过全党全国各族人民持续奋斗，我们实现了第一个百年奋斗目标，在中华大地上全面建成了小康社会，历史性地解决了绝对贫困问题，正在意气风发向着全面建成社会主义现代化强国的第二个百年奋斗目标迈进。由1068名共青团员和少先队员代表组成的献词方阵发出"请党放心，强国有我"的铮铮誓言。</div></div></div>
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">"两个确立"及其决定性意义</div><div class="flash-back">中共十九届六中全会（2021年11月）通过《中共中央关于党的百年奋斗重大成就和历史经验的决议》，全面总结四个历史时期的重大成就和历史经验，重点总结新时代党和国家事业取得的历史性成就、发生的历史性变革和积累的新鲜经验。决议明确：确立习近平同志党中央的核心、全党的核心地位，确立习近平新时代中国特色社会主义思想的指导地位，对新时代党和国家事业发展、对推进中华民族伟大复兴历史进程具有决定性意义。</div></div></div>
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">"十个坚持"历史经验与理论定位</div><div class="flash-back">"十个坚持"：坚持党的领导、坚持人民至上、坚持理论创新、坚持独立自主、坚持中国道路、坚持胸怀天下、坚持开拓创新、坚持敢于斗争、坚持统一战线、坚持自我革命。其中党的领导是根本保证，人民至上是根本立场，独立自主是根本原则，自我革命是党永葆先进性和纯洁性、始终走在时代前列的根本途径。习近平新时代中国特色社会主义思想是当代中国马克思主义、21世纪马克思主义，是中华文化和中国精神的时代精华，实现了马克思主义中国化新的飞跃。（教材历史经验示意图按规范仅文字解析）</div></div></div>
+      </div>
+    </div>
+  </div>
+  <!-- ===== Tab2：构建新发展格局 + ②填空 + 翻转卡 ===== -->
+  <div class="kp-card tab-panel" id="tab2">
+    <div class="timeline-bar">2013年9月 上海自贸区挂牌　→　2020年 提出构建新发展格局、印发《海南自由贸易港建设总体方案》　→　截至2024年 对外签署自贸协定23个、设立22个自贸试验区</div>
+    <h3>二、构建新发展格局</h3>
+    <ul>
+      <li><span class="kwd">提出（2020年）</span>：<span class="kwd">2020年，中共中央深入分析我国发展环境面临的深刻复杂变化，提出加快构建以国内大循环为主体、国内国际双循环相互促进的新发展格局</span>。贯彻新发展理念、推动高质量发展。</li>
+      <li><span class="kwd">区域重大战略</span>：制定<span class="kwd">京津冀协同发展、长江经济带发展、粤港澳大湾区建设、长三角一体化发展、黄河流域生态保护和高质量发展</span>等区域重大战略。</li>
+      <li><span class="kwd">高水平对外开放</span>：实行更加积极主动的开放战略，构建面向全球的高标准自由贸易区网络，加快推进<span class="kwd">自由贸易试验区、海南自由贸易港</span>建设，推进<span class="kwd">人民币国际化</span>；中国成为<span class="kwd">150多个国家和地区的主要贸易伙伴，货物贸易总额居世界第一</span>，吸引外资和对外投资居世界前列。</li>
+      <li><span class="kwd">相关史事（自贸区建设）</span>：<span class="kwd">2013年9月，中国（上海）自由贸易试验区挂牌，开创了我国自贸区建设的先河</span>；<span class="kwd">2020年6月，中共中央、国务院印发《海南自由贸易港建设总体方案》</span>；<span class="kwd">截至2024年，我国对外签署的自贸协定增加到23个，共设立22个自贸试验区</span>。我国自贸区建设形成了覆盖东西南北中、广袤又各具特色的格局，彰显了改革开放试验田的作用。</li>
+    </ul>
+    <div class="link-bar">📌 <strong>中考常考：</strong><strong>2020年</strong>提出加快构建<strong>以国内大循环为主体、国内国际双循环相互促进</strong>的新发展格局；<strong>2013年9月中国（上海）自由贸易试验区挂牌</strong>开创自贸区建设先河；<strong>2020年6月印发《海南自由贸易港建设总体方案》</strong>；截至2024年<strong>23个自贸协定、22个自贸试验区</strong>；中国成为<strong>150多个国家和地区的主要贸易伙伴，货物贸易总额居世界第一</strong>。<span class="tag-soc">史料实证</span></div>
+
+    <!-- ② 填空填词 -->
+    <div class="challenge-title">🎮 挑战二：填写构建新发展格局与高水平开放关键词</div>
+    <div class="fill-blank-wrap" id="fillBlanks">
+      <div class="fill-blank-row">1. <input type="text" class="fill-input" data-answer="2020年" placeholder="填年份"> ，中共中央提出加快构建新发展格局。</div>
+      <div class="fill-blank-row">2. 新发展格局是 <input type="text" class="fill-input" data-answer="以国内大循环为主体、国内国际双循环相互促进" placeholder="填完整表述"> 的新发展格局。</div>
+      <div class="fill-blank-row">3. <input type="text" class="fill-input" data-answer="中国（上海）自由贸易试验区" placeholder="填首个自贸区名称"> 于2013年9月挂牌，开创了我国自贸区建设的先河。</div>
+      <div class="fill-blank-row">4. 2020年6月，中共中央、国务院印发 <input type="text" class="fill-input" data-answer="《海南自由贸易港建设总体方案》" placeholder="填文件名称"> 。</div>
+      <div class="fill-blank-row">5. 中国成为 <input type="text" class="fill-input" data-answer="150多个" placeholder="填数量"> 国家和地区的主要贸易伙伴，货物贸易总额居世界第一。</div>
+      <div class="fill-blank-row">6. 截至2024年，我国共设立 <input type="text" class="fill-input" data-answer="22" placeholder="填数字"> 个自贸试验区，对外签署自贸协定增加到23个。</div>
+    </div>
+    <button class="ans-btn" onclick="checkFillBlanks()" style="display:block;margin:10px auto;">✅ 提交答案</button>
+    <div class="sort-result" id="fillResult"></div>
+    <div class="stage-done" id="stageFillDone">🎉 第②关通过！关键词已掌握</div>
+
+    <!-- 翻转卡 -->
+    <div class="flash-section">
+      <div class="flash-section-title">🧠 核心概念翻转卡（点击翻面）</div>
+      <div class="flash-grid">
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">新发展格局与区域重大战略</div><div class="flash-back">2020年，中共中央深入分析我国发展环境面临的深刻复杂变化，提出加快构建以国内大循环为主体、国内国际双循环相互促进的新发展格局，贯彻新发展理念、推动高质量发展。制定京津冀协同发展、长江经济带发展、粤港澳大湾区建设、长三角一体化发展、黄河流域生态保护和高质量发展等区域重大战略。"国内大循环为主体"并非闭关锁国，而是依托超大规模市场优势，同时以国内国际双循环相互促进，实现更高水平开放。</div></div></div>
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">自贸试验区与海南自由贸易港</div><div class="flash-back">2013年9月，中国（上海）自由贸易试验区挂牌，开创我国自贸区建设先河；2020年6月，中共中央、国务院印发《海南自由贸易港建设总体方案》。实行更加积极主动的开放战略，构建面向全球的高标准自由贸易区网络，推进人民币国际化。截至2024年，我国对外签署自贸协定增加到23个，共设立22个自贸试验区，形成覆盖东西南北中、广袤又各具特色的格局，彰显改革开放试验田作用。</div></div></div>
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">高水平对外开放的中国份额</div><div class="flash-back">通过加快自由贸易试验区、海南自由贸易港建设，推进人民币国际化，中国成为150多个国家和地区的主要贸易伙伴，货物贸易总额居世界第一，吸引外资和对外投资居世界前列。这说明构建新发展格局不是放弃国际循环，而是以更高水平对外开放促进国内国际双循环相互促进，在开放合作中增强发展动力，为全面建设社会主义现代化国家提供坚实支撑。</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Tab3：全面建成小康社会 + ③连线 + 翻转卡 ===== -->
+  <div class="kp-card tab-panel" id="tab3">
+    <div class="timeline-bar">全面建成小康社会 → 经济快速发展和社会长期稳定两大奇迹 → 中华民族千年夙愿变成现实 → 进入全面建设社会主义现代化国家新发展阶段</div>
+    <h3>三、全面建成小康社会</h3>
+    <ul>
+      <li><span class="kwd">两大奇迹</span>：全面建成小康社会，创造了<span class="kwd">经济快速发展和社会长期稳定两大奇迹</span>，彰显中国特色社会主义制度的强大生命力和巨大优越性，实现中华民族伟大复兴进入了<span class="kwd">不可逆转的历史进程</span>。</li>
+      <li><span class="kwd">全体人民共同享有</span>：全面小康是<span class="kwd">全体人民共同享有发展成果的小康</span>，是中国人民依靠自己的辛苦和智慧拼搏奋斗出来的；履行了中国共产党向人民作出的庄严承诺，标志着<span class="kwd">中华民族的千年夙愿变成现实</span>。</li>
+      <li><span class="kwd">世界意义</span>：<span class="kwd">显著缩小了世界贫困人口的版图</span>，为广大发展中国家解决贫困问题、实现现代化提供了<span class="kwd">中国智慧和中国方案</span>。</li>
+      <li><span class="kwd">新发展阶段</span>：此后我国进入<span class="kwd">全面建设社会主义现代化国家、向第二个百年奋斗目标进军的新发展阶段</span>，迎来从<span class="kwd">站起来、富起来到强起来</span>的伟大飞跃。</li>
+    </ul>
+    <div class="link-bar">📌 <strong>中考常考：</strong>全面建成小康社会创造<strong>经济快速发展和社会长期稳定两大奇迹</strong>，使实现中华民族伟大复兴进入<strong>不可逆转的历史进程</strong>；是<strong>全体人民共同享有发展成果的小康</strong>，标志<strong>中华民族千年夙愿变成现实</strong>，<strong>显著缩小世界贫困人口版图</strong>；此后我国进入<strong>全面建设社会主义现代化国家、向第二个百年奋斗目标进军的新发展阶段</strong>。<span class="tag-value">家国情怀</span></div>
+
+    <!-- ③ 连线匹配 -->
+    <div class="challenge-title">🎮 挑战三：将左侧史实与右侧对应意义配对（先点左，再点右）</div>
+    <div class="match-area">
+      <div class="match-cols">
+        <div class="match-col match-left">
+          <div class="match-col-label">史实／节点</div>
+          <div class="match-item match-left" data-match="a" onclick="selectMatch(this)">2021年7月1日 庆祝中国共产党成立100周年大会</div>
+          <div class="match-item match-left" data-match="b" onclick="selectMatch(this)">2021年11月 中共十九届六中全会通过《决议》</div>
+          <div class="match-item match-left" data-match="c" onclick="selectMatch(this)">2020年 提出加快构建新发展格局</div>
+          <div class="match-item match-left" data-match="d" onclick="selectMatch(this)">2013年9月 中国（上海）自由贸易试验区挂牌</div>
+          <div class="match-item match-left" data-match="e" onclick="selectMatch(this)">以铸牢中华民族共同体意识为主线推进民族工作</div>
+        </div>
+        <div class="match-col match-right">
+          <div class="match-col-label">对应意义</div>
+          <div class="match-item match-right" data-match="b" onclick="pairMatch(this)">明确"两个确立"的决定性意义，总结"十个坚持"历史经验，重点总结新时代历史性成就与变革</div>
+          <div class="match-item match-right" data-match="d" onclick="pairMatch(this)">开创我国自贸区建设先河，彰显改革开放试验田作用</div>
+          <div class="match-item match-right" data-match="a" onclick="pairMatch(this)">庄严宣告实现第一个百年奋斗目标，在中华大地上全面建成小康社会，历史性地解决绝对贫困问题</div>
+          <div class="match-item match-right" data-match="e" onclick="pairMatch(this)">民族地区3121万贫困人口全部脱贫，促进各民族像石榴籽一样紧紧抱在一起，共同团结奋斗、共同繁荣发展</div>
+          <div class="match-item match-right" data-match="c" onclick="pairMatch(this)">以国内大循环为主体、国内国际双循环相互促进，贯彻新发展理念、推动高质量发展</div>
+        </div>
+      </div>
+      <div class="sort-result" id="matchResult"></div>
+    </div>
+    <div class="stage-done" id="stageMatchDone">🎉 第③关通过！史实与意义对应正确</div>
+
+    <!-- 翻转卡 -->
+    <div class="flash-section">
+      <div class="flash-section-title">🧠 核心概念翻转卡（点击翻面）</div>
+      <div class="flash-grid">
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">全面小康的历史意义</div><div class="flash-back">全面建成小康社会创造了经济快速发展和社会长期稳定两大奇迹，彰显中国特色社会主义制度的强大生命力和巨大优越性，实现中华民族伟大复兴进入了不可逆转的历史进程。全面小康是全体人民共同享有发展成果的小康，是中国人民依靠自己的辛苦和智慧拼搏奋斗出来的；履行了中国共产党向人民作出的庄严承诺，标志着中华民族的千年夙愿变成现实，显著缩小了世界贫困人口的版图，为广大发展中国家解决贫困问题、实现现代化提供了中国智慧和中国方案。</div></div></div>
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">第一个百年与第二个百年的衔接</div><div class="flash-back">2021年7月1日，习近平在天安门广场庄严宣告实现第一个百年奋斗目标、全面建成小康社会，同时正在意气风发向着全面建成社会主义现代化强国的第二个百年奋斗目标迈进。此后我国进入全面建设社会主义现代化国家、向第二个百年奋斗目标进军的新发展阶段，迎来从站起来、富起来到强起来的伟大飞跃。注意区分：第一个百年奋斗目标（建党100年）是全面建成小康社会；第二个百年奋斗目标（新中国成立100年）是全面建成社会主义现代化强国。</div></div></div>
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">"两个确立"与"十个坚持"的关系</div><div class="flash-back">"两个确立"是新时代取得历史性成就、发生历史性变革的根本原因，对新时代党和国家事业发展、对推进中华民族伟大复兴历史进程具有决定性意义。"十个坚持"是党百年奋斗的历史经验：坚持党的领导（根本保证）、坚持人民至上（根本立场）、坚持理论创新、坚持独立自主（根本原则）、坚持中国道路、坚持胸怀天下、坚持开拓创新、坚持敢于斗争、坚持统一战线、坚持自我革命（党永葆先进性和纯洁性、始终走在时代前列的根本途径）。</div></div></div>
+      </div>
+    </div>
+  </div>
+  <!-- ===== Tab4：铸牢中华民族共同体意识 + ④翻转卡 ===== -->
+  <div class="kp-card tab-panel" id="tab4">
+    <div class="timeline-bar">辽阔疆域、悠久历史、灿烂文化、伟大民族精神由各民族共同创造 → 以铸牢中华民族共同体意识为主线 → 民族地区3121万贫困人口全部脱贫，共同团结奋斗、共同繁荣发展</div>
+    <h3>四、铸牢中华民族共同体意识</h3>
+    <ul>
+      <li><span class="kwd">共同创造</span>：我国<span class="kwd">辽阔疆域是各民族共同开拓的，悠久历史是各民族共同书写的，灿烂文化是各民族共同创造的，伟大民族精神是各民族共同培育的</span>。</li>
+      <li><span class="kwd">主线与制度</span>：中共十八大以来，以<span class="kwd">铸牢中华民族共同体意识为主线</span>，坚定不移走中国特色解决民族问题的正确道路，坚持和完善<span class="kwd">民族区域自治制度</span>，加强各民族交往交流交融，<span class="kwd">促进各民族像石榴籽一样紧紧抱在一起</span>，共同团结奋斗、共同繁荣发展。</li>
+      <li><span class="kwd">共同体理念</span>：引导各族人民牢固树立<span class="kwd">休戚与共、荣辱与共、生死与共、命运与共</span>的共同体理念。</li>
+      <li><span class="kwd">全面小康中的民族地区</span>：<span class="kwd">民族地区3121万贫困人口全部脱贫</span>，实现了全面小康，各民族进一步坚定了对<span class="kwd">伟大祖国、中华民族、中华文化、中国共产党、中国特色社会主义</span>的高度认同。</li>
+    </ul>
+    <div class="link-bar">📌 <strong>中考常考：</strong>以<strong>铸牢中华民族共同体意识为主线</strong>，坚持和完善<strong>民族区域自治制度</strong>；<strong>各民族像石榴籽一样紧紧抱在一起</strong>；牢固树立<strong>休戚与共、荣辱与共、生死与共、命运与共</strong>的共同体理念；<strong>民族地区3121万贫困人口全部脱贫</strong>，坚定对"伟大祖国、中华民族、中华文化、中国共产党、中国特色社会主义"的高度认同。<span class="tag-value">家国情怀</span></div>
+
+    <!-- 翻转卡 -->
+    <div class="flash-section">
+      <div class="flash-section-title">🧠 核心概念翻转卡（点击翻面）</div>
+      <div class="flash-grid">
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">铸牢中华民族共同体意识的主线与制度</div><div class="flash-back">我国辽阔疆域是各民族共同开拓的，悠久历史是各民族共同书写的，灿烂文化是各民族共同创造的，伟大民族精神是各民族共同培育的。中共十八大以来，以铸牢中华民族共同体意识为主线，坚定不移走中国特色解决民族问题的正确道路，坚持和完善民族区域自治制度，加强各民族交往交流交融，促进各民族像石榴籽一样紧紧抱在一起，共同团结奋斗、共同繁荣发展。</div></div></div>
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">"四个与共"与"五个认同"</div><div class="flash-back">引导各族人民牢固树立休戚与共、荣辱与共、生死与共、命运与共的共同体理念。民族地区3121万贫困人口全部脱贫，实现了全面小康，各民族进一步坚定了对伟大祖国、中华民族、中华文化、中国共产党、中国特色社会主义的高度认同。这既体现了全面小康"一个民族都不能少"的庄严承诺，也夯实了中华民族共同体建设的物质与思想基础。</div></div></div>
+        <div class="flash-card" onclick="flipCard(this)"><div class="flash-inner"><div class="flash-front">从第一个百年奋斗目标到新发展阶段</div><div class="flash-back">2021年7月1日，习近平宣告在中华大地上全面建成了小康社会，历史性地解决了绝对贫困问题；2021年11月，中共十九届六中全会通过《中共中央关于党的百年奋斗重大成就和历史经验的决议》，明确"两个确立"的决定性意义。全面小康创造了经济快速发展和社会长期稳定两大奇迹，此后我国进入全面建设社会主义现代化国家、向第二个百年奋斗目标进军的新发展阶段，迎来从站起来、富起来到强起来的伟大飞跃。</div></div></div>
+      </div>
+    </div>
+    <div class="stage-done" id="stageFlipsDone">🎉 第④关通过！概念翻转卡已全部查看</div>
+  </div>
+</div>
+
+<!-- ============ page2 重难点解析 ============ -->
+<div class="page-slide" id="page2">
+  <div class="slide-header">
+    <div class="module-num">模块二</div>
+    <div class="module-title">重难点解析</div>
+  </div>
+
+  <!-- 组1 -->
+  <div class="acc-group open" id="acc1">
+    <div class="acc-group-hd pt1" onclick="toggleAccGrp('acc1')">
+      <h3>重点一 · 中国共产党成立100周年与"两个确立"</h3>
+      <span class="acc-arrow">▼</span>
+    </div>
+    <div class="acc-group-bd">
+      <div class="deep-card">
+        <div class="deep-card-hd">【基础理解】七一大会宣告与百年奋斗经验总结</div>
+        <div class="deep-card-bd"><strong>2021年7月1日，庆祝中国共产党成立100周年大会在天安门广场隆重举行。</strong>习近平庄严宣告：<strong>我们实现了第一个百年奋斗目标，在中华大地上全面建成了小康社会，历史性地解决了绝对贫困问题，正在意气风发向着全面建成社会主义现代化强国的第二个百年奋斗目标迈进。</strong>献词方阵1068名共青团员和少先队员代表发出"<strong>请党放心，强国有我</strong>"的誓言。<strong>2021年11月，中共十九届六中全会通过《中共中央关于党的百年奋斗重大成就和历史经验的决议》</strong>，全面总结四个历史时期的重大成就和历史经验，重点总结新时代党和国家事业取得的历史性成就、发生的历史性变革和积累的新鲜经验。<span class="tag-soc">时空观念</span></div>
+      </div>
+      <div class="deep-card">
+        <div class="deep-card-hd">【联系拓展】"两个确立"、"十个坚持"与理论定位</div>
+        <div class="deep-card-bd"><strong>"两个确立"</strong>即<strong>确立习近平同志党中央的核心、全党的核心地位，确立习近平新时代中国特色社会主义思想的指导地位</strong>，对新时代党和国家事业发展、对推进中华民族伟大复兴历史进程具有<strong>决定性意义</strong>。<strong>"十个坚持"</strong>为：坚持党的领导、坚持人民至上、坚持理论创新、坚持独立自主、坚持中国道路、坚持胸怀天下、坚持开拓创新、坚持敢于斗争、坚持统一战线、坚持自我革命；其中<strong>党的领导是根本保证、人民至上是根本立场、独立自主是根本原则、自我革命是党永葆先进性和纯洁性、始终走在时代前列的根本途径</strong>。习近平新时代中国特色社会主义思想是<strong>当代中国马克思主义、21世纪马克思主义，是中华文化和中国精神的时代精华，实现了马克思主义中国化新的飞跃</strong>。（教材「中国共产党百年奋斗的历史经验示意图」按规范不录用原图、不自绘、不设图形点击题，仅文字解析）<span class="tag-soc">历史解释</span></div>
+      </div>
+      <div class="deep-card">
+        <div class="deep-card-hd">【素养提升】中考典型例题</div>
+        <div class="deep-card-bd">
+          <p><span class="tag-zhongkao">中考链接</span><strong>例题：</strong>2021年11月，中共十九届六中全会通过的重要文件是（　）A. 《中共中央关于全面深化改革若干重大问题的决定》 B. 《中共中央关于党的百年奋斗重大成就和历史经验的决议》 C. 《中华人民共和国民法典》 D. 《中共中央关于坚持和完善中国特色社会主义制度、推进国家治理体系和治理能力现代化若干重大问题的决定》</p>
+          <div class="a" id="ans-p2-ex1"><strong>答案：B。</strong><strong>2021年11月，中共十九届六中全会通过《中共中央关于党的百年奋斗重大成就和历史经验的决议》</strong>，全面总结四个历史时期的重大成就和历史经验，重点总结新时代党和国家事业取得的历史性成就、发生的历史性变革和积累的新鲜经验，明确"两个确立"的决定性意义。A是2013年十八届三中全会通过；C是2020年5月十三届全国人大三次会议表决通过；D是2019年十九届四中全会通过。四个文件对应四次会议，须逐一辨清。<span class="tag-soc">时空观念</span></div>
+          <button class="ans-btn" onclick="toggleAnswer('ans-p2-ex1')" data-orig="📝 查看解析">📝 查看解析</button>
+        </div>
+      </div>
+      <div class="acc-mastered"><button onclick="markMastered('acc1',this)">✅ 我已掌握</button></div>
+    </div>
+  </div>
+
+  <!-- 组2 -->
+  <div class="acc-group" id="acc2">
+    <div class="acc-group-hd pt2" onclick="toggleAccGrp('acc2')">
+      <h3>重点二 · 构建新发展格局与高水平对外开放</h3>
+      <span class="acc-arrow">▼</span>
+    </div>
+    <div class="acc-group-bd">
+      <div class="deep-card">
+        <div class="deep-card-hd">【基础理解】新发展格局的提出与区域重大战略</div>
+        <div class="deep-card-bd"><strong>2020年，中共中央深入分析我国发展环境面临的深刻复杂变化，提出加快构建以国内大循环为主体、国内国际双循环相互促进的新发展格局</strong>，贯彻新发展理念、推动高质量发展。制定<strong>京津冀协同发展、长江经济带发展、粤港澳大湾区建设、长三角一体化发展、黄河流域生态保护和高质量发展</strong>等区域重大战略。<strong>以国内大循环为主体</strong>是立足我国超大规模市场优势、增强发展内生动力；<strong>国内国际双循环相互促进</strong>则强调在更高水平开放中实现内外联动，二者是辩证统一的整体。<span class="tag-soc">历史解释</span></div>
+      </div>
+      <div class="deep-card">
+        <div class="deep-card-hd">【联系拓展】自贸试验区、海南自由贸易港与贸易大国地位</div>
+        <div class="deep-card-bd">实行更加积极主动的开放战略，构建面向全球的高标准自由贸易区网络，加快推进<strong>自由贸易试验区、海南自由贸易港</strong>建设，推进<strong>人民币国际化</strong>；中国成为<strong>150多个国家和地区的主要贸易伙伴，货物贸易总额居世界第一</strong>，吸引外资和对外投资居世界前列。<strong>2013年9月中国（上海）自由贸易试验区挂牌</strong>开创我国自贸区建设先河；<strong>2020年6月印发《海南自由贸易港建设总体方案》</strong>；<strong>截至2024年，对外签署自贸协定增加到23个，共设立22个自贸试验区</strong>，形成覆盖东西南北中、广袤又各具特色的格局，彰显改革开放试验田作用。<span class="tag-soc">史料实证</span></div>
+      </div>
+      <div class="deep-card">
+        <div class="deep-card-hd">【素养提升】中考典型例题</div>
+        <div class="deep-card-bd">
+          <p><span class="tag-zhongkao">中考链接</span><strong>例题：</strong>2020年，中共中央提出加快构建的新发展格局是（　）A. 以国际大循环为主体、国内国际双循环相互促进 B. 以国内大循环为主体、国内国际双循环相互促进 C. 以区域循环为主体、城乡循环相互促进 D. 以出口导向为主体、进口替代相互促进</p>
+          <div class="a" id="ans-p2-ex2"><strong>答案：B。</strong><strong>2020年，中共中央提出加快构建以国内大循环为主体、国内国际双循环相互促进的新发展格局</strong>。A把"主体"错置为"国际大循环"；C、D均非教材表述。易错提醒：强调"国内大循环为主体"绝不意味着关起门来搞建设，而是与"国内国际双循环相互促进"相辅相成，通过建设自贸试验区、海南自由贸易港等持续推进高水平对外开放。<span class="tag-soc">历史解释</span></div>
+          <button class="ans-btn" onclick="toggleAnswer('ans-p2-ex2')" data-orig="📝 查看解析">📝 查看解析</button>
+        </div>
+      </div>
+      <div class="acc-mastered"><button onclick="markMastered('acc2',this)">✅ 我已掌握</button></div>
+    </div>
+  </div>
+
+  <!-- 组3 -->
+  <div class="acc-group" id="acc3">
+    <div class="acc-group-hd pt3" onclick="toggleAccGrp('acc3')">
+      <h3>难点 · 全面建成小康社会与铸牢中华民族共同体意识</h3>
+      <span class="acc-arrow">▼</span>
+    </div>
+    <div class="acc-group-bd">
+      <div class="deep-card">
+        <div class="deep-card-hd">【基础理解】全面小康的历史意义与新发展阶段</div>
+        <div class="deep-card-bd">全面建成小康社会创造了<strong>经济快速发展和社会长期稳定两大奇迹</strong>，彰显中国特色社会主义制度的强大生命力和巨大优越性，实现中华民族伟大复兴进入了<strong>不可逆转的历史进程</strong>。全面小康是<strong>全体人民共同享有发展成果的小康</strong>，是中国人民依靠自己的辛苦和智慧拼搏奋斗出来的；履行了中国共产党向人民作出的庄严承诺，标志着<strong>中华民族的千年夙愿变成现实</strong>，<strong>显著缩小了世界贫困人口的版图</strong>，为广大发展中国家解决贫困问题、实现现代化提供了<strong>中国智慧和中国方案</strong>。此后我国进入<strong>全面建设社会主义现代化国家、向第二个百年奋斗目标进军的新发展阶段</strong>，迎来从站起来、富起来到强起来的伟大飞跃。<span class="tag-value">家国情怀</span></div>
+      </div>
+      <div class="deep-card">
+        <div class="deep-card-hd">【联系拓展】铸牢中华民族共同体意识与"四个与共"</div>
+        <div class="deep-card-bd">我国<strong>辽阔疆域是各民族共同开拓的，悠久历史是各民族共同书写的，灿烂文化是各民族共同创造的，伟大民族精神是各民族共同培育的</strong>。中共十八大以来，以<strong>铸牢中华民族共同体意识为主线</strong>，坚定不移走中国特色解决民族问题的正确道路，坚持和完善<strong>民族区域自治制度</strong>，加强各民族交往交流交融，<strong>促进各民族像石榴籽一样紧紧抱在一起</strong>，共同团结奋斗、共同繁荣发展；引导各族人民牢固树立<strong>休戚与共、荣辱与共、生死与共、命运与共</strong>的共同体理念。<strong>民族地区3121万贫困人口全部脱贫</strong>，实现了全面小康，各民族进一步坚定了对<strong>伟大祖国、中华民族、中华文化、中国共产党、中国特色社会主义</strong>的高度认同。全面小康"一个民族都不能少"，正是铸牢中华民族共同体意识的生动实践。<span class="tag-value">家国情怀</span></div>
+      </div>
+      <div class="deep-card">
+        <div class="deep-card-hd">【素养提升】中考典型例题</div>
+        <div class="deep-card-bd">
+          <p><span class="tag-zhongkao">中考链接</span><strong>例题：</strong>中共十八大以来，我国民族工作的主线是（　）A. 坚持民族区域自治制度 B. 铸牢中华民族共同体意识 C. 推动民族地区对外开放 D. 加快民族地区基础设施建设</p>
+          <div class="a" id="ans-p2-ex3"><strong>答案：B。</strong>中共十八大以来，以<strong>铸牢中华民族共同体意识为主线</strong>，坚定不移走中国特色解决民族问题的正确道路，坚持和完善民族区域自治制度，加强各民族交往交流交融，促进各民族像石榴籽一样紧紧抱在一起。A<strong>民族区域自治制度</strong>是我国的一项基本政治制度，是坚持和完善的内容而非"主线"；C、D是具体工作举措。易混辨析：<strong>主线</strong>是铸牢中华民族共同体意识，<strong>制度</strong>是民族区域自治制度，<strong>共同体理念</strong>是"休戚与共、荣辱与共、生死与共、命运与共"。<span class="tag-value">家国情怀</span></div>
+          <button class="ans-btn" onclick="toggleAnswer('ans-p2-ex3')" data-orig="📝 查看解析">📝 查看解析</button>
+        </div>
+      </div>
+      <div class="acc-mastered"><button onclick="markMastered('acc3',this)">✅ 我已掌握</button></div>
+    </div>
+  </div>
+</div>
+<!-- ============ page3 教材栏目解答 ============ -->
+<div class="page-slide" id="page3">
+  <div class="slide-header">
+    <div class="module-num">模块三</div>
+    <div class="module-title">教材栏目解答</div>
+  </div>
+  <div class="filter-bar">
+    <button class="filter-chip active" onclick="filterCol('all',this)">全部</button>
+    <button class="filter-chip" onclick="filterCol('导入',this)">导入</button>
+    <button class="filter-chip" onclick="filterCol('材料研读',this)">材料研读</button>
+    <button class="filter-chip" onclick="filterCol('想一想',this)">想一想</button>
+    <button class="filter-chip" onclick="filterCol('相关史事',this)">相关史事</button>
+    <button class="filter-chip" onclick="filterCol('图表解析',this)">图表解析</button>
+    <button class="filter-chip" onclick="filterCol('课后活动',this)">课后活动</button>
+    <button class="filter-chip" onclick="filterCol('知识拓展',this)">知识拓展</button>
+  </div>
+
+  <!-- 导入（百年庆典献词方阵） -->
+  <div class="col-box" data-cat="导入">
+    <div class="col-header" onclick="toggleColBox(this)"><span>🚀 导入："请党放心，强国有我"的青春誓言</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p>"今天，我们站在天安门广场，紧贴着祖国的心房。今天，我们歌颂人民英雄的荣光，见证如他们所愿的梦想。今天，我们向党致以青春的礼赞，走过百年、风华正茂的中国共产党。"在中国共产党百年庆典上，由1068名共青团员和少先队员代表组成的献词方阵，发出"请党放心，强国有我"的铮铮誓言。了解中国共产党百年奋斗的历程与经验吗？</p>
+      <p class="source-ref">（教材配图说明：百年庆典献词方阵；按规范不录用原图、不转图形题。）</p>
+      <div class="a" id="ans-p3-intro1"><strong>📝 参考解析：</strong>①<strong>百年奋斗历程</strong>：依据中共十九届六中全会《中共中央关于党的百年奋斗重大成就和历史经验的决议》，党百年奋斗总结为<strong>四个历史时期</strong>——新民主主义革命时期、社会主义革命和建设时期、改革开放和社会主义现代化建设新时期、中国特色社会主义新时代；实现了<strong>从站起来、富起来到强起来</strong>的伟大飞跃。②<strong>百年奋斗重大成就</strong>：新时代党和国家事业取得<strong>历史性成就、发生历史性变革</strong>，在中华大地上<strong>全面建成小康社会，历史性地解决绝对贫困问题</strong>，实现了<strong>第一个百年奋斗目标</strong>，实现中华民族伟大复兴进入了<strong>不可逆转的历史进程</strong>。③<strong>历史经验</strong>：即<strong>"十个坚持"</strong>——坚持党的领导、坚持人民至上、坚持理论创新、坚持独立自主、坚持中国道路、坚持胸怀天下、坚持开拓创新、坚持敢于斗争、坚持统一战线、坚持自我革命；其中<strong>党的领导是根本保证、人民至上是根本立场、独立自主是根本原则、自我革命是根本途径</strong>。④<strong>"两个确立"与青春担当</strong>：<strong>确立习近平同志党中央的核心、全党的核心地位，确立习近平新时代中国特色社会主义思想的指导地位</strong>，具有决定性意义；"请党放心，强国有我"正是新时代青少年传承红色基因、担当民族复兴大任的庄严承诺。<span class="tag-value">家国情怀</span></div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-intro1')" data-orig="📝 查看参考解析">📝 查看参考解析</button>
+    </div>
+  </div>
+
+  <!-- 材料研读（坚持独立自主） -->
+  <div class="col-box" data-cat="材料研读">
+    <div class="col-header" onclick="toggleColBox(this)"><span>📖 材料研读：坚持独立自主的历史结论</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p>"走自己的路，是党百年奋斗得出的历史结论。党历来坚持独立自主开拓前进道路，坚持把国家和民族发展放在自己力量的基点上，坚持中国的事情必须由中国人民自己作主张、自己来处理。人类历史上没有一个民族、一个国家可以通过依赖外部力量、照搬外国模式、跟在他人后面亦步亦趋实现强大和振兴。那样做的结果，不是必然遭遇失败，就是必然成为他人的附庸。"</p>
+      <p class="source-ref">——《中共中央关于党的百年奋斗重大成就和历史经验的决议》（2021年11月11日）</p>
+      <p><strong>问题：</strong>结合所学，谈谈你对"坚持独立自主"历史经验的理解。</p>
+      <div class="a" id="ans-p3-material1"><strong>📝 参考答案：</strong>①<strong>材料解读</strong>：引文指出"<strong>走自己的路，是党百年奋斗得出的历史结论</strong>"，强调把国家和民族发展放在<strong>自己力量的基点上</strong>，中国的事情必须由中国人民<strong>自己作主张、自己来处理</strong>；并从正反两方面论证——依赖外部力量、照搬外国模式、跟在他人后面亦步亦趋，结果"不是必然遭遇失败，就是必然成为他人的附庸"，说明<strong>独立自主是根本原则</strong>。②<strong>历史印证</strong>：新民主主义革命时期，党把马克思主义基本原理同中国革命具体实际相结合，开辟<strong>农村包围城市、武装夺取政权</strong>的革命道路，推翻三座大山、建立新中国；社会主义革命和建设时期，独立自主建立独立完整的工业体系和国民经济体系，研制"两弹一星"；改革开放和社会主义现代化建设新时期，从<strong>家庭联产承包责任制</strong>到<strong>设立经济特区</strong>，走出中国特色社会主义道路；新时代提出<strong>构建以国内大循环为主体、国内国际双循环相互促进的新发展格局</strong>，推进高水平对外开放，把发展主动权牢牢掌握在自己手中。③<strong>认识提升</strong>：独立自主不是闭关自守，而是在立足自身国情、依靠自身力量的基础上坚持对外开放、吸收借鉴有益经验；它与<strong>坚持中国道路、坚持党的领导、坚持人民至上</strong>相互贯通，是党百年奋斗"十个坚持"历史经验中的<strong>根本原则</strong>，也是新时代全面建成小康社会、迈向第二个百年奋斗目标的根本立足点。<span class="tag-soc">历史解释</span></div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-material1')" data-orig="📝 查看参考答案">📝 查看参考答案</button>
+    </div>
+  </div>
+
+  <!-- 相关史事（自贸区建设） -->
+  <div class="col-box" data-cat="相关史事">
+    <div class="col-header" onclick="toggleColBox(this)"><span>📖 相关史事：自由贸易试验区与海南自由贸易港建设</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p>2013年9月，中国（上海）自由贸易试验区挂牌，开创了我国自贸区建设的先河。2020年6月，中共中央、国务院印发《海南自由贸易港建设总体方案》。截至2024年，我国对外签署的自贸协定增加到23个，共设立22个自贸试验区。我国自贸区建设形成了覆盖东西南北中、广袤又各具特色的格局，彰显了改革开放试验田的作用。</p>
+      <div class="a" id="ans-p3-story1"><strong>📝 要点：</strong>①<strong>时间节点</strong>：<strong>2013年9月中国（上海）自由贸易试验区挂牌</strong>，开创我国自贸区建设先河；<strong>2020年6月中共中央、国务院印发《海南自由贸易港建设总体方案》</strong>。②<strong>统计数据</strong>：<strong>截至2024年，我国对外签署的自贸协定增加到23个，共设立22个自贸试验区</strong>。③<strong>格局与作用</strong>：形成<strong>覆盖东西南北中、广袤又各具特色的格局</strong>，彰显<strong>改革开放试验田</strong>的作用；这是实行更加积极主动的开放战略、构建面向全球的高标准自由贸易区网络、推进人民币国际化的重要抓手，与<strong>以国内大循环为主体、国内国际双循环相互促进的新发展格局</strong>相辅相成。<span class="tag-zhongkao">中考链接</span></div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-story1')" data-orig="📝 查看要点">📝 查看要点</button>
+    </div>
+  </div>
+
+  <!-- 图表解析（十个坚持历史经验示意图 · 仅文字解析） -->
+  <div class="col-box" data-cat="图表解析">
+    <div class="col-header" onclick="toggleColBox(this)"><span>📊 图表解析：中国共产党百年奋斗的历史经验示意图（文字解读）</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p><strong>图示信息（文字转述，不录用原图、不自绘示意图）：</strong>教材「中国共产党百年奋斗的历史经验示意图」呈现<strong>"十个坚持"</strong>及其内在关系，标出<strong>坚持党的领导（根本保证）、坚持人民至上（根本立场）、坚持独立自主（根本原则）、坚持自我革命（党永葆先进性和纯洁性、始终走在时代前列的根本途径）</strong>等定位。</p>
+      <p class="source-ref">（教材「中国共产党百年奋斗的历史经验示意图」；按 v2.1.2 规范不录用原图、不自绘示意图、不设图形点击题，仅作文字解析。）</p>
+      <div class="a" id="ans-p3-chart1"><strong>📝 解读要点：</strong>①<strong>"十个坚持"完整内容</strong>：坚持党的领导、坚持人民至上、坚持理论创新、坚持独立自主、坚持中国道路、坚持胸怀天下、坚持开拓创新、坚持敢于斗争、坚持统一战线、坚持自我革命。②<strong>逻辑层次</strong>：<strong>党的领导是根本保证</strong>（最本质特征、最大优势所在，统领全局）；<strong>人民至上是根本立场</strong>（党的初心使命与力量源泉）；<strong>独立自主是根本原则</strong>（走自己的路，把国家和民族发展放在自己力量的基点上）；<strong>自我革命是根本途径</strong>（党永葆先进性和纯洁性、始终走在时代前列，跳出治乱兴衰历史周期率的第二个答案）。③<strong>与"两个确立"的关系</strong>："十个坚持"是党百年奋斗经验的<strong>历史总结</strong>，"两个确立"是新时代取得历史性成就、发生历史性变革的<strong>根本保证</strong>，二者共同服务于<strong>以中国式现代化全面推进中华民族伟大复兴</strong>。<span class="tag-soc">历史解释</span></div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-chart1')" data-orig="📝 查看解读">📝 查看解读</button>
+    </div>
+  </div>
+
+  <!-- 想一想 -->
+  <div class="col-box" data-cat="想一想">
+    <div class="col-header" onclick="toggleColBox(this)"><span>💡 想一想：对铸牢中华民族共同体意识的认识</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p><strong>问题：</strong>联系我国历史上各民族交往交流交融的史实，谈谈你对铸牢中华民族共同体意识的认识。</p>
+      <div class="a" id="ans-p3-think1"><strong>📝 参考答案：</strong>①<strong>历史依据（交往交流交融的史实）</strong>：秦汉以来，<strong>张骞出使西域</strong>开辟丝绸之路，促进中原与西域经济文化交流；<strong>北魏孝文帝改革</strong>推行汉化措施，促进北方民族交融；<strong>文成公主入藏</strong>与唐蕃会盟，增进汉藏联系；宋辽夏金时期边境贸易与榷场往来、元朝形成<strong>回族</strong>等新民族共同体、清朝<strong>土尔扈特部东归</strong>与册封达赖班禅、设驻藏大臣等，共同印证<strong>辽阔疆域是各民族共同开拓的，悠久历史是各民族共同书写的，灿烂文化是各民族共同创造的，伟大民族精神是各民族共同培育的</strong>。②<strong>现实路径</strong>：中共十八大以来，以<strong>铸牢中华民族共同体意识为主线</strong>，坚定不移走中国特色解决民族问题的正确道路，坚持和完善<strong>民族区域自治制度</strong>，加强各民族交往交流交融，<strong>促进各民族像石榴籽一样紧紧抱在一起</strong>，共同团结奋斗、共同繁荣发展。③<strong>理念与成效</strong>：引导各族人民牢固树立<strong>休戚与共、荣辱与共、生死与共、命运与共</strong>的共同体理念；<strong>民族地区3121万贫困人口全部脱贫</strong>，实现了全面小康，各民族进一步坚定了对<strong>伟大祖国、中华民族、中华文化、中国共产党、中国特色社会主义</strong>的高度认同。④<strong>认识提升</strong>：一部中华民族史就是一部各民族交往交流交融、共同开拓疆域、共同创造文明的历史；铸牢中华民族共同体意识，是维护各民族根本利益、实现中华民族伟大复兴的必然要求。<span class="tag-value">家国情怀</span></div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-think1')" data-orig="📝 查看参考答案">📝 查看参考答案</button>
+    </div>
+  </div>
+
+  <!-- 课后活动 -->
+  <div class="col-box" data-cat="课后活动">
+    <div class="col-header" onclick="toggleColBox(this)"><span>✏️ 课后活动：两道思考题</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p><strong>1.</strong> 谈谈你对我国如期成功实现第一个百年奋斗目标的认识。</p>
+      <p><strong>2.</strong> 联系所学，谈谈对学史明理、学史增信、学史崇德、学史力行的体会。</p>
+      <div class="a" id="ans-p3-homework1"><strong>📝 参考思路：</strong><br><strong>第1题（可从历程、原因、意义、衔接四个角度展开）：</strong>①<strong>历程与标志</strong>：2021年7月1日，庆祝中国共产党成立100周年大会在天安门广场隆重举行，习近平庄严宣告<strong>实现了第一个百年奋斗目标，在中华大地上全面建成了小康社会，历史性地解决了绝对贫困问题</strong>；这是中国共产党向人民、向历史作出的庄严承诺的胜利兑现，也是<strong>中华民族千年夙愿变成现实</strong>。②<strong>成功原因</strong>：坚持<strong>中国共产党的领导</strong>（根本保证）、坚持<strong>人民至上</strong>（根本立场）、坚持<strong>独立自主走中国道路</strong>（根本原则）、坚持<strong>改革开放与新发展理念</strong>（构建新发展格局、区域重大战略、高水平开放）、坚持<strong>全社会动员与攻坚奋斗</strong>（民族地区3121万贫困人口全部脱贫），归结为<strong>"两个确立"的决定性意义</strong>与中国特色社会主义制度的显著优势。③<strong>历史意义</strong>：创造<strong>经济快速发展和社会长期稳定两大奇迹</strong>，实现中华民族伟大复兴进入了<strong>不可逆转的历史进程</strong>；<strong>显著缩小了世界贫困人口的版图</strong>，为广大发展中国家解决贫困问题、实现现代化提供了<strong>中国智慧和中国方案</strong>。④<strong>新起点</strong>：我国进入<strong>全面建设社会主义现代化国家、向第二个百年奋斗目标进军的新发展阶段</strong>，迎来从站起来、富起来到强起来的伟大飞跃，青年一代应以"请党放心，强国有我"的担当投身其中。<br><strong>第2题（联系历史学习与自身实践）：</strong>①<strong>学史明理</strong>：从党百年奋斗四个历史时期和"十个坚持"中，弄懂<strong>中国共产党为什么"能"、马克思主义为什么"行"、中国特色社会主义为什么"好"</strong>，理解"走自己的路"是历史结论。②<strong>学史增信</strong>：从全面建成小康社会、脱贫攻坚全面胜利、经济快速发展和社会长期稳定两大奇迹中，增强对<strong>伟大祖国、中华民族、中华文化、中国共产党、中国特色社会主义</strong>的高度认同与道路自信、理论自信、制度自信、文化自信。③<strong>学史崇德</strong>：学习李保国、黄文秀等脱贫攻坚先进典型与各民族团结奋斗事迹，赓续红色血脉，涵养家国情怀与责任担当。④<strong>学史力行</strong>：把历史认同转化为行动自觉，珍惜学习时光、锤炼本领，铸牢中华民族共同体意识，把个人成长融入全面建设社会主义现代化国家、实现第二个百年奋斗目标的伟大实践。<span class="tag-value">家国情怀</span></div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-homework1')" data-orig="📝 查看参考答案">📝 查看参考答案</button>
+    </div>
+  </div>
+
+  <!-- 知识拓展（健康中国行动标识 · 仅文字解读） -->
+  <div class="col-box" data-cat="知识拓展">
+    <div class="col-header" onclick="toggleColBox(this)"><span>📚 知识拓展：健康中国行动标识（文字解读）</span><span class="col-toggle">▼</span></div>
+    <div class="col-body">
+      <p>中共十九大提出实施健康中国战略。2021年，国家卫生健康委员会公布了健康中国行动统一标识。标识以中国的英文首字母 C 为创意主体，将龙图腾、太阳、飞鸟、运动的人形巧妙糅合成标识图案……C 字母的变形体"龙图腾"是中华民族的象征，体现了民族昌盛和国家富强；祥云寓意祥瑞之云气，表达了吉祥、喜庆、幸福的愿望；迎着朝阳运动的人形，更好地传播和推广健康中国行动理念。标识颜色采用红、黄、蓝、绿，红色、黄色代表热情、温暖、活力，蓝色、绿色代表希望与健康。</p>
+      <p class="source-ref">（教材配图：健康中国行动标识；按 v2.1.2 规范不录用原图、不转图形题，仅作文字解读。）</p>
+      <div class="a" id="ans-p3-expand1"><strong>📝 要点：</strong>①<strong>政策背景</strong>：<strong>中共十九大提出实施健康中国战略</strong>；<strong>2021年国家卫生健康委员会公布健康中国行动统一标识</strong>，呼应全面小康后人民对美好生活、健康生活的新期待。②<strong>创意主体</strong>：以<strong>中国的英文首字母 C</strong> 为创意主体，将<strong>龙图腾、太阳、飞鸟、运动的人形</strong>巧妙糅合成标识图案。③<strong>寓意解读</strong>：C 字母变形体<strong>"龙图腾"是中华民族的象征</strong>，体现<strong>民族昌盛和国家富强</strong>；<strong>祥云</strong>寓意祥瑞之云气，表达<strong>吉祥、喜庆、幸福</strong>的愿望；<strong>迎着朝阳运动的人形</strong>传播和推广健康中国行动理念。④<strong>色彩寓意</strong>：采用<strong>红、黄、蓝、绿</strong>四色，<strong>红色、黄色代表热情、温暖、活力</strong>，<strong>蓝色、绿色代表希望与健康</strong>。⑤<strong>认识提升</strong>：全面小康是<strong>全体人民共同享有发展成果的小康</strong>，健康中国战略把人民健康放在优先发展的战略地位，是增进民生福祉、推进全面建设社会主义现代化国家的重要举措。<span class="tag-value">家国情怀</span></div>
+      <button class="ans-btn" onclick="toggleAnswer('ans-p3-expand1')" data-orig="📝 查看要点">📝 查看要点</button>
+    </div>
+  </div>
+</div>
+<!-- ============ page4 课堂训练 ============ -->
+<div class="page-slide" id="page4">
+  <div class="slide-header">
+    <div class="module-num">模块四</div>
+    <div class="module-title">课堂训练</div>
+  </div>
+  <div class="score-banner">
+    <div>
+      <div style="font-size:11pt;color:#888;">当前得分</div>
+      <div class="score-number" id="scoreVal">0</div>
+    </div>
+    <button class="score-reset" onclick="resetQuiz()">🔄 重新作答</button>
+  </div>
+
+  <!-- 选择题1 -->
+  <div class="exercise" id="q1">
+    <div class="q-text"><strong>1.</strong> 2021年7月1日，习近平在庆祝中国共产党成立100周年大会上庄严宣告（　）</div>
+    <div class="options">
+      <label onclick="optClick(this,'A','q1')">A. 我国已全面建成社会主义现代化强国</label>
+      <label onclick="optClick(this,'B','q1')">B. 我们实现了第一个百年奋斗目标，在中华大地上全面建成了小康社会，历史性地解决了绝对贫困问题</label>
+      <label onclick="optClick(this,'C','q1')">C. 我国已基本实现社会主义现代化</label>
+      <label onclick="optClick(this,'D','q1')">D. 我国开始进入社会主义初级阶段</label>
+    </div>
+    <div class="a" id="ans-p4-q1"><strong>答案：B。</strong><strong>2021年7月1日，庆祝中国共产党成立100周年大会在天安门广场隆重举行，习近平庄严宣告：经过全党全国各族人民持续奋斗，我们实现了第一个百年奋斗目标，在中华大地上全面建成了小康社会，历史性地解决了绝对贫困问题，正在意气风发向着全面建成社会主义现代化强国的第二个百年奋斗目标迈进。</strong>A、C属于第二个百年奋斗目标及2035年远景目标范畴，此时尚未实现；D是1956年底三大改造基本完成后的史实。<span class="tag-soc">时空观念</span></div>
+    <button class="ans-btn" onclick="toggleAnswer('ans-p4-q1')" data-orig="📝 查看解析">📝 查看解析</button>
+  </div>
+
+  <!-- 选择题2 -->
+  <div class="exercise" id="q2">
+    <div class="q-text"><strong>2.</strong> 中共十九届六中全会通过《中共中央关于党的百年奋斗重大成就和历史经验的决议》是在（　）</div>
+    <div class="options">
+      <label onclick="optClick(this,'A','q2')">A. 2020年</label>
+      <label onclick="optClick(this,'B','q2')">B. 2021年7月</label>
+      <label onclick="optClick(this,'C','q2')">C. 2021年11月</label>
+      <label onclick="optClick(this,'D','q2')">D. 2022年10月</label>
+    </div>
+    <div class="a" id="ans-p4-q2"><strong>答案：C。</strong><strong>2021年11月，中共十九届六中全会通过《中共中央关于党的百年奋斗重大成就和历史经验的决议》</strong>，全面总结四个历史时期的重大成就和历史经验，重点总结新时代党和国家事业取得的历史性成就、发生的历史性变革和积累的新鲜经验，明确"两个确立"的决定性意义。B 2021年7月1日是庆祝中国共产党成立100周年大会；A 2020年提出构建新发展格局、印发《海南自由贸易港建设总体方案》；D 2022年10月中共二十大召开。注意区分"七一宣告"与"十一中全会总结"。<span class="tag-zhongkao">中考链接</span></div>
+    <button class="ans-btn" onclick="toggleAnswer('ans-p4-q2')" data-orig="📝 查看解析">📝 查看解析</button>
+  </div>
+
+  <!-- 选择题3 -->
+  <div class="exercise" id="q3">
+    <div class="q-text"><strong>3.</strong> "两个确立"指的是（　）</div>
+    <div class="options">
+      <label onclick="optClick(this,'A','q3')">A. 确立习近平同志党中央的核心、全党的核心地位，确立习近平新时代中国特色社会主义思想的指导地位</label>
+      <label onclick="optClick(this,'B','q3')">B. 确立全面建成小康社会目标，确立全面建设社会主义现代化国家目标</label>
+      <label onclick="optClick(this,'C','q3')">C. 确立以国内大循环为主体，确立国内国际双循环相互促进</label>
+      <label onclick="optClick(this,'D','q3')">D. 确立民族区域自治制度，确立铸牢中华民族共同体意识为主线</label>
+    </div>
+    <div class="a" id="ans-p4-q3"><strong>答案：A。</strong><strong>中共十九届六中全会明确：确立习近平同志党中央的核心、全党的核心地位，确立习近平新时代中国特色社会主义思想的指导地位</strong>，对新时代党和国家事业发展、对推进中华民族伟大复兴历史进程具有<strong>决定性意义</strong>。B是两个百年奋斗目标的内容；C是新发展格局的内涵；D是民族工作的制度与主线，均与"两个确立"无关。<span class="tag-soc">历史解释</span></div>
+    <button class="ans-btn" onclick="toggleAnswer('ans-p4-q3')" data-orig="📝 查看解析">📝 查看解析</button>
+  </div>
+
+  <!-- 选择题4 -->
+  <div class="exercise" id="q4">
+    <div class="q-text"><strong>4.</strong> 2020年，中共中央提出加快构建的新发展格局是（　）</div>
+    <div class="options">
+      <label onclick="optClick(this,'A','q4')">A. 以国际大循环为主体、国内国际双循环相互促进</label>
+      <label onclick="optClick(this,'B','q4')">B. 以区域循环为主体、城乡循环相互促进</label>
+      <label onclick="optClick(this,'C','q4')">C. 以出口导向为主体、进口替代相互促进</label>
+      <label onclick="optClick(this,'D','q4')">D. 以国内大循环为主体、国内国际双循环相互促进</label>
+    </div>
+    <div class="a" id="ans-p4-q4"><strong>答案：D。</strong><strong>2020年，中共中央深入分析我国发展环境面临的深刻复杂变化，提出加快构建以国内大循环为主体、国内国际双循环相互促进的新发展格局</strong>，贯彻新发展理念、推动高质量发展。A把"主体"错置为"国际大循环"；B、C均非教材表述。注意："国内大循环为主体"不是关起门来搞建设，而是依托超大规模市场优势，同时通过自贸试验区、海南自由贸易港等推进高水平开放，实现内外联动。<span class="tag-soc">历史解释</span></div>
+    <button class="ans-btn" onclick="toggleAnswer('ans-p4-q4')" data-orig="📝 查看解析">📝 查看解析</button>
+  </div>
+
+  <!-- 选择题5 -->
+  <div class="exercise" id="q5">
+    <div class="q-text"><strong>5.</strong> 下列关于本课史实的表述，<strong>不正确</strong>的是（　）</div>
+    <div class="options">
+      <label onclick="optClick(this,'A','q5')">A. 全面建成小康社会创造了经济快速发展和社会长期稳定两大奇迹，实现中华民族伟大复兴进入了不可逆转的历史进程</label>
+      <label onclick="optClick(this,'B','q5')">B. 在"十个坚持"历史经验中，坚持人民至上是根本保证，坚持党的领导是根本立场</label>
+      <label onclick="optClick(this,'C','q5')">C. 2013年9月中国（上海）自由贸易试验区挂牌，开创我国自贸区建设先河；截至2024年共设立22个自贸试验区</label>
+      <label onclick="optClick(this,'D','q5')">D. 中共十八大以来以铸牢中华民族共同体意识为主线，民族地区3121万贫困人口全部脱贫，实现了全面小康</label>
+    </div>
+    <div class="a" id="ans-p4-q5"><strong>答案：B。</strong>表述颠倒：教材"十个坚持"历史经验示意图指出<strong>党的领导是根本保证、人民至上是根本立场、独立自主是根本原则、自我革命是党永葆先进性和纯洁性、始终走在时代前列的根本途径</strong>，B把"根本保证"与"根本立场"互换。A、C、D均与教材相符：<strong>两大奇迹</strong>与<strong>不可逆转的历史进程</strong>、<strong>2013年9月上海自贸区挂牌</strong>与<strong>22个自贸试验区</strong>、<strong>铸牢中华民族共同体意识为主线</strong>与<strong>民族地区3121万贫困人口全部脱贫</strong>。<span class="tag-soc">历史解释</span></div>
+    <button class="ans-btn" onclick="toggleAnswer('ans-p4-q5')" data-orig="📝 查看解析">📝 查看解析</button>
+  </div>
+
+  <!-- 材料题1 -->
+  <div class="exercise" id="mq1">
+    <div class="q-text"><strong>材料题1</strong> 阅读材料，回答问题：</div>
+    <div class="source-material">材料一："走自己的路，是党百年奋斗得出的历史结论。党历来坚持独立自主开拓前进道路，坚持把国家和民族发展放在自己力量的基点上，坚持中国的事情必须由中国人民自己作主张、自己来处理。人类历史上没有一个民族、一个国家可以通过依赖外部力量、照搬外国模式、跟在他人后面亦步亦趋实现强大和振兴。那样做的结果，不是必然遭遇失败，就是必然成为他人的附庸。"——《中共中央关于党的百年奋斗重大成就和历史经验的决议》（2021年11月11日）</div>
+    <div class="source-material">材料二：2021年7月1日，习近平庄严宣告：经过全党全国各族人民持续奋斗，我们实现了第一个百年奋斗目标，在中华大地上全面建成了小康社会，历史性地解决了绝对贫困问题，正在意气风发向着全面建成社会主义现代化强国的第二个百年奋斗目标迈进。2021年11月，中共十九届六中全会通过《中共中央关于党的百年奋斗重大成就和历史经验的决议》，确立习近平同志党中央的核心、全党的核心地位，确立习近平新时代中国特色社会主义思想的指导地位。——据教材整理</div>
+    <div class="q-text">（1）据材料一，概括"坚持独立自主"历史经验的核心要义，并结合所学举出两个中国共产党"走自己的路"的史实。</div>
+    <div class="q-text">（2）据材料二，指出实现第一个百年奋斗目标的标志与"两个确立"的内容，并说明"两个确立"的意义。</div>
+    <div class="q-text">（3）综合两则材料，谈谈"走自己的路"与实现第一个百年奋斗目标、迈向第二个百年奋斗目标之间的内在联系。</div>
+    <div class="a" id="ans-p4-mat1">
+      <p><strong>参考答案：</strong></p>
+      <p>（1）<strong>核心要义</strong>：<strong>走自己的路，是党百年奋斗得出的历史结论</strong>；<strong>坚持把国家和民族发展放在自己力量的基点上，坚持中国的事情必须由中国人民自己作主张、自己来处理</strong>；反对依赖外部力量、照搬外国模式、跟在他人后面亦步亦趋。<strong>史实举例</strong>（任举两例）：①新民主主义革命时期，把马克思主义基本原理同中国革命具体实际相结合，开辟<strong>农村包围城市、武装夺取政权</strong>的革命道路，建立新中国；②社会主义革命和建设时期，独立自主建立独立完整的工业体系和国民经济体系，研制"两弹一星"；③改革开放和社会主义现代化建设新时期，实行<strong>家庭联产承包责任制</strong>、设立<strong>经济特区</strong>，开创中国特色社会主义道路；④新时代立足国情提出<strong>构建以国内大循环为主体、国内国际双循环相互促进的新发展格局</strong>，推进高水平对外开放。<strong>地位</strong>：独立自主是党百年奋斗"十个坚持"历史经验中的<strong>根本原则</strong>。</p>
+      <p>（2）<strong>标志</strong>：<strong>2021年7月1日庆祝中国共产党成立100周年大会</strong>上，习近平庄严宣告<strong>实现了第一个百年奋斗目标，在中华大地上全面建成了小康社会，历史性地解决了绝对贫困问题</strong>。<strong>"两个确立"</strong>：<strong>确立习近平同志党中央的核心、全党的核心地位，确立习近平新时代中国特色社会主义思想的指导地位</strong>。<strong>意义</strong>：<strong>对新时代党和国家事业发展、对推进中华民族伟大复兴历史进程具有决定性意义</strong>。习近平新时代中国特色社会主义思想是<strong>当代中国马克思主义、21世纪马克思主义，是中华文化和中国精神的时代精华，实现了马克思主义中国化新的飞跃</strong>。</p>
+      <p>（3）<strong>内在联系</strong>：①<strong>"走自己的路"是历史结论与根本原则</strong>：党百年奋斗"十个坚持"中，<strong>坚持党的领导是根本保证、坚持人民至上是根本立场、坚持独立自主是根本原则、坚持自我革命是根本途径</strong>，正是坚持独立自主、走中国特色社会主义道路，才创造了<strong>经济快速发展和社会长期稳定两大奇迹</strong>，如期全面建成小康社会。②<strong>"两个确立"是新时代的根本保证</strong>：在"两个确立"引领下，新时代党和国家事业取得历史性成就、发生历史性变革，为<strong>历史性解决绝对贫困问题、实现第一个百年奋斗目标</strong>提供了坚强政治与思想保证。③<strong>接续奋斗迈向第二个百年目标</strong>：第一个百年奋斗目标实现后，我国进入<strong>全面建设社会主义现代化国家、向第二个百年奋斗目标进军的新发展阶段</strong>，迎来从站起来、富起来到强起来的伟大飞跃；实现中华民族伟大复兴进入了<strong>不可逆转的历史进程</strong>，仍须继续坚持独立自主、坚持中国道路、坚持党的领导，以中国式现代化全面推进中华民族伟大复兴。<span class="tag-value">家国情怀</span></p>
+    </div>
+    <button class="ans-btn" onclick="toggleAnswer('ans-p4-mat1');trackMatQ('mat1')" data-orig="📝 查看答案">📝 查看答案</button>
+  </div>
+
+  <!-- 材料题2 -->
+  <div class="exercise" id="mq2">
+    <div class="q-text"><strong>材料题2</strong> 阅读材料，回答问题：</div>
+    <div class="source-material">材料一：2020年，中共中央深入分析我国发展环境面临的深刻复杂变化，提出加快构建以国内大循环为主体、国内国际双循环相互促进的新发展格局，贯彻新发展理念、推动高质量发展，制定京津冀协同发展、长江经济带发展、粤港澳大湾区建设、长三角一体化发展、黄河流域生态保护和高质量发展等区域重大战略。实行更加积极主动的开放战略……中国成为150多个国家和地区的主要贸易伙伴，货物贸易总额居世界第一。——据教材整理</div>
+    <div class="source-material">材料二：2013年9月，中国（上海）自由贸易试验区挂牌，开创了我国自贸区建设的先河。2020年6月，中共中央、国务院印发《海南自由贸易港建设总体方案》。截至2024年，我国对外签署的自贸协定增加到23个，共设立22个自贸试验区。……中共十八大以来，以铸牢中华民族共同体意识为主线……促进各民族像石榴籽一样紧紧抱在一起……民族地区3121万贫困人口全部脱贫，实现了全面小康。——据教材整理</div>
+    <div class="q-text">（1）据材料一，指出新发展格局的内涵，并列举两项区域重大战略。</div>
+    <div class="q-text">（2）据材料二，概括我国自贸区建设的主要节点与成效，并说明民族地区脱贫与全面小康的关系。</div>
+    <div class="q-text">（3）综合材料与所学，说明构建新发展格局、高水平对外开放与铸牢中华民族共同体意识对实现第一个百年奋斗目标和开启新发展阶段的意义。</div>
+    <div class="a" id="ans-p4-mat2">
+      <p><strong>参考答案：</strong></p>
+      <p>（1）<strong>内涵</strong>：<strong>以国内大循环为主体、国内国际双循环相互促进的新发展格局</strong>（2020年提出），贯彻新发展理念、推动高质量发展。<strong>区域重大战略</strong>（任举两项）：<strong>京津冀协同发展、长江经济带发展、粤港澳大湾区建设、长三角一体化发展、黄河流域生态保护和高质量发展</strong>。</p>
+      <p>（2）<strong>自贸区建设节点</strong>：<strong>2013年9月中国（上海）自由贸易试验区挂牌</strong>开创我国自贸区建设先河；<strong>2020年6月中共中央、国务院印发《海南自由贸易港建设总体方案》</strong>；<strong>截至2024年，对外签署自贸协定增加到23个，共设立22个自贸试验区</strong>，形成<strong>覆盖东西南北中、广袤又各具特色的格局</strong>，彰显<strong>改革开放试验田</strong>作用。<strong>民族地区脱贫与全面小康的关系</strong>：以<strong>铸牢中华民族共同体意识为主线</strong>，坚持和完善<strong>民族区域自治制度</strong>，加强各民族交往交流交融，<strong>民族地区3121万贫困人口全部脱贫，实现了全面小康</strong>，说明全面小康是<strong>全体人民共同享有发展成果的小康</strong>，"一个民族都不能少"；各民族进一步坚定了对<strong>伟大祖国、中华民族、中华文化、中国共产党、中国特色社会主义</strong>的高度认同，牢固树立<strong>休戚与共、荣辱与共、生死与共、命运与共</strong>的共同体理念。</p>
+      <p>（3）<strong>意义</strong>：①<strong>夯实物质基础</strong>：构建新发展格局、实施区域重大战略、推进自贸试验区与海南自由贸易港建设、推进人民币国际化，使中国成为<strong>150多个国家和地区的主要贸易伙伴、货物贸易总额居世界第一</strong>，为如期全面建成小康社会、创造<strong>经济快速发展和社会长期稳定两大奇迹</strong>提供强劲动力。②<strong>凝聚共同体力量</strong>：全面小康是全体人民共同奋斗的成果，<strong>民族地区3121万贫困人口全部脱贫</strong>体现各民族共同团结奋斗、共同繁荣发展，铸牢中华民族共同体意识为攻坚克难、实现第一个百年奋斗目标汇聚了磅礴力量。③<strong>开启新发展阶段</strong>：第一个百年奋斗目标实现后，我国进入<strong>全面建设社会主义现代化国家、向第二个百年奋斗目标进军的新发展阶段</strong>，迎来从站起来、富起来到强起来的伟大飞跃，实现中华民族伟大复兴进入了<strong>不可逆转的历史进程</strong>；继续坚持新发展格局与高水平开放、坚持铸牢中华民族共同体意识，是迈向第二个百年奋斗目标、全面建成社会主义现代化强国的重要保障。<span class="tag-value">家国情怀</span></p>
+    </div>
+    <button class="ans-btn" onclick="toggleAnswer('ans-p4-mat2');trackMatQ('mat2')" data-orig="📝 查看答案">📝 查看答案</button>
+  </div>
+</div>
+<!-- ============ page5 知识结构图 ============ -->
+<div class="page-slide" id="page5">
+  <div class="slide-header">
+    <div class="module-num">模块五</div>
+    <div class="module-title">知识结构图</div>
+  </div>
+  <div class="kg-wrap-simple">
+    <div class="kg-title">📊 知识结构 · 实现第一个百年奋斗目标</div>
+    <div class="kg-hint-banner">
+      <span class="hint-icon">💡</span>
+      <span>知识结构图已生成。点击下方</span>
+      <span class="hint-click">各节点</span>
+      <span>查看详细解析与考点说明</span>
+    </div>
+    <div class="kg-chain">
+      <div class="kg-node left c1 pulse" onclick="toggleKgDetail(this)">
+        <span class="kg-expand-badge"><span class="badge-arrow">▶</span> 点击展开</span>
+        <span class="kg-icon">🎉</span><strong>里程碑：实现第一个百年奋斗目标</strong>
+        <p>2021.7.1 七一大会宣告 → 全面建成小康社会、历史性解决绝对贫困问题 → 千年夙愿变成现实</p>
+        <div class="kg-detail"><p>2021年7月1日，庆祝中国共产党成立100周年大会在天安门广场隆重举行，1068名共青团员和少先队员代表组成献词方阵发出"请党放心，强国有我"的誓言。习近平庄严宣告：我们实现了第一个百年奋斗目标，在中华大地上全面建成了小康社会，历史性地解决了绝对贫困问题，正在意气风发向着全面建成社会主义现代化强国的第二个百年奋斗目标迈进。全面小康创造了经济快速发展和社会长期稳定两大奇迹，是全体人民共同享有发展成果的小康，履行了中国共产党向人民作出的庄严承诺，标志着中华民族的千年夙愿变成现实，显著缩小了世界贫困人口版图，为广大发展中国家解决贫困问题、实现现代化提供了中国智慧和中国方案。</p></div>
+      </div>
+      <div class="kg-arrow">⬇️</div>
+      <div class="kg-node right c2 pulse" onclick="toggleKgDetail(this)">
+        <span class="kg-expand-badge"><span class="badge-arrow">▶</span> 点击展开</span>
+        <span class="kg-icon">📜</span><strong>经验与指引："两个确立"与"十个坚持"</strong>
+        <p>2021.11 十九届六中全会《决议》 → 两个确立（决定性意义） → 十个坚持（根本保证／立场／原则／途径）</p>
+        <div class="kg-detail"><p>2021年11月，中共十九届六中全会通过《中共中央关于党的百年奋斗重大成就和历史经验的决议》，全面总结四个历史时期的重大成就和历史经验，重点总结新时代党和国家事业取得的历史性成就、发生的历史性变革和积累的新鲜经验。明确"两个确立"：确立习近平同志党中央的核心、全党的核心地位，确立习近平新时代中国特色社会主义思想的指导地位，对新时代党和国家事业发展、对推进中华民族伟大复兴历史进程具有决定性意义。习近平新时代中国特色社会主义思想是当代中国马克思主义、21世纪马克思主义，是中华文化和中国精神的时代精华，实现了马克思主义中国化新的飞跃。"十个坚持"包括坚持党的领导（根本保证）、坚持人民至上（根本立场）、坚持理论创新、坚持独立自主（根本原则）、坚持中国道路、坚持胸怀天下、坚持开拓创新、坚持敢于斗争、坚持统一战线、坚持自我革命（根本途径）。教材历史经验示意图按规范仅文字解析。</p></div>
+      </div>
+      <div class="kg-arrow">⬇️</div>
+      <div class="kg-node left c3 pulse" onclick="toggleKgDetail(this)">
+        <span class="kg-expand-badge"><span class="badge-arrow">▶</span> 点击展开</span>
+        <span class="kg-icon">🌐</span><strong>发展路径：构建新发展格局与高水平开放</strong>
+        <p>2020 新发展格局 → 五大区域重大战略 → 2013上海自贸区、2020海南自贸港、22个自贸试验区</p>
+        <div class="kg-detail"><p>2020年，中共中央提出加快构建以国内大循环为主体、国内国际双循环相互促进的新发展格局，贯彻新发展理念、推动高质量发展；制定京津冀协同发展、长江经济带发展、粤港澳大湾区建设、长三角一体化发展、黄河流域生态保护和高质量发展等区域重大战略。实行更加积极主动的开放战略，构建面向全球的高标准自由贸易区网络，加快推进自由贸易试验区、海南自由贸易港建设，推进人民币国际化；中国成为150多个国家和地区的主要贸易伙伴，货物贸易总额居世界第一，吸引外资和对外投资居世界前列。相关史事：2013年9月中国（上海）自由贸易试验区挂牌开创先河；2020年6月印发《海南自由贸易港建设总体方案》；截至2024年对外签署自贸协定增加到23个，共设立22个自贸试验区。</p></div>
+      </div>
+      <div class="kg-arrow">⬇️</div>
+      <div class="kg-node right c4 pulse" onclick="toggleKgDetail(this)">
+        <span class="kg-expand-badge"><span class="badge-arrow">▶</span> 点击展开</span>
+        <span class="kg-icon">🤝</span><strong>共同体与新征程：民族团结、新发展阶段</strong>
+        <p>铸牢中华民族共同体意识为主线 → 民族地区3121万贫困人口全部脱贫 → 全面建设社会主义现代化国家</p>
+        <div class="kg-detail"><p>我国辽阔疆域是各民族共同开拓的，悠久历史是各民族共同书写的，灿烂文化是各民族共同创造的，伟大民族精神是各民族共同培育的。中共十八大以来，以铸牢中华民族共同体意识为主线，坚定不移走中国特色解决民族问题的正确道路，坚持和完善民族区域自治制度，加强各民族交往交流交融，促进各民族像石榴籽一样紧紧抱在一起，共同团结奋斗、共同繁荣发展；引导各族人民牢固树立休戚与共、荣辱与共、生死与共、命运与共的共同体理念。民族地区3121万贫困人口全部脱贫，实现了全面小康，各民族进一步坚定了对伟大祖国、中华民族、中华文化、中国共产党、中国特色社会主义的高度认同。此后我国进入全面建设社会主义现代化国家、向第二个百年奋斗目标进军的新发展阶段，迎来从站起来、富起来到强起来的伟大飞跃。知识拓展：中共十九大提出实施健康中国战略，2021年国家卫生健康委员会公布健康中国行动统一标识（仅文字解读，不录用原图）。</p></div>
+      </div>
+    </div>
+    <div class="kg-rules-grid">
+      <div class="kg-rule r1">🔵 里程碑：2021.7.1实现第一个百年奋斗目标；两大奇迹；不可逆转的历史进程</div>
+      <div class="kg-rule r2">🟠 经验：2021.11十九届六中全会《决议》；两个确立；十个坚持（根本保证／立场／原则／途径）</div>
+      <div class="kg-rule r3">🟢 发展：2020新发展格局；五大区域战略；上海自贸区、海南自贸港、22个自贸试验区</div>
+      <div class="kg-rule r4">🔴 共同体：铸牢中华民族共同体意识为主线；四个与共；民族地区3121万贫困人口全部脱贫；新发展阶段</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ page6 结束页 ============ -->
+<div class="page-slide" id="page6">
+  <div class="hero-wrap" style="border-radius:36px; margin:0 -20px 28px;">
+    <div class="hero-unit">第七单元 · 全面建设社会主义现代化国家</div>
+    <h1 style="font-size:22pt;">第22课 · 实现第一个百年奋斗目标</h1>
+    <div class="hero-sub" style="margin-top:14px;">✅ 本课学习完成</div>
+  </div>
+  <section class="recap-section">
+    <h2 class="recap-title">📋 核心要点回顾</h2>
+    <div class="recap-grid">
+      <div class="recap-card">
+        <div class="recap-card-num">一</div>
+        <h3>中国共产党成立100周年与百年奋斗经验</h3>
+        <ul>
+          <li><strong>2021年7月1日</strong>庆祝大会在天安门广场举行，习近平宣告<strong>实现第一个百年奋斗目标，全面建成小康社会，历史性解决绝对贫困问题</strong>；1068名代表献词"<strong>请党放心，强国有我</strong>"</li>
+          <li><strong>2021年11月中共十九届六中全会</strong>通过<strong>《中共中央关于党的百年奋斗重大成就和历史经验的决议》</strong>，明确<strong>"两个确立"的决定性意义</strong></li>
+          <li><strong>"十个坚持"</strong>：<strong>党的领导是根本保证、人民至上是根本立场、独立自主是根本原则、自我革命是根本途径</strong>；习近平新时代中国特色社会主义思想是<strong>当代中国马克思主义、21世纪马克思主义</strong></li>
+        </ul>
+      </div>
+      <div class="recap-card">
+        <div class="recap-card-num">二</div>
+        <h3>构建新发展格局与全面建成小康社会</h3>
+        <ul>
+          <li><strong>2020年</strong>提出构建<strong>以国内大循环为主体、国内国际双循环相互促进</strong>的新发展格局；实施京津冀协同发展、长江经济带发展、粤港澳大湾区建设、长三角一体化发展、黄河流域生态保护和高质量发展等区域重大战略</li>
+          <li><strong>2013年9月中国（上海）自由贸易试验区挂牌</strong>开创先河，<strong>2020年6月印发《海南自由贸易港建设总体方案》</strong>；截至2024年签署<strong>23个自贸协定</strong>、设立<strong>22个自贸试验区</strong>；成为<strong>150多个国家和地区的主要贸易伙伴，货物贸易总额居世界第一</strong></li>
+          <li>全面小康创造<strong>经济快速发展和社会长期稳定两大奇迹</strong>，中华民族<strong>千年夙愿变成现实</strong>，<strong>显著缩小世界贫困人口版图</strong>；进入<strong>全面建设社会主义现代化国家、向第二个百年奋斗目标进军的新发展阶段</strong></li>
+        </ul>
+      </div>
+      <div class="recap-card">
+        <div class="recap-card-num">三</div>
+        <h3>铸牢中华民族共同体意识</h3>
+        <ul>
+          <li>辽阔疆域、悠久历史、灿烂文化、伟大民族精神<strong>由各民族共同创造</strong>；中共十八大以来以<strong>铸牢中华民族共同体意识为主线</strong>，坚持和完善<strong>民族区域自治制度</strong></li>
+          <li>加强各民族交往交流交融，<strong>促进各民族像石榴籽一样紧紧抱在一起</strong>，牢固树立<strong>休戚与共、荣辱与共、生死与共、命运与共</strong>的共同体理念</li>
+          <li><strong>民族地区3121万贫困人口全部脱贫</strong>，实现全面小康，进一步坚定对<strong>伟大祖国、中华民族、中华文化、中国共产党、中国特色社会主义</strong>的高度认同</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+    <div class="bottom-nav">
+    <div><a href="八下-U2-第21课_构建人类命运共同体与中国特色大国外交.html\">← 上一课：第21课 构建人类命运共同体与中国特色大国外交</a></div>
+    <div><a href="八下导航页.html" class="nav-center">🏠 返回导航页</a></div>
+    <div><a href="八下-U2-第23课_开启全面建设社会主义现代化国家新征程.html\">下一课：第23课 开启全面建设社会主义现代化国家新征程 →</a></div>
+  </div>
+  <footer>
+    <p>统编版初中历史 · 八年级下册 · 第七单元</p>
+    <p>基于教材内容整理 · 仅供教学参考使用</p>
+  </footer>
+</div>
+
+<!-- ============ 底部翻页导航 ============ -->
+<div class="pg-nav">
+  <button onclick="prevPage()" id="pgPrev">◀ 上一页</button>
+  <div class="pg-dots" id="pgDots">
+    <span class="pg-dot active" onclick="goPage(0)"></span>
+    <span class="pg-dot" onclick="goPage(1)"></span>
+    <span class="pg-dot" onclick="goPage(2)"></span>
+    <span class="pg-dot" onclick="goPage(3)"></span>
+    <span class="pg-dot" onclick="goPage(4)"></span>
+    <span class="pg-dot" onclick="goPage(5)"></span>
+    <span class="pg-dot" onclick="goPage(6)"></span>
+  </div>
+  <span class="pg-counter" id="pgCounter">1/7</span>
+  <button onclick="nextPage()" id="pgNext">下一页 ▶</button>
+</div>
+
+<script>
+/* ===== 6.1 分页导航 ===== */
+var totalPages = 7;
+var currentPage = 0;
+var pgDots = document.querySelectorAll('.pg-dot');
+var pgCounter = document.getElementById('pgCounter');
+var pgPrev = document.getElementById('pgPrev');
+var pgNext = document.getElementById('pgNext');
+
+function goPage(n) {
+  if (n < 0 || n >= totalPages) return;
+  document.getElementById('page' + currentPage).classList.remove('active');
+  pgDots[currentPage].classList.remove('active');
+  currentPage = n;
+  document.getElementById('page' + currentPage).classList.add('active');
+  pgDots[currentPage].classList.add('active');
+  pgCounter.textContent = (currentPage + 1) + '/' + totalPages;
+  pgPrev.disabled = (currentPage === 0);
+  pgNext.disabled = (currentPage === totalPages - 1);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function nextPage() { if (currentPage < totalPages - 1) goPage(currentPage + 1); }
+function prevPage() { if (currentPage > 0) goPage(currentPage - 1); }
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); nextPage(); }
+  else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); prevPage(); }
+  else if (e.key === 'Home') { e.preventDefault(); goPage(0); }
+  else if (e.key === 'End') { e.preventDefault(); goPage(totalPages - 1); }
+});
+pgPrev.disabled = true;
+
+/* ===== 6.2 闯关进度追踪 ===== */
+var stageDone = { sort:false, fill:false, match:false, flips:false };
+function updateStageProgress() {
+  var stages = ['sort','fill','match','flips'];
+  var done = 0;
+  stages.forEach(function(s) { if (stageDone[s]) done++; });
+  var pct = Math.round(done / 4 * 100);
+  var bar = document.getElementById('stageProgressBar');
+  var lbl = document.getElementById('stageProgressLabel');
+  if (bar) bar.style.width = pct + '%';
+  if (lbl) {
+    if (done >= 4) lbl.textContent = '🏆 全部闯关完成！';
+    else lbl.textContent = done + '/4 关完成';
+  }
+}
+
+/* ===== 6.3 学习目标标记 ===== */
+var targetsDone = 0;
+function toggleTarget(el) {
+  el.classList.toggle('done');
+  targetsDone = document.querySelectorAll('.target-item.done').length;
+  if (targetsDone >= 4) document.getElementById('targetsDone').classList.add('show');
+  else document.getElementById('targetsDone').classList.remove('show');
+}
+
+/* ===== 6.4 标签页与手风琴 ===== */
+function switchTabV2(tabId) {
+  document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
+  document.querySelectorAll('.tab-panel').forEach(function(p) { p.classList.remove('active'); });
+  document.getElementById(tabId).classList.add('active');
+  var btns = document.querySelectorAll('.tab-btn');
+  for (var i = 0; i < btns.length; i++) {
+    if (btns[i].getAttribute('onclick').indexOf(tabId) >= 0) { btns[i].classList.add('active'); break; }
+  }
+}
+function toggleAccGrp(id) { var grp = document.getElementById(id); if (grp) grp.classList.toggle('open'); }
+function markMastered(grpId, btn) { btn.classList.add('done'); btn.textContent = '✅ 已掌握'; }
+
+/* ===== 6.5 答案显隐 + 选择题计分 ===== */
+function toggleAnswer(id) {
+  var el = document.getElementById(id);
+  if (el) {
+    el.classList.toggle('show');
+    var btn = el.previousElementSibling;
+    while (btn && btn.tagName !== 'BUTTON') { btn = btn.previousElementSibling; }
+    if (btn && btn.classList.contains('ans-btn')) {
+      btn.textContent = el.classList.contains('show') ? '隐藏答案' : (btn.getAttribute('data-orig') || '显示答案');
+    }
+  }
+}
+var correctAnswers = { q1:'B', q2:'C', q3:'A', q4:'D', q5:'B' };
+var mcDone = {};
+var matDone = {};
+var score = 0;
+function updateScore() { document.getElementById('scoreVal').textContent = score; }
+function optClick(el, opt, qid) {
+  if (mcDone[qid]) return;
+  var correct = correctAnswers[qid];
+  var opts = el.parentElement.querySelectorAll('label');
+  opts.forEach(function(o) {
+    o.classList.add('disabled');
+    var oText = o.textContent.trim().charAt(0);
+    if (oText === correct) { o.classList.add('correct'); }
+    else if (o === el) { o.classList.add('wrong'); }
+  });
+  mcDone[qid] = true;
+  if (opt === correct) score++;
+  updateScore();
+}
+function trackMatQ(id) {
+  if (matDone[id]) return;
+  matDone[id] = true; score++; updateScore();
+}
+function resetQuiz() {
+  mcDone = {}; matDone = {}; score = 0; updateScore();
+  document.querySelectorAll('.exercise').forEach(function(ex) {
+    ex.querySelectorAll('label').forEach(function(l) { l.classList.remove('disabled','correct','wrong'); });
+    ex.querySelectorAll('.a').forEach(function(a) { a.classList.remove('show'); });
+  });
+}
+
+/* ===== 6.6 栏目筛选 ===== */
+function filterCol(cat, chip) {
+  document.querySelectorAll('.filter-chip').forEach(function(c) { c.classList.remove('active'); });
+  chip.classList.add('active');
+  document.querySelectorAll('.col-box').forEach(function(box) {
+    if (cat === 'all' || box.getAttribute('data-cat') === cat) { box.classList.remove('filtered-out'); }
+    else { box.classList.add('filtered-out'); }
+  });
+}
+function toggleColBox(header) { header.parentElement.classList.toggle('open'); }
+
+/* ===== 6.7 拖拽排序（IIFE） ===== */
+(function initDragSort() {
+  var items = document.querySelectorAll('#sortPool1 .sort-item');
+  var slots = document.querySelectorAll('#page1 .sort-slot');
+  items.forEach(function(item) {
+    item.addEventListener('dragstart', function(e) {
+      e.dataTransfer.setData('text/plain', item.getAttribute('data-sortkey'));
+      item.classList.add('dragging');
+    });
+    item.addEventListener('dragend', function() { item.classList.remove('dragging'); });
+  });
+  slots.forEach(function(slot) {
+    slot.addEventListener('dragover', function(e) { e.preventDefault(); slot.classList.add('drag-over'); });
+    slot.addEventListener('dragleave', function() { slot.classList.remove('drag-over'); });
+    slot.addEventListener('drop', function(e) {
+      e.preventDefault(); slot.classList.remove('drag-over');
+      var key = e.dataTransfer.getData('text/plain');
+      if (slot.querySelector('.sort-item')) {
+        var old = slot.querySelector('.sort-item');
+        old.classList.remove('placed');
+        document.getElementById('sortPool1').appendChild(old);
+      }
+      var item = document.getElementById('item_' + key);
+      if (item) { slot.appendChild(item); item.classList.add('placed'); slot.classList.add('filled'); }
+    });
+    slot.addEventListener('click', function() {
+      var item = this.querySelector('.sort-item');
+      if (item && !item.classList.contains('dragging')) {
+        item.classList.remove('placed');
+        this.classList.remove('filled');
+        document.getElementById('sortPool1').appendChild(item);
+      }
+    });
+  });
+  var pool = document.getElementById('sortPool1');
+  pool.addEventListener('dragover', function(e) { e.preventDefault(); });
+  pool.addEventListener('drop', function(e) {
+    e.preventDefault();
+    var key = e.dataTransfer.getData('text/plain');
+    var item = document.getElementById('item_' + key);
+    if (item && item.classList.contains('placed')) {
+      item.classList.remove('placed');
+      var parentSlot = item.parentElement;
+      if (parentSlot.classList.contains('sort-slot')) { parentSlot.classList.remove('filled'); }
+      pool.appendChild(item);
+    }
+  });
+})();
+function checkSort() {
+  var correctOrder = ['k2013shanghai','k2020xingge','k2021qiyi','k2021liuzhong','k2022dongao','k2022shibada'];
+  var slots = document.querySelectorAll('#page1 .sort-slot');
+  var result = document.getElementById('sortResult');
+  var allFilled = true;
+  var allCorrect = true;
+  slots.forEach(function(slot, i) {
+    var item = slot.querySelector('.sort-item');
+    if (!item) { allFilled = false; allCorrect = false; return; }
+    if (item.getAttribute('data-sortkey') === correctOrder[i]) {
+      slot.classList.add('correct'); slot.classList.remove('wrong');
+    } else {
+      slot.classList.add('wrong'); slot.classList.remove('correct');
+      allCorrect = false;
+    }
+  });
+  if (!allFilled) {
+    result.textContent = '❌ 请先将所有卡片拖入槽位';
+    result.className = 'sort-result show fail';
+    return;
+  }
+  if (allCorrect) {
+    result.textContent = '✅ 完全正确！';
+    result.className = 'sort-result show pass';
+    stageDone.sort = true;
+    updateStageProgress();
+    document.getElementById('stageSortDone').classList.add('show');
+  } else {
+    result.textContent = '❌ 顺序不对，请重试';
+    result.className = 'sort-result show fail';
+  }
+}
+
+/* ===== 6.8 填空填词 ===== */
+function checkFillBlanks() {
+  var inputs = document.querySelectorAll('#fillBlanks .fill-input');
+  var allCorrect = true;
+  inputs.forEach(function(inp) {
+    var answer = inp.getAttribute('data-answer');
+    var val = inp.value.trim();
+    if (val === answer) { inp.classList.add('correct'); inp.classList.remove('wrong'); }
+    else { inp.classList.add('wrong'); inp.classList.remove('correct'); allCorrect = false; }
+  });
+  var result = document.getElementById('fillResult');
+  if (allCorrect) {
+    result.textContent = '✅ 完全正确！';
+    result.className = 'sort-result show pass';
+    stageDone.fill = true;
+    updateStageProgress();
+    document.getElementById('stageFillDone').classList.add('show');
+  } else {
+    result.textContent = '❌ 有错误，请检查';
+    result.className = 'sort-result show fail';
+  }
+}
+
+/* ===== 6.9 连线匹配（左 selectMatch，右 pairMatch） ===== */
+var selectedLeft = null;
+var matchedPairs = [];
+function selectMatch(el) {
+  if (el.classList.contains('matched')) return;
+  document.querySelectorAll('.match-left.selected').forEach(function(e) { e.classList.remove('selected'); });
+  el.classList.add('selected');
+  selectedLeft = el;
+}
+function pairMatch(el) {
+  if (!selectedLeft) return;
+  if (el.classList.contains('matched')) return;
+  var leftCat = selectedLeft.getAttribute('data-match');
+  var rightCat = el.getAttribute('data-match');
+  if (leftCat === rightCat) {
+    selectedLeft.classList.add('matched');
+    selectedLeft.classList.remove('selected');
+    el.classList.add('matched');
+    matchedPairs.push(leftCat);
+    selectedLeft = null;
+    if (matchedPairs.length >= 5) {
+      document.getElementById('matchResult').textContent = '✅ 全部配对正确！';
+      document.getElementById('matchResult').className = 'sort-result show pass';
+      stageDone.match = true;
+      updateStageProgress();
+      document.getElementById('stageMatchDone').classList.add('show');
+    }
+  } else {
+    document.getElementById('matchResult').textContent = '❌ 配对不正确，请重试';
+    document.getElementById('matchResult').className = 'sort-result show fail';
+  }
+}
+
+/* ===== 6.11 翻转卡 ===== */
+function flipCard(el) {
+  el.classList.toggle('flipped');
+  var total = document.querySelectorAll('.flash-card').length;
+  var flipped = document.querySelectorAll('.flash-card.flipped').length;
+  if (total > 0 && flipped >= total) {
+    stageDone.flips = true;
+    updateStageProgress();
+    var doneEl = document.getElementById('stageFlipsDone');
+    if (doneEl) doneEl.classList.add('show');
+  }
+}
+
+/* ===== 6.12 知识结构图展开 ===== */
+function toggleKgDetail(node) {
+  node.classList.toggle('expanded');
+  var badge = node.querySelector('.kg-expand-badge');
+  if (badge) {
+    var arrow = badge.querySelector('.badge-arrow');
+    if (node.classList.contains('expanded')) {
+      if (arrow) arrow.textContent = '▼';
+      badge.childNodes[badge.childNodes.length-1].textContent = ' 收起详情';
+    } else {
+      if (arrow) arrow.textContent = '▶';
+      badge.childNodes[badge.childNodes.length-1].textContent = ' 点击展开';
+    }
+  }
+}
+
+/* ===== 6.13 deep-card 折叠 IIFE（v2.1.1 修复版） ===== */
+(function(){
+  var cards = document.querySelectorAll('.deep-card');
+  cards.forEach(function(card){
+    var hd = card.querySelector('.deep-card-hd');
+    var bd = card.querySelector('.deep-card-bd');
+    if (hd && bd) {
+      hd.removeAttribute('onclick');
+      hd.addEventListener('click', function(e) {
+        e.stopPropagation();
+        bd.classList.toggle('show');
+        hd.classList.toggle('active');
+      });
+    }
+  });
+})();
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body>
+</html>
